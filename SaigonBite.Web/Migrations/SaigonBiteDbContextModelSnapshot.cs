@@ -24,15 +24,17 @@ namespace SaigonBite.Web.Migrations
 
             modelBuilder.Entity("BrandHub", b =>
                 {
-                    b.Property<int>("BrandsId")
-                        .HasColumnType("int");
-
                     b.Property<int>("HubsId")
-                        .HasColumnType("int");
+                        .HasColumnType("int")
+                        .HasColumnName("HubId");
 
-                    b.HasKey("BrandsId", "HubsId");
+                    b.Property<int>("BrandsId")
+                        .HasColumnType("int")
+                        .HasColumnName("BrandId");
 
-                    b.HasIndex("HubsId");
+                    b.HasKey("HubsId", "BrandsId");
+
+                    b.HasIndex("BrandsId");
 
                     b.ToTable("HUB_BRAND", (string)null);
                 });
@@ -501,13 +503,13 @@ namespace SaigonBite.Web.Migrations
                     b.HasOne("SaigonBite.Domain.Entities.Brand", null)
                         .WithMany()
                         .HasForeignKey("BrandsId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.HasOne("SaigonBite.Domain.Entities.Hub", null)
                         .WithMany()
                         .HasForeignKey("HubsId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
                 });
 
