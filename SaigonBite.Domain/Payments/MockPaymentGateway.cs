@@ -1,3 +1,10 @@
+﻿// ---------------------------------------------------------------------------
+// Version  : 1.1  (29 Nov 2026, M1 (Hua Thuc Nhi))
+// Changed  : PaymentMethod now comes from SaigonBite.Domain.Pricing.
+// Previous : 1.0 (29 Nov 2026, M3)
+// ---------------------------------------------------------------------------
+using SaigonBite.Domain.Pricing;
+
 namespace SaigonBite.Domain.Payments;
 
 public interface IMockPaymentGateway
@@ -6,7 +13,7 @@ public interface IMockPaymentGateway
     RefundResult Refund(string reference, decimal amount);
 }
 
-/// <summary>Simulated gateway: no real provider is called (A-04). Behaviour is switched by MockGatewayOptions.</summary>
+/// <summary>Simulated gateway: no real provider is called (A-03). Behaviour is switched by MockGatewayOptions.</summary>
 public sealed class MockPaymentGateway(MockGatewayOptions options) : IMockPaymentGateway
 {
     public PaymentResult Process(PaymentMethod method, PaymentRequest request)

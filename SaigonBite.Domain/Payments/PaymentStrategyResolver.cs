@@ -1,3 +1,10 @@
+﻿// ---------------------------------------------------------------------------
+// Version  : 1.1  (29 Nov 2026, M1 (Hua Thuc Nhi))
+// Changed  : Enums from SaigonBite.Domain.Pricing. Now the only place BR13 is enforced.
+// Previous : 1.0 (29 Nov 2026, M3)
+// ---------------------------------------------------------------------------
+using SaigonBite.Domain.Pricing;
+
 namespace SaigonBite.Domain.Payments;
 
 public sealed class PaymentStrategyResolver(IEnumerable<IPaymentStrategy> strategies)

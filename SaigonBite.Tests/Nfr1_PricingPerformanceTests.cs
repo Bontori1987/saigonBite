@@ -106,7 +106,6 @@ public class Nfr1_PricingPerformanceTests
             PlacedAt:          new DateTime(2026, 11, 30, 12, 0, 0),// inside the lunch rush
             IsHeavyRain:       true,                                // R2 applies
             Voucher:           voucher,
-            CustomerType:      CustomerType.Local,
             PaymentMethod:     PaymentMethod.MoMo);
     }
 }

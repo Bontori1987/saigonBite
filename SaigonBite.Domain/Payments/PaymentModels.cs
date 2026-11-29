@@ -1,10 +1,25 @@
+﻿// ---------------------------------------------------------------------------
+// Version  : 1.1  (29 Nov 2026, M1 (Hua Thuc Nhi))
+// Changed  : Removed the duplicate PaymentMethod and CustomerType enums. CodLimit now defaults to PricingPolicy.CashLimit (NFR2a).
+// Previous : 1.0 (29 Nov 2026, M3)
+// ---------------------------------------------------------------------------
+using SaigonBite.Domain.Pricing;
+
 namespace SaigonBite.Domain.Payments;
 
-// If Nhi's Eligibility code already defines PaymentMethod or CustomerType in the Domain project, DELETE the
-// matching enum below and keep hers (the names here follow the report: A-04, BR13, BR14).
-public enum PaymentMethod { MoMo = 1, VnPay = 2, ApplePay = 3, PayPal = 4, Cod = 5 }
-public enum CustomerType { Local = 1, Tourist = 2 }
-public enum PaymentStatus { Pending = 1, Paid = 2, Declined = 3, Refunded = 4 }
+// MERGED: PaymentMethod and CustomerType used to be declared here as well. They now live once,
+// in SaigonBite.Domain.Pricing (PricingContracts.cs), because PricingEngine reads them for BR13
+// and BR14 and two parallel copies could not be assigned to each other. The names there follow
+// the specification: VNPay (the brand's own spelling), CashOnDelivery, ForeignTourist.
+
+/// <summary>Where one payment attempt ended up â€” FR35.</summary>
+public enum PaymentStatus { Pending, Paid, Declined, Refunded }
+
+/// <summary>
+/// Whether a row took money or gave it back. A refund is a NEW row rather than an edit to the
+/// original, so the charge history survives â€” NFR7, and report R1 needs both figures (FR49).
+/// </summary>
+public enum PaymentKind { Charge, Refund }
 
 /// <summary>Everything a strategy needs. Amount is the ROUNDED order total in VND (BR11).</summary>
 public sealed record PaymentRequest(int OrderId, decimal Amount, CustomerType CustomerType);
@@ -25,13 +40,20 @@ public sealed record RefundResult(bool Success, decimal Amount, string? Referenc
 
 public class PaymentOptions
 {
-    /// <summary>BR14: COD allowed when the rounded total is at most this value (inclusive).</summary>
-    public decimal CodLimit { get; set; } = 1_000_000m;
+    /// <summary>
+    /// BR14: COD is allowed when the rounded total is at most this value, inclusive.
+    ///
+    /// MERGED: the default now comes from PricingPolicy.CashLimit rather than a second literal
+    /// 1_000_000. NFR2a requires every rule threshold to be declared once, and PricingEngine
+    /// already rejects an over-limit COD order before one is ever created â€” this is the second
+    /// line of defence at charge time, not a second definition of the number.
+    /// </summary>
+    public decimal CodLimit { get; set; } = PricingPolicy.CashLimit;
 }
 
 public class MockGatewayOptions
 {
-    /// <summary>The "approve / decline switch" of the mock gateway (A-04). false = every online payment is declined.</summary>
+    /// <summary>The "approve / decline switch" of the mock gateway (A-03). false = every online payment is declined.</summary>
     public bool ApproveAll { get; set; } = true;
 }
 

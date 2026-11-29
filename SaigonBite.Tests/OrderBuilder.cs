@@ -1,3 +1,8 @@
+﻿// ---------------------------------------------------------------------------
+// Version  : 1.1  (29 Nov 2026, M1 (Hua Thuc Nhi))
+// Changed  : Removed AsLocal and AsTourist: the engine no longer takes a customer type.
+// Previous : 1.0 (28 Nov 2026, M1)
+// ---------------------------------------------------------------------------
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -9,9 +14,12 @@ namespace SaigonBite.Tests;
 /// The baseline context from the test plan. Only the factor under test is overridden, so each
 /// case stays a single-factor experiment and a failure points at one rule.
 ///
-/// Baseline: 50 active orders of capacity 100 (load 50% — no Quiet Kitchen, hub open),
-/// 1.5 km (band 1, D = 15,000), placed 15:00 (no rush), rain off, no voucher,
-/// Local Customer paying by MoMo, one line.
+/// Baseline: 50 active orders of capacity 100 (load 50% â€” no Quiet Kitchen, hub open),
+/// 1.5 km (band 1, D = 15,000), placed 15:00 (no rush), rain off, no voucher, paying by MoMo,
+/// one line.
+///
+/// There is no customer type here. BR13 moved to PaymentStrategyResolver, so the engine no
+/// longer takes one; T-43 to T-45 exercise it through the resolver instead.
 /// </summary>
 internal sealed class OrderBuilder
 {
@@ -22,7 +30,6 @@ internal sealed class OrderBuilder
     private DateTime _placedAt = new(2026, 11, 30, 15, 0, 0);
     private bool _rain         = false;
     private VoucherInput? _voucher = null;
-    private CustomerType _customer = CustomerType.Local;
     private PaymentMethod _payment = PaymentMethod.MoMo;
 
     public OrderBuilder WithSubtotal(decimal s)
@@ -70,18 +77,6 @@ internal sealed class OrderBuilder
         return this;
     }
 
-    public OrderBuilder AsLocal()
-    {
-        _customer = CustomerType.Local;
-        return this;
-    }
-
-    public OrderBuilder AsTourist()
-    {
-        _customer = CustomerType.ForeignTourist;
-        return this;
-    }
-
     public OrderBuilder PayingBy(PaymentMethod method)
     {
         _payment = method;
@@ -97,7 +92,6 @@ internal sealed class OrderBuilder
             PlacedAt:          _placedAt,
             IsHeavyRain:       _rain,
             Voucher:           _voucher,
-            CustomerType:      _customer,
             PaymentMethod:     _payment));
 
     public static VoucherInput Percent(decimal percent, decimal cap, decimal minSubtotal) =>

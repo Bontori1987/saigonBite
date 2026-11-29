@@ -1,13 +1,24 @@
+// ---------------------------------------------------------------------------
+// Version  : 1.1  (29 Nov 2026, M1 (Hua Thuc Nhi))
+// Changed  : Removed the BR13 check and IsMethodAllowed. BR14 stays, because it needs the rounded total.
+// Previous : 1.0 (28 Nov 2026, M1)
+// ---------------------------------------------------------------------------
 namespace SaigonBite.Domain.Pricing;
 
 /// <summary>
-/// The shared pricing module (BR1–BR14), owned by UC1 per Part 1 §1.1.4.
+/// The shared pricing module (BR1–BR12 and BR14), owned by UC1 per Part 1 §1.1.4.
 ///
 /// This is a pure function: no DbContext, no HttpContext, no clock of its own. Everything it
 /// needs arrives in the PricingRequest, including the placement timestamp and the hub load, so
 /// the same request always produces the same breakdown. That is what NFR6c ("re-pricing any
 /// stored order from its snapshot reproduces its stored rounded total") depends on, and it is
 /// why all 49 EP/BVA cases run without a database.
+///
+/// BR13 (payment method by customer group) is NOT here. It lives in
+/// PaymentStrategyResolver, which rejects an ineligible method before an order reaches this
+/// engine. Keeping it there is what makes NFR2b true: a new payment method is one new class
+/// plus one registration line, with no edit to this file. BR14 stays, because the cash ceiling
+/// has to be compared against the rounded total that only step 9 below produces.
 ///
 /// The nine steps of BR10 appear below in order and are numbered. Do not reorder them: T-31
 /// fails if the voucher is taken on S rather than on (S - Q).
@@ -47,10 +58,6 @@ public static class PricingEngine
         // BR8 — hub load protection (FR22).
         if (IsHubFull(request.ActiveOrdersAtHub, request.HubCapacity))
             return PricingResult.Reject(RejectionReason.HubAtCapacity);
-
-        // BR13 — payment method by customer group (FR33).
-        if (!IsMethodAllowed(request.CustomerType, request.PaymentMethod))
-            return PricingResult.Reject(RejectionReason.PaymentMethodNotAllowed);
 
         // ---- BR10, steps 2 to 9 ---------------------------------------------------------
 
@@ -180,25 +187,4 @@ public static class PricingEngine
     private static decimal RoundToNearestThousand(decimal raw)
         => Math.Round(raw / PricingPolicy.RoundingStep, 0, MidpointRounding.AwayFromZero)
            * PricingPolicy.RoundingStep;
-
-    // ---- BR13 ---------------------------------------------------------------------------
-
-    /// <summary>
-    /// Eligibility lives here rather than inside the Strategy classes, so adding a payment
-    /// method stays "one new class plus one registration line" with nothing edited in the
-    /// five existing ones (NFR2b).
-    /// </summary>
-    private static bool IsMethodAllowed(CustomerType customer, PaymentMethod method)
-        => customer switch
-        {
-            CustomerType.Local => method is PaymentMethod.MoMo
-                                         or PaymentMethod.VNPay
-                                         or PaymentMethod.CashOnDelivery,
-
-            CustomerType.ForeignTourist => method is PaymentMethod.ApplePay
-                                                   or PaymentMethod.PayPal
-                                                   or PaymentMethod.CashOnDelivery,
-
-            _ => false
-        };
 }
