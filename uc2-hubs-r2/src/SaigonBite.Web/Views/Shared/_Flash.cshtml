@@ -1,0 +1,8 @@
+@if (TempData["Flash"] is string flash)
+{
+    <div class="sb-alert ok" role="status">✓ @flash</div>
+}
+@if (TempData["Error"] is string error)
+{
+    <div class="sb-alert bad" role="alert">✕ @error</div>
+}

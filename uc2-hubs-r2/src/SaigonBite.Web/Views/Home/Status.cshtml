@@ -1,0 +1,16 @@
+@model int
+@{
+    ViewData["Title"] = Model.ToString();
+    var (title, text) = Model switch
+    {
+        403 => (L["You do not have access to this page"], L["This page is for another role. Your request was refused (HTTP 403)."]),
+        404 => (L["Page not found"], L["The page or record does not exist."]),
+        _ => (L["Something went wrong"], L["Nothing was saved. Please try again."])
+    };
+}
+<div class="sb-card text-center py-5">
+    <p class="sb-eyebrow">HTTP @Model</p>
+    <h1 class="sb-h1">@title</h1>
+    <p class="sb-lead mx-auto">@text</p>
+    <a class="btn sb-btn" href="/">@L["Back to the dashboard"]</a>
+</div>

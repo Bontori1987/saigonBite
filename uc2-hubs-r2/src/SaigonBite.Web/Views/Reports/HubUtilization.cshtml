@@ -1,0 +1,102 @@
+@model HubUtilizationViewModel
+@{
+    ViewData["Title"] = L["Hub utilization"];
+    var r = Model.Report;
+    var query = $"from={Model.From:yyyy-MM-dd}&to={Model.To:yyyy-MM-dd}" + (Model.HubId is { } id ? $"&hubId={id}" : "");
+    var maxHandled = r is null || r.Rows.Count == 0 ? 1 : Math.Max(1, r.Rows.Max(x => x.OrdersHandled));
+    var fullNow = r?.Rows.Where(x => x.IsActive && x.CurrentLoad.Badge == LoadBadge.Full).ToList() ?? new();
+    var activeCount = r?.Rows.Count(x => x.IsActive) ?? 0;
+}
+<p class="sb-eyebrow">@L["Report R2"] · UC7 · @L["Admin"]</p>
+<h1 class="sb-h1">@L["Hub utilization"]</h1>
+<p class="sb-lead">@L["Orders handled, preparation time and Quiet Kitchen discounts per hub for a date range. Current load is live and not filtered by date."]</p>
+
+<form method="get" class="sb-card d-flex flex-wrap gap-3 align-items-end">
+    <div>
+        <label class="form-label" for="from">@L["From"]</label>
+        <input type="date" class="form-control" id="from" name="from" value="@Model.From.ToString("yyyy-MM-dd")" />
+    </div>
+    <div>
+        <label class="form-label" for="to">@L["To"]</label>
+        <input type="date" class="form-control" id="to" name="to" value="@Model.To.ToString("yyyy-MM-dd")" />
+    </div>
+    <div class="flex-grow-1">
+        <label class="form-label" for="hubId">@L["Hub"]</label>
+        <select class="form-select" id="hubId" name="hubId">
+            <option value="">@L["All hubs (including deactivated)"]</option>
+            @foreach (var h in Model.HubOptions)
+            {
+                <option value="@h.Id" selected="@(h.Id == Model.HubId)">@h.Name</option>
+            }
+        </select>
+    </div>
+    <button class="btn sb-btn">@L["Run report"]</button>
+    <a class="btn sb-btn-ghost" href="/admin/reports/r2.csv?@query">⭳ @L["Export CSV"]</a>
+</form>
+
+@if (Model.Error is not null)
+{
+    <div class="sb-alert bad mt-3">✕ @Model.Error</div>
+}
+else if (r is not null)
+{
+    <div class="row g-3 mt-1">
+        <div class="col-sm-6 col-xl-3"><div class="sb-card sb-kpi"><small>@L["Orders handled"]</small><b>@r.Totals.OrdersHandled.ToString("N0")</b><span>@L["reached Confirmed"]</span></div></div>
+        <div class="col-sm-6 col-xl-3"><div class="sb-card sb-kpi"><small>@L["Avg preparation"]</small><b>@(r.Totals.AvgPrepMinutes?.ToString("0.0") ?? "–") @L["min"]</b><span>@L["Confirmed → Ready, weighted"]</span></div></div>
+        <div class="col-sm-6 col-xl-3"><div class="sb-card sb-kpi"><small>@L["Quiet discounts"]</small><b>@r.Totals.QuietDiscountCount.ToString("N0")</b><span>@L["{0} VND granted", r.Totals.QuietDiscountTotal.ToString("N0")]</span></div></div>
+        <div class="col-sm-6 col-xl-3"><div class="sb-card sb-kpi"><small>@L["Hubs at Full now"]</small><b class="@(fullNow.Count > 0 ? "c-full" : "")">@L["{0} of {1}", fullNow.Count, activeCount]</b><span>@(fullNow.Count > 0 ? string.Join(", ", fullNow.Select(x => x.HubName)) : L["none"])</span></div></div>
+    </div>
+
+    <section class="sb-card mt-3">
+        @if (r.Rows.Count == 0)
+        {
+            <p class="sb-empty">@L["No hub had orders in this period."]</p>
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table class="table sb-table sb-cards-sm align-middle">
+                    <thead>
+                    <tr>
+                        <th>@L["Hub"]</th><th style="min-width:180px">@L["Orders handled"]</th><th>@L["Avg prep (min)"]</th>
+                        <th>@L["Current load"]</th><th>@L["Quiet discounts"]</th><th class="text-end">@L["Discount (VND)"]</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    @foreach (var row in r.Rows)
+                    {
+                        var pct = (row.OrdersHandled * 100m / maxHandled).ToString("0.#", System.Globalization.CultureInfo.InvariantCulture);
+                        <tr class="@(row.IsActive ? "" : "muted")">
+                            <td data-label="@L["Hub"]"><a class="fw-semibold" href="/admin/hubs/@row.HubId">@row.HubName</a><small class="d-block text-muted">@row.District</small></td>
+                            <td data-label="@L["Orders handled"]">
+                                <div class="sb-hbar"><i style="width:@pct%"></i><span>@row.OrdersHandled.ToString("N0")</span></div>
+                            </td>
+                            <td data-label="@L["Avg prep (min)"]">@(row.AvgPrepMinutes?.ToString("0.0") ?? "–")</td>
+                            <td data-label="@L["Current load"]">
+                                @if (row.IsActive)
+                                {
+                                    <span class="sb-badge @row.CurrentLoad.Badge.ToString().ToLowerInvariant()">@L[row.CurrentLoad.Badge.ToString()] · @row.CurrentLoad.Percent.ToString("0.0")%</span>
+                                }
+                                else
+                                {
+                                    <span class="sb-badge off">@L["Deactivated"]</span>
+                                }
+                            </td>
+                            <td data-label="@L["Quiet discounts"]">@row.QuietDiscountCount.ToString("N0")</td>
+                            <td data-label="@L["Discount (VND)"]" class="text-end">@row.QuietDiscountTotal.ToString("N0")</td>
+                        </tr>
+                    }
+                    </tbody>
+                    <tfoot>
+                    <tr>
+                        <th>@L["Total"]</th><th>@r.Totals.OrdersHandled.ToString("N0")</th><th>@(r.Totals.AvgPrepMinutes?.ToString("0.0") ?? "–")</th>
+                        <th>–</th><th>@r.Totals.QuietDiscountCount.ToString("N0")</th><th class="text-end">@r.Totals.QuietDiscountTotal.ToString("N0")</th>
+                    </tr>
+                    </tfoot>
+                </table>
+            </div>
+        }
+        <div class="sb-note">i&nbsp; @L["Orders handled = orders placed in the range that reached Confirmed. Discounts count orders with Q > 0 that were not Cancelled. The CSV export carries the same rows and the same totals as this screen."]</div>
+        <p class="small text-muted mt-2 mb-0">@L["Generated {0} (Vietnam time).", r.GeneratedAt.ToString("dd/MM/yyyy HH:mm")]</p>
+    </section>
+}

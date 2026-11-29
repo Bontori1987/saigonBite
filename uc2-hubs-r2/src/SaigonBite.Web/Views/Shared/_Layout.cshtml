@@ -1,0 +1,81 @@
+﻿@{
+    var path = Context.Request.Path.Value ?? "";
+    var returnUrl = path + Context.Request.QueryString;
+    var culture = System.Globalization.CultureInfo.CurrentUICulture.Name;
+    var signedIn = User.Identity?.IsAuthenticated == true;
+    var role = User.FindFirst(System.Security.Claims.ClaimTypes.Role)?.Value;
+    string Active(string prefix) => path.StartsWith(prefix, StringComparison.OrdinalIgnoreCase) ? "active" : "";
+}
+<!DOCTYPE html>
+<html lang="@(culture == "vi-VN" ? "vi" : "en")">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] · SaigonBite</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+<header class="sb-top">
+    <div class="container-xl d-flex align-items-center gap-3">
+        <a class="sb-brand" asp-controller="Home" asp-action="Index">
+            <span class="sb-logo">SB</span>
+            <span><b>SaigonBite</b><small>@L["Cloud kitchens · Ho Chi Minh City"]</small></span>
+        </a>
+        <div class="ms-auto d-flex align-items-center gap-2">
+            <form method="post" asp-controller="Home" asp-action="Language" class="sb-lang">
+                <input type="hidden" name="returnUrl" value="@returnUrl" />
+                <button name="culture" value="en-US" class="@(culture == "vi-VN" ? "" : "on")">EN</button>
+                <button name="culture" value="vi-VN" class="@(culture == "vi-VN" ? "on" : "")">VI</button>
+            </form>
+            @if (signedIn)
+            {
+                <span class="sb-chip d-none d-sm-inline">@User.Identity!.Name · @L[role ?? ""]</span>
+                <form method="post" asp-controller="Account" asp-action="Logout">
+                    <button class="btn btn-sm sb-btn-ghost">@L["Sign out"]</button>
+                </form>
+            }
+        </div>
+    </div>
+</header>
+
+<div class="container-xl sb-shell">
+    <div class="row g-4">
+        @if (signedIn)
+        {
+            <nav class="col-lg-3 sb-side">
+                <a class="sb-nav @(path == "/" || path.StartsWith("/Home", StringComparison.OrdinalIgnoreCase) ? "active" : "")" asp-controller="Home" asp-action="Index">@L["Dashboard"]</a>
+                @if (role == Roles.Admin)
+                {
+                    <p class="sb-eyebrow mt-3">@L["UC2 · Hubs & capacity"]</p>
+                    <a class="sb-nav @Active("/admin/hubs")" href="/admin/hubs">@L["Hubs and kitchen load"]</a>
+                    <a class="sb-nav" href="/admin/hubs/create">+ @L["New hub"]</a>
+                    <p class="sb-eyebrow mt-3">@L["Reports"]</p>
+                    <a class="sb-nav @Active("/admin/reports/r2")" href="/admin/reports/r2">R2 · @L["Hub utilization"]</a>
+                    <span class="sb-nav disabled" title="UC7 · 523K0043">R1 · @L["Revenue"]</span>
+                    <p class="sb-eyebrow mt-3">@L["Other modules"]</p>
+                    <span class="sb-nav disabled" title="UC3 · 523K0043">@L["Menu & brands"]</span>
+                    <span class="sb-nav disabled" title="UC4 · 523C0021">@L["Vouchers"]</span>
+                    <span class="sb-nav disabled" title="UC5 · 523K0043">@L["User accounts"]</span>
+                    <a class="sb-nav @Active("/admin/audit")" href="/admin/audit">@L["Audit log"]</a>
+                }
+            </nav>
+            <main class="col-lg-9">
+                <partial name="_Flash" />
+                @RenderBody()
+            </main>
+        }
+        else
+        {
+            <main class="col-12">@RenderBody()</main>
+        }
+    </div>
+</div>
+
+<footer class="sb-foot container-xl">SaigonBite · Team F1 · @L["Software Engineering final project"] · UC2 & R2: 523C0007</footer>
+
+<script src="~/lib/jquery/dist/jquery.min.js"></script>
+<script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+@await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

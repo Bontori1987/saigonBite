@@ -1,0 +1,136 @@
+@model HubFormViewModel
+@{
+    var creating = Model.Id is null;
+    ViewData["Title"] = creating ? L["New hub"] : L["Edit hub"];
+    var errorCount = ViewData.ModelState.Values.Sum(v => v.Errors.Count);
+    var formAction = creating ? "/admin/hubs/create" : $"/admin/hubs/{Model.Id}/edit";
+}
+<p class="sb-eyebrow">UC2 · @L["Admin"] · @(creating ? L["Create"] : L["Update"])</p>
+<h1 class="sb-h1">@(creating ? L["Create a hub"] : L["Edit hub"])</h1>
+<p class="sb-lead">@L["The hub name is unique and compared without case. Capacity is the number of orders the kitchen can cook at once, a whole number from 1 to 200."]</p>
+
+<div class="row g-3">
+    <div class="col-lg-7">
+        <form method="post" action="@formAction" asp-antiforgery="true" class="sb-card" novalidate>
+            @if (Model.ConcurrencyConflict)
+            {
+                <div class="sb-alert bad">✕ @L["This hub was just updated by someone else. Please refresh and try again."]
+                    <a class="ms-1" href="/admin/hubs/@Model.Id/edit">@L["Reload the latest version"]</a></div>
+            }
+            else if (errorCount > 0)
+            {
+                <div class="sb-alert bad">✕ @L["{0} fields need attention. Nothing was saved.", errorCount]</div>
+                <div asp-validation-summary="ModelOnly" class="sb-field-error"></div>
+            }
+            <input type="hidden" name="Input.RowVersion" value="@Model.Input.RowVersion" />
+
+            <div class="mb-3">
+                <label class="form-label" for="Input_Name">@L["Hub name"]</label>
+                <input class="form-control @Err("Input.Name")" id="Input_Name" name="Input.Name" value="@Model.Input.Name" maxlength="100" />
+                <span asp-validation-for="Input.Name" class="sb-field-error"></span>
+            </div>
+            <div class="row g-3 mb-3">
+                <div class="col-sm-5">
+                    <label class="form-label" for="Input_District">@L["District"]</label>
+                    <select class="form-select @Err("Input.District")" id="Input_District" name="Input.District">
+                        <option value="">@L["Choose…"]</option>
+                        @foreach (var d in Model.Districts)
+                        {
+                            <option value="@d" selected="@(d == Model.Input.District)">@d</option>
+                        }
+                    </select>
+                    <span asp-validation-for="Input.District" class="sb-field-error"></span>
+                </div>
+                <div class="col-sm-7">
+                    <label class="form-label" for="Input_StreetAddress">@L["Street address"]</label>
+                    <input class="form-control @Err("Input.StreetAddress")" id="Input_StreetAddress" name="Input.StreetAddress" value="@Model.Input.StreetAddress" maxlength="200" />
+                    <span asp-validation-for="Input.StreetAddress" class="sb-field-error"></span>
+                </div>
+            </div>
+            <div class="row g-3 mb-1">
+                <div class="col-6">
+                    <label class="form-label" for="Input_Latitude">@L["Latitude"]</label>
+                    <input class="form-control @Err("Input.Latitude")" id="Input_Latitude" name="Input.Latitude" value="@Model.Input.Latitude?.ToString(System.Globalization.CultureInfo.InvariantCulture)" inputmode="decimal" placeholder="10.7769" />
+                </div>
+                <div class="col-6">
+                    <label class="form-label" for="Input_Longitude">@L["Longitude"]</label>
+                    <input class="form-control @Err("Input.Latitude")" id="Input_Longitude" name="Input.Longitude" value="@Model.Input.Longitude?.ToString(System.Globalization.CultureInfo.InvariantCulture)" inputmode="decimal" placeholder="106.6880" />
+                </div>
+            </div>
+            <span asp-validation-for="Input.Latitude" class="sb-field-error"></span>
+            <span asp-validation-for="Input.Longitude" class="sb-field-error"></span>
+            <p class="small text-muted mb-3">@L["The coordinates are used for the 8.0 km delivery distance in UC1, and must be inside Ho Chi Minh City."]</p>
+
+            <div class="mb-3" style="max-width:260px">
+                <label class="form-label" for="Input_KitchenCapacity">@L["Kitchen capacity (1–200)"]</label>
+                <input class="form-control @Err("Input.KitchenCapacity")" id="Input_KitchenCapacity" name="Input.KitchenCapacity" value="@Model.Input.KitchenCapacity" inputmode="numeric" />
+                <span asp-validation-for="Input.KitchenCapacity" class="sb-field-error"></span>
+            </div>
+
+            <fieldset class="mb-3">
+                <legend class="form-label fs-6">@L["Brands operated"]</legend>
+                <div class="d-flex flex-wrap gap-2">
+                    @foreach (var b in Model.Brands)
+                    {
+                        var on = Model.Input.BrandIds.Contains(b.Id);
+                        <label class="sb-check @(on ? "on" : "")">
+                            <input type="checkbox" name="Input.BrandIds" value="@b.Id" checked="@on" /> @b.Name
+                        </label>
+                    }
+                </div>
+                <span asp-validation-for="Input.BrandIds" class="sb-field-error"></span>
+            </fieldset>
+
+            <div class="d-flex gap-2">
+                <button class="btn sb-btn">@L["Save hub"]</button>
+                <a class="btn sb-btn-ghost" href="@(creating ? "/admin/hubs" : $"/admin/hubs/{Model.Id}")">@L["Cancel"]</a>
+            </div>
+        </form>
+    </div>
+    <div class="col-lg-5">
+        <aside class="sb-card" id="capacityHelp" data-quiet="@Model.Policy.QuietBelowPercent" data-full="@Model.Policy.FullFromPercent">
+            <h2 class="h6">@L["How the capacity sets the badge"]</h2>
+            <p class="small mb-2">@L["With this capacity the hub is:"]</p>
+            <ul class="sb-statlist">
+                <li><span class="sb-badge quiet">@L["Quiet"]</span><b id="quietText">–</b></li>
+                <li><span class="sb-badge normal">@L["Normal"]</span><b id="normalText">–</b></li>
+                <li><span class="sb-badge full">@L["Full"]</span><b id="fullText">–</b></li>
+            </ul>
+            @if (Model.CurrentLoad is { } load)
+            {
+                <p class="small mt-3 mb-1">@L["Right now: {0} active orders.", load.ActiveOrders]</p>
+                <partial name="_LoadBar" model="load" />
+            }
+            <div class="sb-note mt-3">i&nbsp; @L["A new capacity changes the load at once. Orders already placed keep the price stored in their snapshot."]</div>
+        </aside>
+    </div>
+</div>
+
+@section Scripts {
+<script>
+    // Display aid only: the badge itself is always decided on the server by HubLoadCalculator.
+    (function () {
+        const box = document.getElementById('capacityHelp');
+        const quiet = +box.dataset.quiet, full = +box.dataset.full;
+        const input = document.getElementById('Input_KitchenCapacity');
+        const ordersWord = '@L["orders"]';
+        function show() {
+            const c = Number(input.value);
+            const ok = Number.isInteger(c) && c >= 1 && c <= 200;
+            const q = ok ? Math.ceil(quiet * c / 100) - 1 : null;   // highest count still below the Quiet threshold
+            const f = ok ? Math.ceil(full * c / 100) : null;        // lowest count at or above the Full threshold
+            document.getElementById('quietText').textContent = ok ? (q < 0 ? '–' : '0–' + q + ' ' + ordersWord) : '–';
+            document.getElementById('normalText').textContent = ok && f - 1 >= q + 1 ? (q + 1) + '–' + (f - 1) + ' ' + ordersWord : '–';
+            document.getElementById('fullText').textContent = ok ? f + '+ ' + ordersWord : '–';
+        }
+        input.addEventListener('input', show);
+        show();
+        document.querySelectorAll('.sb-check input').forEach(cb =>
+            cb.addEventListener('change', () => cb.parentElement.classList.toggle('on', cb.checked)));
+    })();
+</script>
+}
+
+@functions {
+    string Err(string key) => ViewData.ModelState.TryGetValue(key, out var e) && e.Errors.Count > 0 ? "is-invalid" : "";
+}

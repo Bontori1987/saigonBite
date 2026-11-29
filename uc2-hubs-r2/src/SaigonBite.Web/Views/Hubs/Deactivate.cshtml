@@ -1,0 +1,37 @@
+@model HubDetail
+@{
+    ViewData["Title"] = L["Deactivate hub"];
+    var refused = Model.UnfinishedOrders > 0;
+}
+<p class="sb-eyebrow">UC2 · @L["Admin"] · @L["Delete (soft)"]</p>
+<h1 class="sb-h1">@L["Deactivate {0}?", Model.Name]</h1>
+<p class="sb-lead">@L["Deactivating is a soft delete: customers no longer see the hub and it accepts no orders, but its orders stay in history and report R2. The name stays reserved."]</p>
+
+<section class="sb-card" style="max-width:720px">
+    @if (!Model.IsActive)
+    {
+        <div class="sb-alert warn">@L["This hub is already deactivated."]</div>
+    }
+    else if (refused)
+    {
+        <div class="sb-alert bad">
+            <b>@L["Deactivation refused"]</b><br />
+            @L["This hub still has {0} unfinished orders. It can be deactivated once they are Delivered, Cancelled or Failed.", Model.UnfinishedOrders]
+        </div>
+        <ul class="sb-statlist">
+            @foreach (var item in Model.UnfinishedByStatus.Where(x => x.Value > 0))
+            {
+                <li><span>@L[ModelStateExtensions.StatusLabel(item.Key)]</span><b>@item.Value</b></li>
+            }
+        </ul>
+        <a class="btn sb-btn-ghost mt-2" href="/admin/hubs">@L["Back to hubs"]</a>
+    }
+    else
+    {
+        <p>@L["{0} has no unfinished orders, so it can be deactivated now.", Model.Name]</p>
+        <form method="post" class="d-flex gap-2">
+            <button class="btn sb-btn-danger">@L["Yes, deactivate"]</button>
+            <a class="btn sb-btn-ghost" href="/admin/hubs">@L["Cancel"]</a>
+        </form>
+    }
+</section>

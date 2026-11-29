@@ -1,0 +1,75 @@
+@model HubListViewModel
+@{
+    ViewData["Title"] = L["Hubs and kitchen load"];
+    var deactivated = Model.Filter == HubListFilter.Deactivated;
+}
+<p class="sb-eyebrow">UC2 · @L["Admin"] · @L["Read"]</p>
+<h1 class="sb-h1">@L["Hubs and kitchen load"]</h1>
+<p class="sb-lead">@L["Load is the orders in Confirmed or Preparing divided by the kitchen capacity; Placed orders are not counted."]</p>
+
+<partial name="_RainCard" model="Model.Rain" />
+
+<section class="sb-card mt-3">
+    <form method="get" class="d-flex flex-wrap gap-2 align-items-center mb-3">
+        <input type="hidden" name="show" value="@(deactivated ? "deactivated" : "active")" />
+        <input name="search" value="@Model.Search" class="form-control sb-search" placeholder="@L["Search hub or district…"]" />
+        <a class="sb-pill @(deactivated ? "" : "on")" href="?show=active&search=@Model.Search">@L["Active"] · @Model.Page.ActiveCount</a>
+        <a class="sb-pill @(deactivated ? "on" : "")" href="?show=deactivated&search=@Model.Search">@L["Deactivated"] · @Model.Page.DeactivatedCount</a>
+        <a class="btn sb-btn ms-auto" asp-action="Create">+ @L["New hub"]</a>
+    </form>
+
+    @if (Model.Page.Items.Count == 0)
+    {
+        <p class="sb-empty">@L["No hub matches your search."]</p>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table sb-table sb-cards-sm align-middle">
+                <thead>
+                <tr>
+                    <th>@L["Hub"]</th><th>@L["Capacity"]</th><th>@L["Active orders"]</th><th style="min-width:150px">@L["Load"]</th>
+                    <th>@L["Status"]</th><th>@L["Brands"]</th><th></th>
+                </tr>
+                </thead>
+                <tbody>
+                @foreach (var h in Model.Page.Items)
+                {
+                    <tr class="@(h.IsActive ? "" : "muted")">
+                        <td data-label="@L["Hub"]">
+                            <a class="fw-semibold" asp-action="Details" asp-route-id="@h.Id">@h.Name</a>
+                            <small class="d-block text-muted">@h.District · @h.StreetAddress</small>
+                        </td>
+                        <td data-label="@L["Capacity"]">@h.Capacity</td>
+                        <td data-label="@L["Active orders"]">@h.Load.ActiveOrders</td>
+                        <td data-label="@L["Load"]"><partial name="_LoadBar" model="h.Load" /></td>
+                        <td data-label="@L["Status"]">
+                            @if (h.IsActive)
+                            {
+                                <partial name="_Badge" model="h.Load" />
+                            }
+                            else
+                            {
+                                <span class="sb-badge off">@L["Deactivated"] @h.DeactivatedAt?.ToString("dd/MM/yyyy")</span>
+                            }
+                        </td>
+                        <td data-label="@L["Brands"]" class="text-muted small">@string.Join(", ", h.Brands)</td>
+                        <td class="text-nowrap text-end">
+                            @if (h.IsActive)
+                            {
+                                <a class="btn btn-sm sb-btn-ghost" asp-action="Edit" asp-route-id="@h.Id">@L["Edit"]</a>
+                                <a class="btn btn-sm sb-btn-ghost" asp-action="Deactivate" asp-route-id="@h.Id">@L["Deactivate"]</a>
+                            }
+                            else
+                            {
+                                <a class="btn btn-sm sb-btn-ghost" asp-action="Details" asp-route-id="@h.Id">@L["View"]</a>
+                            }
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    }
+    <div class="sb-note">i&nbsp; @L["Quiet below 30% gives customers the 10% Quiet Kitchen discount; Full at 90% or more refuses new orders. The same rule feeds the price at checkout and report R2."]</div>
+</section>
