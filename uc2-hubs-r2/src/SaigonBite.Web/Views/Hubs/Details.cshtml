@@ -1,0 +1,68 @@
+@model HubDetailViewModel
+@{
+    var h = Model.Hub;
+    ViewData["Title"] = h.Name;
+}
+<p class="sb-eyebrow">UC2 · @L["Admin"] · @L["Hub detail"]</p>
+<div class="d-flex flex-wrap align-items-center gap-2">
+    <h1 class="sb-h1 mb-0">@h.Name</h1>
+    @if (h.IsActive)
+    {
+        <partial name="_Badge" model="h.Load" />
+        <div class="ms-auto d-flex gap-2">
+            <a class="btn sb-btn" asp-action="Edit" asp-route-id="@h.Id">@L["Edit"]</a>
+            <a class="btn sb-btn-ghost" asp-action="Deactivate" asp-route-id="@h.Id">@L["Deactivate"]</a>
+        </div>
+    }
+    else
+    {
+        <span class="sb-badge off">@L["Deactivated"]</span>
+    }
+</div>
+<p class="sb-lead">@h.District · @h.StreetAddress · @h.Latitude.ToString("0.0000"), @h.Longitude.ToString("0.0000")</p>
+
+@if (!h.IsActive)
+{
+    <div class="sb-alert warn">@L["Deactivated on {0} by {1}. Customers cannot choose this hub; its orders stay in history and report R2.", h.DeactivatedAt?.ToString("dd/MM/yyyy HH:mm") ?? "-", h.DeactivatedBy ?? "-"]</div>
+}
+
+<div class="row g-3">
+    <div class="col-md-6">
+        <section class="sb-card h-100">
+            <h2 class="h6">@L["Kitchen load now"]</h2>
+            <partial name="_LoadBar" model="h.Load" />
+            <p class="small text-muted mt-2 mb-1">@L["{0} orders in Confirmed or Preparing ÷ capacity {1}.", h.Load.ActiveOrders, h.Capacity]</p>
+            <p class="small mb-0">
+                @(h.Load.AcceptsNewOrders ? L["Accepting new orders."] : L["Full: new orders are refused (BR8)."])
+                @(h.Load.QuietDiscountApplies ? L["Quiet: customers get 10% off food (BR7)."] : "")
+            </p>
+        </section>
+    </div>
+    <div class="col-md-6">
+        <section class="sb-card h-100">
+            <h2 class="h6">@L["Unfinished orders"] · @h.UnfinishedOrders</h2>
+            <ul class="sb-statlist">
+                @foreach (var item in h.UnfinishedByStatus)
+                {
+                    <li><span>@L[ModelStateExtensions.StatusLabel(item.Key)]</span><b>@item.Value</b></li>
+                }
+            </ul>
+        </section>
+    </div>
+    <div class="col-12">
+        <section class="sb-card">
+            <h2 class="h6">@L["Brands operated"]</h2>
+            @foreach (var b in h.Brands)
+            {
+                <span class="sb-pill on">@b</span>
+            }
+        </section>
+    </div>
+    <div class="col-12">
+        <section class="sb-card">
+            <h2 class="h6">@L["Change history (audit log)"]</h2>
+            <partial name="_AuditTable" model="Model.History" />
+        </section>
+    </div>
+</div>
+<p class="mt-3"><a asp-action="Index">← @L["Back to hubs"]</a></p>

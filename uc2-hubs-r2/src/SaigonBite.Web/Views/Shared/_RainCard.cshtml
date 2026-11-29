@@ -1,0 +1,21 @@
+@model RainFlagState
+@{
+    var returnUrl = Context.Request.Path + Context.Request.QueryString;
+}
+<section class="sb-card sb-rain @(Model.IsOn ? "on" : "")">
+    <div class="sb-rain-icon">@(Model.IsOn ? "☔" : "☂")</div>
+    <div class="flex-grow-1">
+        <h2 class="h6 mb-1">@L["Heavy-rain surcharge · city-wide"]</h2>
+        <p class="mb-1">@(Model.IsOn ? L["On. New orders get the 10,000 VND rain surcharge."] : L["Off. New orders get no rain surcharge."])</p>
+        @if (Model.ChangedAt is { } at)
+        {
+            <small class="text-muted">@L["Last changed by {0} · {1} · written to the audit log", Model.ChangedBy ?? "-", at.ToString("dd/MM/yyyy HH:mm")]</small>
+        }
+    </div>
+    <form method="post" action="/admin/settings/heavy-rain" asp-antiforgery="true" class="d-flex align-items-center gap-2">
+        <input type="hidden" name="returnUrl" value="@returnUrl" />
+        <input type="hidden" name="on" value="@(Model.IsOn ? "false" : "true")" />
+        <span class="sb-chip">@(Model.IsOn ? L["On"] : L["Off"])</span>
+        <button class="sb-switch @(Model.IsOn ? "on" : "")" aria-label="@L["Switch heavy rain"]"><i></i></button>
+    </form>
+</section>

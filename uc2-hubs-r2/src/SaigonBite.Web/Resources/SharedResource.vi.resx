@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Vietnamese texts for SaigonBite (NFR3). The English text is the key; add a row for every new L["..."] text. -->
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="A hub with this name already exists." xml:space="preserve"><value>Đã có một hub với tên này.</value></data>
+  <data name="A new capacity changes the load at once. Orders already placed keep the price stored in their snapshot." xml:space="preserve"><value>Công suất mới thay đổi tải ngay lập tức. Các đơn đã đặt giữ nguyên giá đã lưu trong bản chụp giá.</value></data>
+  <data name="Accepting new orders." xml:space="preserve"><value>Đang nhận đơn mới.</value></data>
+  <data name="Active" xml:space="preserve"><value>Đang hoạt động</value></data>
+  <data name="Active hubs" xml:space="preserve"><value>Hub đang hoạt động</value></data>
+  <data name="Active orders" xml:space="preserve"><value>Đơn đang xử lý</value></data>
+  <data name="Admin" xml:space="preserve"><value>Quản trị viên</value></data>
+  <data name="After" xml:space="preserve"><value>Sau</value></data>
+  <data name="All" xml:space="preserve"><value>Tất cả</value></data>
+  <data name="All hubs (including deactivated)" xml:space="preserve"><value>Tất cả hub (kể cả đã ngừng)</value></data>
+  <data name="Append-only: every Admin change writes one row with who, when, and the old and new values. Rows can be read but never edited or deleted." xml:space="preserve"><value>Chỉ ghi thêm: mỗi thay đổi của Quản trị viên ghi một dòng gồm ai, khi nào, giá trị cũ và mới. Có thể xem nhưng không bao giờ sửa hay xóa.</value></data>
+  <data name="Audit log" xml:space="preserve"><value>Nhật ký kiểm tra</value></data>
+  <data name="Avg prep (min)" xml:space="preserve"><value>TB chế biến (phút)</value></data>
+  <data name="Avg preparation" xml:space="preserve"><value>Thời gian chế biến TB</value></data>
+  <data name="Back to hubs" xml:space="preserve"><value>Quay lại danh sách hub</value></data>
+  <data name="Back to the dashboard" xml:space="preserve"><value>Quay lại trang tổng quan</value></data>
+  <data name="Before" xml:space="preserve"><value>Trước</value></data>
+  <data name="Brands" xml:space="preserve"><value>Thương hiệu</value></data>
+  <data name="Brands operated" xml:space="preserve"><value>Thương hiệu phục vụ</value></data>
+  <data name="Cancel" xml:space="preserve"><value>Hủy</value></data>
+  <data name="Capacity" xml:space="preserve"><value>Công suất</value></data>
+  <data name="Change history (audit log)" xml:space="preserve"><value>Lịch sử thay đổi (nhật ký kiểm tra)</value></data>
+  <data name="Choose a district of Ho Chi Minh City." xml:space="preserve"><value>Hãy chọn một quận/huyện của TP. Hồ Chí Minh.</value></data>
+  <data name="Choose a period of at most {0} days." xml:space="preserve"><value>Hãy chọn khoảng thời gian tối đa {0} ngày.</value></data>
+  <data name="Choose at least one brand for this hub." xml:space="preserve"><value>Hãy chọn ít nhất một thương hiệu cho hub này.</value></data>
+  <data name="Choose…" xml:space="preserve"><value>Chọn…</value></data>
+  <data name="Cloud kitchens · Ho Chi Minh City" xml:space="preserve"><value>Bếp trung tâm · TP. Hồ Chí Minh</value></data>
+  <data name="Confirmed" xml:space="preserve"><value>Đã xác nhận</value></data>
+  <data name="Confirmed → Ready, weighted" xml:space="preserve"><value>Đã xác nhận → Sẵn sàng, có trọng số</value></data>
+  <data name="Create" xml:space="preserve"><value>Tạo mới</value></data>
+  <data name="Create a hub" xml:space="preserve"><value>Tạo hub</value></data>
+  <data name="Current load" xml:space="preserve"><value>Tải hiện tại</value></data>
+  <data name="Customer" xml:space="preserve"><value>Khách hàng</value></data>
+  <data name="Customers: ordering (UC1). Kitchen Staff and Shippers: deliveries (UC6)." xml:space="preserve"><value>Khách hàng: đặt món (UC1). Nhân viên bếp và Shipper: giao hàng (UC6).</value></data>
+  <data name="Dashboard" xml:space="preserve"><value>Tổng quan</value></data>
+  <data name="Deactivate" xml:space="preserve"><value>Ngừng hoạt động</value></data>
+  <data name="Deactivate hub" xml:space="preserve"><value>Ngừng hoạt động hub</value></data>
+  <data name="Deactivate {0}?" xml:space="preserve"><value>Ngừng hoạt động {0}?</value></data>
+  <data name="Deactivated" xml:space="preserve"><value>Đã ngừng</value></data>
+  <data name="Deactivated on {0} by {1}. Customers cannot choose this hub; its orders stay in history and report R2." xml:space="preserve"><value>Ngừng hoạt động lúc {0} bởi {1}. Khách hàng không thể chọn hub này; các đơn của hub vẫn còn trong lịch sử và báo cáo R2.</value></data>
+  <data name="Deactivating is a soft delete: customers no longer see the hub and it accepts no orders, but its orders stay in history and report R2. The name stays reserved." xml:space="preserve"><value>Ngừng hoạt động là xóa mềm: khách hàng không còn thấy hub và hub không nhận đơn, nhưng các đơn vẫn còn trong lịch sử và báo cáo R2. Tên hub vẫn được giữ.</value></data>
+  <data name="Deactivation refused" xml:space="preserve"><value>Không thể ngừng hoạt động</value></data>
+  <data name="Delete (soft)" xml:space="preserve"><value>Xóa (mềm)</value></data>
+  <data name="Discount (VND)" xml:space="preserve"><value>Giảm giá (VND)</value></data>
+  <data name="District" xml:space="preserve"><value>Quận/huyện</value></data>
+  <data name="Edit" xml:space="preserve"><value>Sửa</value></data>
+  <data name="Edit hub" xml:space="preserve"><value>Sửa hub</value></data>
+  <data name="Enter the hub name." xml:space="preserve"><value>Hãy nhập tên hub.</value></data>
+  <data name="Enter the map coordinates (latitude and longitude)." xml:space="preserve"><value>Hãy nhập tọa độ (vĩ độ và kinh độ).</value></data>
+  <data name="Enter the street address." xml:space="preserve"><value>Hãy nhập địa chỉ.</value></data>
+  <data name="Enter your password." xml:space="preserve"><value>Hãy nhập mật khẩu.</value></data>
+  <data name="Enter your phone number or email." xml:space="preserve"><value>Hãy nhập số điện thoại hoặc email.</value></data>
+  <data name="Export CSV" xml:space="preserve"><value>Xuất CSV</value></data>
+  <data name="From" xml:space="preserve"><value>Từ ngày</value></data>
+  <data name="Full" xml:space="preserve"><value>Quá tải</value></data>
+  <data name="Full now (refusing orders)" xml:space="preserve"><value>Đang quá tải (từ chối đơn)</value></data>
+  <data name="Full: new orders are refused (BR8)." xml:space="preserve"><value>Quá tải: đơn mới bị từ chối (BR8).</value></data>
+  <data name="Generated {0} (Vietnam time)." xml:space="preserve"><value>Tạo lúc {0} (giờ Việt Nam).</value></data>
+  <data name="Heavy rain is OFF. Orders placed from now on get no rain surcharge." xml:space="preserve"><value>Đã TẮT mưa lớn. Các đơn đặt từ bây giờ không có phụ phí mưa.</value></data>
+  <data name="Heavy rain is ON. Orders placed from now on get the 10,000 VND rain surcharge." xml:space="preserve"><value>Đã BẬT mưa lớn. Các đơn đặt từ bây giờ có phụ phí mưa 10.000 VND.</value></data>
+  <data name="Heavy rain right now" xml:space="preserve"><value>Mưa lớn hiện tại</value></data>
+  <data name="Heavy-rain flag" xml:space="preserve"><value>Cờ mưa lớn</value></data>
+  <data name="Heavy-rain surcharge · city-wide" xml:space="preserve"><value>Phụ phí mưa lớn · toàn thành phố</value></data>
+  <data name="Hello, {0}" xml:space="preserve"><value>Xin chào, {0}</value></data>
+  <data name="How the capacity sets the badge" xml:space="preserve"><value>Công suất quyết định nhãn như thế nào</value></data>
+  <data name="Hub" xml:space="preserve"><value>Hub</value></data>
+  <data name="Hub detail" xml:space="preserve"><value>Chi tiết hub</value></data>
+  <data name="Hub name" xml:space="preserve"><value>Tên hub</value></data>
+  <data name="Hub utilization" xml:space="preserve"><value>Mức sử dụng hub</value></data>
+  <data name="Hub “{0}” was created. Its load starts at 0% (Quiet)." xml:space="preserve"><value>Đã tạo hub “{0}”. Tải bắt đầu ở 0% (Vắng).</value></data>
+  <data name="Hub “{0}” was saved. The load uses the new capacity from now on; placed orders keep their price." xml:space="preserve"><value>Đã lưu hub “{0}”. Tải dùng công suất mới từ bây giờ; các đơn đã đặt giữ nguyên giá.</value></data>
+  <data name="Hubs" xml:space="preserve"><value>Hub</value></data>
+  <data name="Hubs and kitchen load" xml:space="preserve"><value>Hub và tải bếp</value></data>
+  <data name="Hubs at Full now" xml:space="preserve"><value>Hub đang quá tải</value></data>
+  <data name="Kitchen capacity (1–200)" xml:space="preserve"><value>Công suất bếp (1–200)</value></data>
+  <data name="Kitchen capacity must be a whole number from {0} to {1}." xml:space="preserve"><value>Công suất bếp phải là số nguyên từ {0} đến {1}.</value></data>
+  <data name="Kitchen load now" xml:space="preserve"><value>Tải bếp hiện tại</value></data>
+  <data name="KitchenStaff" xml:space="preserve"><value>Nhân viên bếp</value></data>
+  <data name="Last changed by {0} · {1} · written to the audit log" xml:space="preserve"><value>Thay đổi gần nhất bởi {0} · {1} · đã ghi vào nhật ký kiểm tra</value></data>
+  <data name="Latitude" xml:space="preserve"><value>Vĩ độ</value></data>
+  <data name="Live kitchen load of every active hub and the city-wide rain flag." xml:space="preserve"><value>Tải bếp trực tiếp của mọi hub đang hoạt động và cờ mưa toàn thành phố.</value></data>
+  <data name="Load" xml:space="preserve"><value>Tải</value></data>
+  <data name="Load is the orders in Confirmed or Preparing divided by the kitchen capacity; Placed orders are not counted." xml:space="preserve"><value>Tải là số đơn Đã xác nhận hoặc Đang chế biến chia cho công suất bếp; đơn Đã đặt không được tính.</value></data>
+  <data name="Local Customers use their phone number. Tourists and staff use their email." xml:space="preserve"><value>Khách trong nước dùng số điện thoại. Khách du lịch và nhân viên dùng email.</value></data>
+  <data name="Longitude" xml:space="preserve"><value>Kinh độ</value></data>
+  <data name="Manage hubs" xml:space="preserve"><value>Quản lý hub</value></data>
+  <data name="Menu &amp; brands" xml:space="preserve"><value>Thực đơn &amp; thương hiệu</value></data>
+  <data name="New hub" xml:space="preserve"><value>Hub mới</value></data>
+  <data name="No changes recorded yet." xml:space="preserve"><value>Chưa có thay đổi nào.</value></data>
+  <data name="No hub had orders in this period." xml:space="preserve"><value>Không có hub nào có đơn trong khoảng thời gian này.</value></data>
+  <data name="No hub matches your search." xml:space="preserve"><value>Không có hub nào khớp với tìm kiếm.</value></data>
+  <data name="Normal" xml:space="preserve"><value>Bình thường</value></data>
+  <data name="Nothing was saved. Please try again." xml:space="preserve"><value>Chưa có gì được lưu. Vui lòng thử lại.</value></data>
+  <data name="Off" xml:space="preserve"><value>Tắt</value></data>
+  <data name="Off. New orders get no rain surcharge." xml:space="preserve"><value>Tắt. Đơn mới không có phụ phí mưa.</value></data>
+  <data name="On" xml:space="preserve"><value>Bật</value></data>
+  <data name="On. New orders get the 10,000 VND rain surcharge." xml:space="preserve"><value>Bật. Đơn mới có phụ phí mưa 10.000 VND.</value></data>
+  <data name="One of the chosen brands no longer exists." xml:space="preserve"><value>Một trong các thương hiệu đã chọn không còn tồn tại.</value></data>
+  <data name="Only a System Admin can change the heavy-rain flag." xml:space="preserve"><value>Chỉ Quản trị viên hệ thống mới có thể đổi cờ mưa lớn.</value></data>
+  <data name="Orders handled" xml:space="preserve"><value>Đơn đã xử lý</value></data>
+  <data name="Orders handled = orders placed in the range that reached Confirmed. Discounts count orders with Q &gt; 0 that were not Cancelled. The CSV export carries the same rows and the same totals as this screen." xml:space="preserve"><value>Đơn đã xử lý = đơn đặt trong khoảng thời gian đã đến trạng thái Đã xác nhận. Giảm giá đếm các đơn có Q &gt; 0 không bị hủy. File CSV có cùng các dòng và cùng tổng như màn hình này.</value></data>
+  <data name="Orders handled, preparation time and Quiet Kitchen discounts per hub for a date range. Current load is live and not filtered by date." xml:space="preserve"><value>Số đơn đã xử lý, thời gian chế biến và giảm giá Bếp Vắng theo từng hub trong một khoảng ngày. Tải hiện tại là trực tiếp, không lọc theo ngày.</value></data>
+  <data name="Other modules" xml:space="preserve"><value>Phân hệ khác</value></data>
+  <data name="Out for delivery" xml:space="preserve"><value>Đang giao</value></data>
+  <data name="Page not found" xml:space="preserve"><value>Không tìm thấy trang</value></data>
+  <data name="Password" xml:space="preserve"><value>Mật khẩu</value></data>
+  <data name="Phone number or email" xml:space="preserve"><value>Số điện thoại hoặc email</value></data>
+  <data name="Placed" xml:space="preserve"><value>Đã đặt</value></data>
+  <data name="Preparing" xml:space="preserve"><value>Đang chế biến</value></data>
+  <data name="Quiet" xml:space="preserve"><value>Vắng</value></data>
+  <data name="Quiet below 30% gives customers the 10% Quiet Kitchen discount; Full at 90% or more refuses new orders. The same rule feeds the price at checkout and report R2." xml:space="preserve"><value>Vắng (dưới 30%) cho khách giảm 10% Bếp Vắng; Quá tải (từ 90%) từ chối đơn mới. Cùng một quy tắc được dùng cho giá lúc thanh toán và báo cáo R2.</value></data>
+  <data name="Quiet discounts" xml:space="preserve"><value>Giảm giá Bếp Vắng</value></data>
+  <data name="Quiet now (10% off food)" xml:space="preserve"><value>Đang vắng (giảm 10% món)</value></data>
+  <data name="Quiet: customers get 10% off food (BR7)." xml:space="preserve"><value>Vắng: khách được giảm 10% tiền món (BR7).</value></data>
+  <data name="Read" xml:space="preserve"><value>Xem</value></data>
+  <data name="Ready" xml:space="preserve"><value>Sẵn sàng</value></data>
+  <data name="Reload the latest version" xml:space="preserve"><value>Tải lại phiên bản mới nhất</value></data>
+  <data name="Report R2" xml:space="preserve"><value>Báo cáo R2</value></data>
+  <data name="Reports" xml:space="preserve"><value>Báo cáo</value></data>
+  <data name="Revenue" xml:space="preserve"><value>Doanh thu</value></data>
+  <data name="Right now: {0} active orders." xml:space="preserve"><value>Hiện tại: {0} đơn đang xử lý.</value></data>
+  <data name="Run report" xml:space="preserve"><value>Chạy báo cáo</value></data>
+  <data name="Save hub" xml:space="preserve"><value>Lưu hub</value></data>
+  <data name="Search hub or district…" xml:space="preserve"><value>Tìm hub hoặc quận…</value></data>
+  <data name="Shipper" xml:space="preserve"><value>Shipper</value></data>
+  <data name="Sign in" xml:space="preserve"><value>Đăng nhập</value></data>
+  <data name="Sign out" xml:space="preserve"><value>Đăng xuất</value></data>
+  <data name="Software Engineering final project" xml:space="preserve"><value>Đồ án cuối kỳ Công nghệ phần mềm</value></data>
+  <data name="Something went wrong" xml:space="preserve"><value>Đã xảy ra lỗi</value></data>
+  <data name="Status" xml:space="preserve"><value>Trạng thái</value></data>
+  <data name="Street address" xml:space="preserve"><value>Địa chỉ</value></data>
+  <data name="Switch heavy rain" xml:space="preserve"><value>Bật/tắt mưa lớn</value></data>
+  <data name="The coordinates are used for the 8.0 km delivery distance in UC1, and must be inside Ho Chi Minh City." xml:space="preserve"><value>Tọa độ được dùng cho khoảng cách giao hàng 8,0 km ở UC1 và phải nằm trong TP. Hồ Chí Minh.</value></data>
+  <data name="The end date cannot be before the start date." xml:space="preserve"><value>Ngày kết thúc không được trước ngày bắt đầu.</value></data>
+  <data name="The hub name can have at most 100 characters." xml:space="preserve"><value>Tên hub tối đa 100 ký tự.</value></data>
+  <data name="The hub name is unique and compared without case. Capacity is the number of orders the kitchen can cook at once, a whole number from 1 to 200." xml:space="preserve"><value>Tên hub là duy nhất, không phân biệt hoa thường. Công suất là số đơn bếp nấu được cùng lúc, một số nguyên từ 1 đến 200.</value></data>
+  <data name="The hub was deactivated. Customers no longer see it; its orders stay in history and report R2." xml:space="preserve"><value>Hub đã ngừng hoạt động. Khách hàng không còn thấy hub; các đơn vẫn còn trong lịch sử và báo cáo R2.</value></data>
+  <data name="The map pin must be inside Ho Chi Minh City." xml:space="preserve"><value>Vị trí phải nằm trong TP. Hồ Chí Minh.</value></data>
+  <data name="The page or record does not exist." xml:space="preserve"><value>Trang hoặc bản ghi không tồn tại.</value></data>
+  <data name="The phone number, email or password is not correct." xml:space="preserve"><value>Số điện thoại, email hoặc mật khẩu không đúng.</value></data>
+  <data name="The street address can have at most 200 characters." xml:space="preserve"><value>Địa chỉ tối đa 200 ký tự.</value></data>
+  <data name="This hub does not exist or has already been deactivated." xml:space="preserve"><value>Hub này không tồn tại hoặc đã ngừng hoạt động.</value></data>
+  <data name="This hub does not exist or has been deactivated." xml:space="preserve"><value>Hub này không tồn tại hoặc đã ngừng hoạt động.</value></data>
+  <data name="This hub is already deactivated." xml:space="preserve"><value>Hub này đã ngừng hoạt động.</value></data>
+  <data name="This hub still has {0} unfinished orders. It can be deactivated once they are Delivered, Cancelled or Failed." xml:space="preserve"><value>Hub này còn {0} đơn chưa hoàn tất. Chỉ có thể ngừng hoạt động khi các đơn đã Giao, Hủy hoặc Thất bại.</value></data>
+  <data name="This hub was just updated by someone else. Please refresh and try again." xml:space="preserve"><value>Hub này vừa được người khác cập nhật. Vui lòng tải lại và thử lại.</value></data>
+  <data name="This page is for another role. Your request was refused (HTTP 403)." xml:space="preserve"><value>Trang này dành cho vai trò khác. Yêu cầu của bạn bị từ chối (HTTP 403).</value></data>
+  <data name="To" xml:space="preserve"><value>Đến ngày</value></data>
+  <data name="Total" xml:space="preserve"><value>Tổng</value></data>
+  <data name="UC2 · Hubs &amp; capacity" xml:space="preserve"><value>UC2 · Hub &amp; công suất</value></data>
+  <data name="Unfinished orders" xml:space="preserve"><value>Đơn chưa hoàn tất</value></data>
+  <data name="Update" xml:space="preserve"><value>Cập nhật</value></data>
+  <data name="User accounts" xml:space="preserve"><value>Tài khoản người dùng</value></data>
+  <data name="View" xml:space="preserve"><value>Xem</value></data>
+  <data name="Vouchers" xml:space="preserve"><value>Mã giảm giá</value></data>
+  <data name="What" xml:space="preserve"><value>Nội dung</value></data>
+  <data name="When" xml:space="preserve"><value>Thời gian</value></data>
+  <data name="Who" xml:space="preserve"><value>Người thực hiện</value></data>
+  <data name="With this capacity the hub is:" xml:space="preserve"><value>Với công suất này, hub sẽ là:</value></data>
+  <data name="Yes, deactivate" xml:space="preserve"><value>Có, ngừng hoạt động</value></data>
+  <data name="You do not have access to this page" xml:space="preserve"><value>Bạn không có quyền truy cập trang này</value></data>
+  <data name="Your screens are being built by your teammates in this sprint." xml:space="preserve"><value>Các màn hình của bạn đang được các thành viên khác xây dựng trong sprint này.</value></data>
+  <data name="min" xml:space="preserve"><value>phút</value></data>
+  <data name="none" xml:space="preserve"><value>không có</value></data>
+  <data name="orders" xml:space="preserve"><value>đơn</value></data>
+  <data name="reached Confirmed" xml:space="preserve"><value>đã đến Đã xác nhận</value></data>
+  <data name="refusing orders" xml:space="preserve"><value>từ chối đơn</value></data>
+  <data name="{0} VND granted" xml:space="preserve"><value>đã giảm {0} VND</value></data>
+  <data name="{0} fields need attention. Nothing was saved." xml:space="preserve"><value>{0} trường cần sửa. Chưa có gì được lưu.</value></data>
+  <data name="{0} has no unfinished orders, so it can be deactivated now." xml:space="preserve"><value>{0} không còn đơn chưa hoàn tất nên có thể ngừng hoạt động ngay.</value></data>
+  <data name="{0} of {1}" xml:space="preserve"><value>{0} / {1}</value></data>
+  <data name="{0} orders in Confirmed or Preparing ÷ capacity {1}." xml:space="preserve"><value>{0} đơn Đã xác nhận hoặc Đang chế biến ÷ công suất {1}.</value></data>
+</root>

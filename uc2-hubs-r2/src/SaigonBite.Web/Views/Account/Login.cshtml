@@ -1,0 +1,28 @@
+@model LoginViewModel
+@{
+    ViewData["Title"] = L["Sign in"];
+}
+<div class="row justify-content-center">
+    <div class="col-md-7 col-lg-5">
+        <div class="sb-card p-4 mt-4">
+            <p class="sb-eyebrow">SaigonBite</p>
+            <h1 class="sb-h1">@L["Sign in"]</h1>
+            <p class="sb-lead">@L["Local Customers use their phone number. Tourists and staff use their email."]</p>
+            <form method="post" asp-action="Login">
+                <div asp-validation-summary="ModelOnly" class="sb-alert bad"></div>
+                <input type="hidden" asp-for="ReturnUrl" />
+                <div class="mb-3">
+                    <label asp-for="Identifier" class="form-label">@L["Phone number or email"]</label>
+                    <input asp-for="Identifier" class="form-control" autocomplete="username" autofocus />
+                    <span asp-validation-for="Identifier" class="sb-field-error"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Password" class="form-label">@L["Password"]</label>
+                    <input asp-for="Password" class="form-control" autocomplete="current-password" />
+                    <span asp-validation-for="Password" class="sb-field-error"></span>
+                </div>
+                <button class="btn sb-btn w-100">@L["Sign in"]</button>
+            </form>
+        </div>
+    </div>
+</div>

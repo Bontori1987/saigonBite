@@ -1,0 +1,5 @@
+@model HubLoad
+@{
+    var css = Model.Badge.ToString().ToLowerInvariant();
+}
+<span class="sb-badge @css">@L[Model.Badge.ToString()]@(Model.Badge == LoadBadge.Full ? " · " + L["refusing orders"] : "")</span>

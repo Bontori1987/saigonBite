@@ -1,0 +1,15 @@
+@model (string? Entity, IReadOnlyList<SaigonBite.Business.Auditing.AuditEntry> Entries)
+@{
+    ViewData["Title"] = L["Audit log"];
+}
+<p class="sb-eyebrow">NFR7 · @L["Admin"]</p>
+<h1 class="sb-h1">@L["Audit log"]</h1>
+<p class="sb-lead">@L["Append-only: every Admin change writes one row with who, when, and the old and new values. Rows can be read but never edited or deleted."]</p>
+<section class="sb-card">
+    <div class="d-flex flex-wrap gap-2 mb-3">
+        <a class="sb-pill @(Model.Entity is null ? "on" : "")" href="/admin/audit">@L["All"]</a>
+        <a class="sb-pill @(Model.Entity == "Hub" ? "on" : "")" href="/admin/audit?entity=Hub">@L["Hubs"]</a>
+        <a class="sb-pill @(Model.Entity == "SystemSetting" ? "on" : "")" href="/admin/audit?entity=SystemSetting">@L["Heavy-rain flag"]</a>
+    </div>
+    <partial name="_AuditTable" model="Model.Entries" />
+</section>

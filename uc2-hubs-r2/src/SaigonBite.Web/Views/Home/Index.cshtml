@@ -1,0 +1,39 @@
+@model DashboardViewModel
+@{
+    ViewData["Title"] = L["Dashboard"];
+}
+<p class="sb-eyebrow">@L["Dashboard"]</p>
+<h1 class="sb-h1">@L["Hello, {0}", User.Identity!.Name!]</h1>
+
+@if (User.IsInRole(Roles.Admin) && Model.Hubs is { } hubs)
+{
+    <p class="sb-lead">@L["Live kitchen load of every active hub and the city-wide rain flag."]</p>
+    <partial name="_RainCard" model="Model.Rain" />
+    <div class="row g-3 mt-1">
+        <div class="col-sm-4"><div class="sb-card sb-kpi"><small>@L["Active hubs"]</small><b>@hubs.ActiveCount</b></div></div>
+        <div class="col-sm-4"><div class="sb-card sb-kpi"><small>@L["Quiet now (10% off food)"]</small><b class="c-quiet">@hubs.Items.Count(i => i.Load.Badge == LoadBadge.Quiet)</b></div></div>
+        <div class="col-sm-4"><div class="sb-card sb-kpi"><small>@L["Full now (refusing orders)"]</small><b class="c-full">@hubs.Items.Count(i => i.Load.Badge == LoadBadge.Full)</b></div></div>
+    </div>
+    <section class="sb-card mt-3">
+        <div class="d-flex align-items-center mb-2">
+            <h2 class="h6 mb-0">@L["Hubs and kitchen load"]</h2>
+            <a class="ms-auto small" href="/admin/hubs">@L["Manage hubs"] →</a>
+        </div>
+        @foreach (var h in hubs.Items.OrderByDescending(i => i.Load.Percent))
+        {
+            <div class="sb-dash-row">
+                <a href="/admin/hubs/@h.Id" class="fw-semibold">@h.Name</a>
+                <partial name="_LoadBar" model="h.Load" />
+                <partial name="_Badge" model="h.Load" />
+            </div>
+        }
+    </section>
+}
+else
+{
+    <p class="sb-lead">@L["Your screens are being built by your teammates in this sprint."]</p>
+    <div class="sb-card">
+        <p class="mb-1">@L["Heavy rain right now"]: <b>@(Model.Rain.IsOn ? L["On"] : L["Off"])</b></p>
+        <small class="text-muted">@L["Customers: ordering (UC1). Kitchen Staff and Shippers: deliveries (UC6)."]</small>
+    </div>
+}

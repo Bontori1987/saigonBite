@@ -1,0 +1,25 @@
+@model IReadOnlyList<SaigonBite.Business.Auditing.AuditEntry>
+@if (Model.Count == 0)
+{
+    <p class="sb-empty">@L["No changes recorded yet."]</p>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table sb-table small align-middle">
+            <thead><tr><th>@L["When"]</th><th>@L["Who"]</th><th>@L["What"]</th><th>@L["Before"]</th><th>@L["After"]</th></tr></thead>
+            <tbody>
+            @foreach (var a in Model)
+            {
+                <tr>
+                    <td class="text-nowrap">@a.At.ToString("dd/MM/yyyy HH:mm")</td>
+                    <td>@a.ActorName <small class="text-muted d-block">@L[a.ActorRole]</small></td>
+                    <td class="text-nowrap">@a.Entity #@a.EntityId · <b>@L[a.Action]</b></td>
+                    <td><code class="sb-json">@a.OldValue</code></td>
+                    <td><code class="sb-json">@a.NewValue</code></td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+}

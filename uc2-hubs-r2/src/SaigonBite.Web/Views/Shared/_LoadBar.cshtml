@@ -1,0 +1,11 @@
+@model HubLoad
+@{
+    var css = Model.Badge.ToString().ToLowerInvariant();
+    var width = Math.Min(100m, Model.Percent);
+}
+<div class="sb-load">
+    <span class="sb-load-num">@Model.Percent.ToString("0.0")%</span>
+    <div class="sb-meter" role="meter" aria-valuenow="@Model.Percent" aria-valuemin="0" aria-valuemax="100">
+        <i class="@css" style="width:@width.ToString(System.Globalization.CultureInfo.InvariantCulture)%"></i>
+    </div>
+</div>
