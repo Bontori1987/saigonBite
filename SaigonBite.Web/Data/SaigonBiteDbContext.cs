@@ -300,7 +300,6 @@ public class SaigonBiteDbContext : DbContext
         // brought in line here. It also matches the NoAction rule UC2 (M2) applies in its own
         // context, which keeps one delete policy across both.
         foreach (var fk in modelBuilder.Model.FindEntityType("BrandHub")!.GetForeignKeys())
-            fk.DeleteBehavior = DeleteBehavior.Restrict;
-        }        
+            fk.DeleteBehavior = DeleteBehavior.Restrict;     
     }
 }
