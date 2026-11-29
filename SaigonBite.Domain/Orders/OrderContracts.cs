@@ -1,3 +1,8 @@
+﻿// ---------------------------------------------------------------------------
+// Version  : 1.1  (29 Nov 2026, M1 (Hua Thuc Nhi))
+// Changed  : ToPricingRequestFromSnapshot no longer passes CustomerType: BR13 moved to PaymentStrategyResolver.
+// Previous : 1.0 (28 Nov 2026, M1)
+// ---------------------------------------------------------------------------
 using System;
 using System.Collections.Generic;
 using SaigonBite.Domain.Entities;
@@ -12,7 +17,7 @@ public enum OrderStatus
 
 public enum ActorRole { Customer, KitchenStaff, Shipper, Admin }
 
-/// <summary>One row per status change — FR47. Feeds R2's preparation time (FR50).</summary>
+/// <summary>One row per status change â€” FR47. Feeds R2's preparation time (FR50).</summary>
 public sealed class OrderStatusHistory
 {
     public int Id { get; set; }
@@ -47,7 +52,7 @@ public sealed class OrderLine
     /// <summary>FR16: "lines of an existing order keep 45,000".</summary>
     public decimal UnitPrice { get; set; }
 
-    /// <summary>1 to 20 — BR12, FR23. Also enforced by CK_ORDER_LINE_Quantity in the schema.</summary>
+    /// <summary>1 to 20 â€” BR12, FR23. Also enforced by CK_ORDER_LINE_Quantity in the schema.</summary>
     public int Quantity { get; set; }
 
     /// <summary>Derived, never stored. Configured with Ignore in the DbContext.</summary>
@@ -86,7 +91,7 @@ public sealed class Order
 
     public List<OrderLine> Lines { get; set; } = new();
 
-    // ---- Snapshot — BR17, FR36 ----------------------------------------------------------
+    // ---- Snapshot â€” BR17, FR36 ----------------------------------------------------------
 
     public PriceSnapshot? Snapshot { get; set; }
 
@@ -97,7 +102,7 @@ public sealed class Order
     public int? VoucherId { get; set; }
     public Voucher? Voucher { get; set; }
 
-    /// <summary>Same value as Snapshot.RoundedTotal — see the class remarks.</summary>
+    /// <summary>Same value as Snapshot.RoundedTotal â€” see the class remarks.</summary>
     public decimal RoundedTotal { get; set; }
 
     // ---- Payment -------------------------------------------------------------------------
@@ -105,7 +110,7 @@ public sealed class Order
     public PaymentMethod PaymentMethod { get; set; }
 
     /// <summary>
-    /// Set by the shipper when cash equal to RoundedTotal is collected — BR14, FR44.
+    /// Set by the shipper when cash equal to RoundedTotal is collected â€” BR14, FR44.
     /// Not present in the schema on branch `DB`; the state machine's cash guard reads it, so
     /// ORDERS needs this column. To be confirmed with M2.
     /// </summary>
@@ -143,6 +148,9 @@ public sealed class Order
             throw new InvalidOperationException(
                 $"Order {Id} has no price snapshot, so it cannot be re-priced (BR17).");
 
+        // CustomerType is not passed: the engine stopped needing it when BR13 moved to
+        // PaymentStrategyResolver. The order still stores it, because the payment module reads
+        // it when charging and refunding.
         return new PricingRequest(
             Lines:             lines,
             ActiveOrdersAtHub: Snapshot.ActiveOrdersAtHub,
@@ -151,7 +159,6 @@ public sealed class Order
             PlacedAt:          Snapshot.PlacedAt,
             IsHeavyRain:       Snapshot.IsHeavyRain,
             Voucher:           Voucher?.ToPricingInput(),
-            CustomerType:      CustomerType,
             PaymentMethod:     PaymentMethod);
     }
 }

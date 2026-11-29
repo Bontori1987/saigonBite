@@ -1,7 +1,14 @@
+// ---------------------------------------------------------------------------
+// Version  : 1.1  (29 Nov 2026, M1 (Hua Thuc Nhi))
+// Changed  : Removed CustomerType from PricingRequest and PaymentMethodNotAllowed from RejectionReason. BR13 left the engine.
+// Previous : 1.0 (28 Nov 2026, M1)
+// ---------------------------------------------------------------------------
 namespace SaigonBite.Domain.Pricing;
 
 public enum PaymentMethod { MoMo, VNPay, ApplePay, PayPal, CashOnDelivery }
 
+// Kept here, not deleted: BR13 moved to PaymentStrategyResolver, but the five
+// payment strategies and the resolver all take CustomerType from this namespace.
 public enum CustomerType { Local, ForeignTourist }
 
 public enum VoucherType { Percent, Fixed }
@@ -14,8 +21,9 @@ public enum RejectionReason
     HubAtCapacity,            // BR8  — FR22
     InvalidLineQuantity,      // BR12 — FR23
     InvalidLineCount,         // BR12 — FR23
-    PaymentMethodNotAllowed,  // BR13 — FR33
     CashLimitExceeded         // BR14 — FR34
+    // BR13 (FR33) no longer rejects here: PaymentStrategyResolver throws
+    // InvalidPaymentMethodException before an order reaches the engine.
 }
 
 /// <summary>
@@ -71,7 +79,6 @@ public sealed record PricingRequest(
     DateTime PlacedAt,       // A-14: server time, Asia/Ho_Chi_Minh
     bool IsHeavyRain,
     VoucherInput? Voucher,
-    CustomerType CustomerType,
     PaymentMethod PaymentMethod);
 
 public sealed record PriceBreakdown(

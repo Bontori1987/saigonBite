@@ -1,11 +1,20 @@
+﻿// ---------------------------------------------------------------------------
+// Version  : 1.1  (29 Nov 2026, M1 (Hua Thuc Nhi))
+// Changed  : Merged DeletedAt, DeletedBy, CreatedAt and the culture-aware Name property from M3. Kept ImageUrl (FR14).
+// Previous : 1.0 (28 Nov 2026, M1)
+// ---------------------------------------------------------------------------
+using System;
+using System.Globalization;
+
 namespace SaigonBite.Domain.Entities;
 
 /// <summary>
 /// One dish on a brand's menu. Minimal shape for UC1 browsing and ordering.
-/// UC3 (M3) owns the management side and will extend this.
+/// UC3 (M3) owns the management side.
 ///
 /// Soft-delete per FR17: a deleted item disappears from menus and search but must still show
-/// in past orders and count in report R1.
+/// in past orders and count in report R1. DeletedAt, DeletedBy, CreatedAt and the culture-aware
+/// <see cref="Name"/> come from M3's version.
 /// </summary>
 public sealed class MenuItem
 {
@@ -25,11 +34,27 @@ public sealed class MenuItem
     public decimal Price { get; set; }
 
     public string? Description { get; set; }
+
+    /// <summary>FR14: a menu item carries an image.</summary>
     public string? ImageUrl { get; set; }
 
     /// <summary>FR18: an unavailable item is shown greyed out with no Add button.</summary>
     public bool IsAvailable { get; set; } = true;
 
-    /// <summary>Soft-delete flag — FR17.</summary>
+    // ---- Soft-delete, FR17 + NFR7 -------------------------------------------------------
+
     public bool IsDeleted { get; set; }
+    public DateTime? DeletedAt { get; set; }
+    public string? DeletedBy { get; set; }
+
+    public DateTime CreatedAt { get; set; } = DateTime.Now;
+
+    /// <summary>
+    /// The name to show, picked from the current UI culture (NFR3b). Not a database column â€”
+    /// the DbContext ignores it. Falls back to English when no Vietnamese name is set.
+    /// </summary>
+    public string Name =>
+        CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "vi" && !string.IsNullOrWhiteSpace(NameVi)
+            ? NameVi
+            : NameEn;
 }

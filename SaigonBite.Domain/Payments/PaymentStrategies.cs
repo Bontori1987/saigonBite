@@ -1,13 +1,23 @@
+﻿// ---------------------------------------------------------------------------
+// Version  : 1.1  (29 Nov 2026, M1 (Hua Thuc Nhi))
+// Changed  : Enum members renamed to the Pricing set: VNPay, CashOnDelivery, ForeignTourist.
+// Previous : 1.0 (29 Nov 2026, M3)
+// ---------------------------------------------------------------------------
+using SaigonBite.Domain.Pricing;
+
 namespace SaigonBite.Domain.Payments;
 
 // The 5 strategy classes (FR33, FR35, BR13, BR14). Split into one file per class if the team prefers.
+//
+// MERGED: the enum members now read VNPay, CashOnDelivery and ForeignTourist, which are the
+// names declared once in SaigonBite.Domain.Pricing. Nothing else about the design changed.
 
-// Named PaymentSets (not "Eligibility") so it cannot clash with Nhi's eligibility code.
+/// <summary>Named PaymentSets, not "Eligibility", so it cannot clash with the engine's BR13 check.</summary>
 internal static class PaymentSets
 {
     public static readonly IReadOnlySet<CustomerType> LocalOnly   = new HashSet<CustomerType> { CustomerType.Local };
-    public static readonly IReadOnlySet<CustomerType> TouristOnly = new HashSet<CustomerType> { CustomerType.Tourist };
-    public static readonly IReadOnlySet<CustomerType> Everyone    = new HashSet<CustomerType> { CustomerType.Local, CustomerType.Tourist };
+    public static readonly IReadOnlySet<CustomerType> TouristOnly = new HashSet<CustomerType> { CustomerType.ForeignTourist };
+    public static readonly IReadOnlySet<CustomerType> Everyone    = new HashSet<CustomerType> { CustomerType.Local, CustomerType.ForeignTourist };
 }
 
 public abstract class SimulatedOnlineStrategy(IMockPaymentGateway gateway) : IPaymentStrategy
@@ -32,7 +42,7 @@ public sealed class MoMoPayment(IMockPaymentGateway gateway) : SimulatedOnlineSt
 /// <summary>Local Customers only (BR13).</summary>
 public sealed class VnPayPayment(IMockPaymentGateway gateway) : SimulatedOnlineStrategy(gateway)
 {
-    public override PaymentMethod Method => PaymentMethod.VnPay;
+    public override PaymentMethod Method => PaymentMethod.VNPay;
     public override IReadOnlySet<CustomerType> AllowedFor => PaymentSets.LocalOnly;
 }
 
@@ -50,10 +60,15 @@ public sealed class PayPalPayment(IMockPaymentGateway gateway) : SimulatedOnline
     public override IReadOnlySet<CustomerType> AllowedFor => PaymentSets.TouristOnly;
 }
 
-/// <summary>Both customer types; only when the rounded total is within the limit (BR14, inclusive).</summary>
+/// <summary>
+/// Both customer types, and only while the rounded total is within the limit (BR14, inclusive).
+/// The limit comes from PricingPolicy.CashLimit, so the number is declared once (NFR2a).
+/// PricingEngine already refuses an over-limit COD order before one can be created; this is the
+/// guard at charge time, not a second definition of the rule.
+/// </summary>
 public sealed class CodPayment(PaymentOptions options) : IPaymentStrategy
 {
-    public PaymentMethod Method => PaymentMethod.Cod;
+    public PaymentMethod Method => PaymentMethod.CashOnDelivery;
     public IReadOnlySet<CustomerType> AllowedFor => PaymentSets.Everyone;
 
     public PaymentResult Charge(PaymentRequest request) =>

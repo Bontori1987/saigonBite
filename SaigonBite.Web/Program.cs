@@ -6,6 +6,9 @@ using Microsoft.EntityFrameworkCore;
 // Where SaigonBiteDbContext and SeedData live.
 using SaigonBite.Web.Data;
 
+//where AddSaigonBitePayments extension method lives in this namespace.
+using SaigonBite.Web.Payments;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
@@ -24,6 +27,22 @@ builder.Services.AddControllersWithViews();
 // Must come BEFORE builder.Build(), which freezes the service collection.
 builder.Services.AddDbContext<SaigonBiteDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+
+// Register the payment module: the five IPaymentStrategy implementations, the resolver that
+// picks between them, the simulated gateway and its approve/decline switch, and IPaymentService.
+
+// WHY ONE CALL INSTEAD OF NINE LINES HERE: NFR2b promises that a sixth payment method costs
+// one new class plus one registration line. Keeping all nine registrations inside
+// AddSaigonBitePayments means that line has exactly one place to go, and Program.cs never
+// has to change again. The Change Request Impact Note (section 3.3) cites that method as the
+// evidence.
+
+// WHY IT MATTERS FOR BR13: since BR13 moved out of PricingEngine, PaymentStrategyResolver is
+// the only thing that refuses a method the customer may not use. If this line is missing, the
+// controller cannot resolve IPaymentService and checkout throws at runtime rather than
+// rejecting the order cleanly.
+// Must come BEFORE builder.Build(), like every other service registration.
+builder.Services.AddSaigonBitePayments(builder.Configuration);
 
 var app = builder.Build();
 
