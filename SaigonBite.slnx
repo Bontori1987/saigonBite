@@ -1,5 +1,11 @@
-<Solution>
-  <Project Path="SaigonBite.Domain/SaigonBite.Domain.csproj" />
-  <Project Path="SaigonBite.Tests/SaigonBite.Tests.csproj" />
-  <Project Path="SaigonBite.Web/SaigonBite.Web.csproj" />
+﻿<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/SaigonBite.Domain/SaigonBite.Domain.csproj" />
+    <Project Path="src/SaigonBite.Data/SaigonBite.Data.csproj" />
+    <Project Path="src/SaigonBite.Business/SaigonBite.Business.csproj" />
+    <Project Path="src/SaigonBite.Web/SaigonBite.Web.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/SaigonBite.Tests/SaigonBite.Tests.csproj" />
+  </Folder>
 </Solution>
