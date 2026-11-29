@@ -72,9 +72,27 @@ public class SaigonBiteDbContext : DbContext
                 "CK_HUB_KitchenCapacity", "[KitchenCapacity] BETWEEN 1 AND 200"));
 
             // A-11: a brand can be operated by several hubs.
+            // hub.HasMany(h => h.Brands)
+            //    .WithMany(b => b.Hubs)
+            //    .UsingEntity(join => join.ToTable("HUB_BRAND"));
+                        // A-11: a brand can be operated by several hubs.
+                        
+            // The column names and the key order are set explicitly rather than
+            // left to convention. EF would name the shadow keys HubsId and
+            // BrandsId after the skip navigations, but UC2 (M2) maps the same
+            // HUB_BRAND table with HubId and BrandId and a key order of
+            // (HubId, BrandId). Two contexts describing one table in two shapes
+            // would make the second migration to run try to rebuild the first
+            // one's table, so the shape is aligned here instead.
             hub.HasMany(h => h.Brands)
                .WithMany(b => b.Hubs)
-               .UsingEntity(join => join.ToTable("HUB_BRAND"));
+               .UsingEntity(join =>
+               {
+                   join.ToTable("HUB_BRAND");
+                   join.Property<int>("HubsId").HasColumnName("HubId");
+                   join.Property<int>("BrandsId").HasColumnName("BrandId");
+                   join.HasKey("HubsId", "BrandsId");
+               });
         });
 
         // ---- BRAND -----------------------------------------------------------------------
