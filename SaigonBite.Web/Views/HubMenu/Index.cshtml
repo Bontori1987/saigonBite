@@ -1,0 +1,34 @@
+@model SaigonBite.Web.ViewModels.HubMenuVm
+@{ ViewData["Title"] = Model.HubName; }
+<h1 class="h3 mb-3">@Model.HubName</h1>
+<form method="get" class="row g-2 mb-3">
+  <input type="hidden" name="hubId" value="@Model.HubId" />
+  <div class="col-12 col-md-5"><input class="form-control" name="q" value="@Model.Q" placeholder="@L["Common.Search"]" /></div>
+  <div class="col-8 col-md-4">
+    <select class="form-select" name="category">
+      <option value="">@L["Menu.AllCategories"]</option>
+      @foreach (var c in Model.Categories) { <option value="@c" selected="@(c == Model.Category)">@c</option> }
+    </select></div>
+  <div class="col-4 col-md-3"><button class="btn btn-outline-secondary w-100">@L["Common.Filter"]</button></div>
+</form>
+
+@if (!Model.Items.Any()) { <div class="alert alert-light border">@L["Menu.Empty"]</div> }
+@foreach (var brand in Model.Items.GroupBy(i => i.Brand.Name))
+{
+  <h2 class="h5 mt-4">@brand.Key</h2>
+  @foreach (var cat in brand.GroupBy(i => i.Category))
+  {
+    <div class="small text-muted mb-1">@cat.Key</div>
+    <ul class="list-group mb-3">
+    @foreach (var i in cat)
+    {
+      <li class="list-group-item d-flex align-items-center gap-3 @(i.IsAvailable ? "" : "opacity-50")">
+        <div class="flex-grow-1"><strong>@i.Name</strong><div class="small text-muted">@i.Description</div></div>
+        <div>@i.Price.ToString("N0")</div>
+        @if (i.IsAvailable) { <button class="btn btn-sm btn-primary" type="button">@L["Menu.Add"]</button> }   @* FR18: no Add button when unavailable *@
+        else { <span class="badge text-bg-secondary">@L["Menu.Unavailable"]</span> }
+      </li>
+    }
+    </ul>
+  }
+}

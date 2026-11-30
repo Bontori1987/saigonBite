@@ -1,0 +1,36 @@
+@model SaigonBite.Web.Controllers.Admin.RevenueVm
+@{ ViewData["Title"] = L["Report.R1"].Value; var vnd = new System.Globalization.CultureInfo("vi-VN"); }
+<h1 class="h3 mb-3">@L["Report.R1"]</h1>
+@if (TempData["Error"] is string err) { <div class="alert alert-warning">@err</div> }
+<form method="get" class="row g-2 align-items-end mb-4">
+  <div class="col-6 col-md-3"><label class="form-label">@L["Report.From"]</label><input type="date" name="from" class="form-control" value="@Model.From.ToString("yyyy-MM-dd")" /></div>
+  <div class="col-6 col-md-3"><label class="form-label">@L["Report.To"]</label><input type="date" name="to" class="form-control" value="@Model.To.ToString("yyyy-MM-dd")" /></div>
+  <div class="col-12 col-md-3"><button class="btn btn-primary">@L["Report.Run"]</button></div>
+</form>
+
+<div class="row g-3 mb-4">
+  <div class="col-6 col-md-3"><div class="card"><div class="card-body"><div class="small text-muted">@L["Report.Total"]</div><div class="h4 mb-0">@Model.Report.TotalRevenue.ToString("N0", vnd) ₫</div></div></div></div>
+  <div class="col-6 col-md-3"><div class="card"><div class="card-body"><div class="small text-muted">@L["Report.Orders"]</div><div class="h4 mb-0">@Model.Report.OrderCount</div></div></div></div>
+</div>
+
+@if (Model.Report.OrderCount == 0) { <p class="text-muted">@L["Report.NoData"]</p> }
+else
+{
+  <h2 class="h5">@L["Report.ByBrandCategory"]</h2>
+  <div class="table-responsive mb-4"><table class="table table-sm align-middle">
+    <thead><tr><th>@L["Report.Brand"]</th><th>@L["Report.Category"]</th><th class="text-end">@L["Report.Units"]</th><th class="text-end">@L["Report.Revenue"]</th></tr></thead>
+    <tbody>
+    @foreach (var r in Model.Report.ByBrandCategory)
+    { <tr><td>@r.Brand</td><td>@r.Category</td><td class="text-end">@r.Units</td><td class="text-end">@r.Revenue.ToString("N0", vnd) ₫</td></tr> }
+    </tbody></table></div>
+  <p class="small text-muted">@L["Report.ItemNote"]</p>
+
+  <h2 class="h5">@L["Report.ByPayment"]</h2>
+  <div class="table-responsive"><table class="table table-sm align-middle">
+    <thead><tr><th>@L["Report.Method"]</th><th class="text-end">@L["Report.Orders"]</th><th class="text-end">@L["Report.Revenue"]</th></tr></thead>
+    <tbody>
+    @foreach (var r in Model.Report.ByPaymentMethod)
+    { <tr><td>@r.Method</td><td class="text-end">@r.Orders</td><td class="text-end">@r.Revenue.ToString("N0", vnd) ₫</td></tr> }
+    </tbody></table></div>
+  <p class="small text-muted">@L["Report.ExcludedNote"]</p>
+}

@@ -1,0 +1,27 @@
+@model SaigonBite.Web.ViewModels.CreateStaffVm
+@{ ViewData["Title"] = L["Users.New"].Value; }
+<h1 class="h3 mb-3">@L["Users.New"]</h1>
+<form method="post" asp-action="Create" style="max-width:520px">
+  <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2"></div>
+  <div class="mb-3"><label class="form-label" asp-for="Role">@L["Users.Role"]</label>
+    <select class="form-select" asp-for="Role" id="role">
+      <option value="KitchenStaff">@L["Role.KitchenStaff"]</option><option value="Shipper">@L["Role.Shipper"]</option><option value="Admin">@L["Role.Admin"]</option></select></div>
+  <div class="mb-3"><label class="form-label" asp-for="FullName">@L["Account.FullName"]</label>
+    <input class="form-control" asp-for="FullName" /><span class="text-danger small">@Html.ValidationMessageFor(m => m.FullName)</span></div>
+  <div class="mb-3"><label class="form-label" asp-for="Email">@L["Account.Email"]</label>
+    <input class="form-control" asp-for="Email" /><span class="text-danger small">@Html.ValidationMessageFor(m => m.Email)</span></div>
+  <div class="mb-3" id="hubField"><label class="form-label" asp-for="HubId">@L["Users.Hub"]</label>
+    <select class="form-select" asp-for="HubId" asp-items="Model.Hubs"><option value="">—</option></select>
+    <span class="text-danger small">@Html.ValidationMessageFor(m => m.HubId)</span></div>
+  <div class="mb-3"><label class="form-label" asp-for="Password">@L["Users.TempPassword"]</label>
+    <input class="form-control" asp-for="Password" type="password" /><span class="text-danger small">@Html.ValidationMessageFor(m => m.Password)</span></div>
+  <button class="btn btn-primary">@L["Users.Create"]</button>
+  <a class="btn btn-outline-secondary" asp-action="Index">@L["Common.Cancel"]</a>
+</form>
+@section Scripts {
+<script>
+  const role = document.getElementById('role'), hub = document.getElementById('hubField');
+  const sync = () => hub.hidden = role.value !== 'KitchenStaff';
+  role.addEventListener('change', sync); sync();
+</script>
+}

@@ -1,0 +1,16 @@
+@model SaigonBite.Web.Services.Settings.RainState
+@{ ViewData["Title"] = L["Rain.Title"].Value; }
+<h1 class="h3 mb-3">@L["Rain.Title"]</h1>
+<div class="card" style="max-width:32rem"><div class="card-body">
+  <p class="mb-2">@L["Rain.Status"]:
+    <span class="badge @(Model.IsOn ? "text-bg-primary" : "text-bg-secondary")">@(Model.IsOn ? L["Rain.On"] : L["Rain.Off"])</span></p>
+  @if (Model.ChangedAt is not null)
+  {
+    <p class="small text-muted">@L["Rain.LastChange"]: @Model.ChangedAt.Value.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</p>
+  }
+  <p class="small text-muted">@L["Rain.Note"]</p>
+  <form method="post" asp-action="Set">
+    <input type="hidden" name="on" value="@((!Model.IsOn).ToString().ToLower())" />
+    <button class="btn @(Model.IsOn ? "btn-outline-secondary" : "btn-primary")">@(Model.IsOn ? L["Rain.TurnOff"] : L["Rain.TurnOn"])</button>
+  </form>
+</div></div>

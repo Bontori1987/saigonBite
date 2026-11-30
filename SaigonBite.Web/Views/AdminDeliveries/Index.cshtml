@@ -1,0 +1,44 @@
+@using SaigonBite.Web.Controllers.Admin
+@model AdminDeliveriesVm
+@{ ViewData["Title"] = L["Deliveries.Title"].Value; }
+<h1 class="h3 mb-3">@L["Deliveries.Title"]</h1>
+@if (TempData["Error"] is string err) { <div class="alert alert-danger">@err</div> }
+<form method="get" class="row g-2 mb-3">
+  <div class="col-6 col-md-3"><input class="form-control" type="number" name="hubId" value="@Model.HubId" placeholder="@L["Users.Hub"] ID" /></div>
+  <div class="col-6 col-md-3">
+    <select class="form-select" name="shipperId"><option value="">@L["Deliveries.AllShippers"]</option>
+      @foreach (var s in Model.Shippers) { <option value="@s.Id" selected="@(s.Id == Model.ShipperId)">@s.FullName</option> }
+    </select></div>
+  <div class="col-6 col-md-3">
+    <select class="form-select" name="status"><option value="">@L["Deliveries.AllOutcomes"]</option>
+      @foreach (var st in Enum.GetValues<OrderStatus>()) { <option value="@st" selected="@(st == Model.Status)">@L["Order." + st]</option> }
+    </select></div>
+  <div class="col-6 col-md-3"><button class="btn btn-outline-secondary w-100">@L["Common.Filter"]</button></div>
+</form>
+<div class="table-responsive"><table class="table align-middle">
+  <thead><tr><th>@L["Delivery.Order"]</th><th>@L["Delivery.Placed"]</th><th>@L["Item.Status"]</th><th>@L["Deliveries.Shipper"]</th><th class="text-end">@L["Delivery.Total"]</th><th></th></tr></thead>
+  <tbody>
+  @foreach (var o in Model.Rows)
+  {
+    <tr>
+      <td><strong>#@o.OrderId</strong></td><td>@o.PlacedAt.ToLocalTime().ToString("dd/MM HH:mm")</td>
+      <td><span class="badge text-bg-secondary">@L["Order." + o.Status]</span></td>
+      <td>@(o.ShipperName ?? "—")</td><td class="text-end">@o.Total.ToString("N0")</td>
+      <td class="text-end">
+        @if (o.Status == OrderStatus.Ready)
+        {
+          <form method="post" asp-action="Assign" class="d-inline-flex gap-1"><input type="hidden" name="orderId" value="@o.OrderId" />
+            <select class="form-select form-select-sm" name="shipperId" required style="width:150px">
+              @foreach (var s in Model.Shippers) { <option value="@s.Id">@s.FullName</option> }</select>
+            <button class="btn btn-sm btn-outline-primary">@L["Deliveries.Assign"]</button></form>
+        }
+        else if (o.Status == OrderStatus.Confirmed)
+        {
+          <form method="post" asp-action="Cancel" class="d-inline-flex gap-1"><input type="hidden" name="orderId" value="@o.OrderId" />
+            <input class="form-control form-control-sm" name="reason" placeholder="@L["Delivery.Reason"]" required style="width:170px" />
+            <button class="btn btn-sm btn-outline-danger">@L["Deliveries.Cancel"]</button></form>
+        }
+      </td>
+    </tr>
+  }
+  </tbody></table></div>
