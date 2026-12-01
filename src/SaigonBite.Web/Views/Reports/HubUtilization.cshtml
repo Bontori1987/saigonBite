@@ -96,7 +96,7 @@ else if (r is not null)
                 </table>
             </div>
         }
-        <div class="sb-note">i&nbsp; @L["Orders handled = orders placed in the range that reached Confirmed. Discounts count orders with Q > 0 that were not Cancelled. The CSV export carries the same rows and the same totals as this screen."]</div>
+        <div class="sb-note"><b>@L["Note:"]</b> @L["Orders handled = orders placed in the range that reached Confirmed. Discounts count orders with Q > 0 that were not Cancelled. The CSV export carries the same rows and the same totals as this screen."]</div>
         <p class="small text-muted mt-2 mb-0">@L["Generated {0} (Vietnam time).", r.GeneratedAt.ToString("dd/MM/yyyy HH:mm")]</p>
     </section>
 }
