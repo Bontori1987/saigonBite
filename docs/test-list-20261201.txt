@@ -1,0 +1,458 @@
+﻿  Determining projects to restore...
+  All projects are up-to-date for restore.
+  SaigonBite.Domain -> D:\repos\saigonBite\src\SaigonBite.Domain\bin\Debug\net10.0\SaigonBite.Domain.dll
+  SaigonBite.Data -> D:\repos\saigonBite\src\SaigonBite.Data\bin\Debug\net10.0\SaigonBite.Data.dll
+  SaigonBite.Business -> D:\repos\saigonBite\src\SaigonBite.Business\bin\Debug\net10.0\SaigonBite.Business.dll
+  SaigonBite.Web -> D:\repos\saigonBite\src\SaigonBite.Web\bin\Debug\net10.0\SaigonBite.Web.dll
+  SaigonBite.Tests -> D:\repos\saigonBite\tests\SaigonBite.Tests\bin\Debug\net10.0\SaigonBite.Tests.dll
+Test run for D:\repos\saigonBite\tests\SaigonBite.Tests\bin\Debug\net10.0\SaigonBite.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.14)
+[xUnit.net 00:00:00.23]   Discovering: SaigonBite.Tests
+[xUnit.net 00:00:00.49]   Discovered:  SaigonBite.Tests
+[xUnit.net 00:00:00.65]   Starting:    SaigonBite.Tests
+  Passed T-29 a fixed voucher is clamped to (S - Q) [24 ms]
+  Passed BR14 the COD limit reads the rounded total(testId: "T-48", subtotal: 1000500, expectedRaw: 1000500, expectedRounded: 1001000, expectAccepted: False) [29 ms]
+  Passed BR8 hub load protection(testId: "T-23", activeOrders: 89, expectAccepted: True) [24 ms]
+  Passed BR11 rounding to nearest 1,000, half rounds up(testId: "T-34", subtotal: 54999, expectedQuiet: 5499.8999999999996, expectedRaw: 64499.099999999999, expectedRounded: 64000) [24 ms]
+  Passed T-18 one unit below the free-delivery threshold [24 ms]
+  Passed T-30 specification worked example [24 ms]
+  Passed BR9 a FIXED voucher amount must be greater than 0(testId: "T-62", value: 1, expected: None) [22 ms]
+  Passed BR3 delivery fee bands(testId: "T-08", km: 5.0099999999999998, expectedFee: 37000, expectedTotal: 137000) [24 ms]
+  Passed BR2 coverage boundary(testId: "T-03", km: 8, expectAccepted: True) [22 ms]
+  Passed SaigonBite.Tests.Payments.PaymentStrategyTests.BR14_cod_limit(amount: 1000001, ok: False) [30 ms]
+  Passed BR8 hub load protection(testId: "T-24", activeOrders: 90, expectAccepted: False) [< 1 ms]
+  Passed BR9 a FIXED voucher amount must be greater than 0(testId: "T-61", value: 0, expected: FixedValueNotPositive) [< 1 ms]
+  Passed BR2 coverage boundary(testId: "T-04", km: 8.0099999999999998, expectAccepted: False) [< 1 ms]
+  Passed BR3 delivery fee bands(testId: "T-05", km: 2, expectedFee: 15000, expectedTotal: 115000) [< 1 ms]
+  Passed BR11 rounding to nearest 1,000, half rounds up(testId: "T-33", subtotal: 55000, expectedQuiet: 5500, expectedRaw: 64500, expectedRounded: 65000) [1 ms]
+  Passed BR14 the COD limit reads the rounded total(testId: "T-46", subtotal: 1000000, expectedRaw: 1000000, expectedRounded: 1000000, expectAccepted: True) [< 1 ms]
+  Passed BR11 rounding to nearest 1,000, half rounds up(testId: "T-32", subtotal: 55500, expectedQuiet: 5550, expectedRaw: 64950, expectedRounded: 65000) [< 1 ms]
+  Passed BR3 delivery fee bands(testId: "T-03", km: 8, expectedFee: 51000, expectedTotal: 151000) [< 1 ms]
+  Passed BR3 delivery fee bands(testId: "T-06", km: 2.0099999999999998, expectedFee: 20000, expectedTotal: 120000) [< 1 ms]
+  Passed BR14 the COD limit reads the rounded total(testId: "T-47", subtotal: 1000400, expectedRaw: 1000400, expectedRounded: 1000000, expectAccepted: True) [< 1 ms]
+  Passed BR3 delivery fee bands(testId: "T-07", km: 5, expectedFee: 30000, expectedTotal: 130000) [< 1 ms]
+  Passed BR1 minimum order subtotal(testId: "T-02", subtotal: 50000, expectAccepted: True) [< 1 ms]
+  Passed BR7 Quiet Kitchen threshold(testId: "T-21", activeOrders: 29, expectedQuiet: 10000, expectedTotal: 105000) [< 1 ms]
+  Passed T-35 intermediate values are never rounded [< 1 ms]
+  Passed T-20 free delivery does not waive the rain surcharge [< 1 ms]
+  Passed T-60 a PERCENT voucher without a maximum discount is rejected [< 1 ms]
+  Passed T-49 the cash limit does not restrict non-cash payment [< 1 ms]
+  Passed BR1 minimum order subtotal(testId: "T-01", subtotal: 49999, expectAccepted: False) [< 1 ms]
+  Passed T-25 a voucher below its minimum subtotal is refused [1 ms]
+  Passed BR7 Quiet Kitchen threshold(testId: "T-22", activeOrders: 30, expectedQuiet: 0, expectedTotal: 115000) [< 1 ms]
+  Passed T-19 at the threshold both D and R are waived [< 1 ms]
+  Passed T-31 the percentage voucher is taken on (S - Q), not on S [1 ms]
+  Passed T-02 total at the minimum subtotal [< 1 ms]
+  Passed T-58 voucher codes are unique, whatever their case [< 1 ms]
+  Passed BR9 percentage voucher value and cap(testId: "T-27", subtotal: 300000, expectedVoucher: 30000, expectedTotal: 270000) [< 1 ms]
+  Passed T-59 valid-to before valid-from is rejected [< 1 ms]
+  Passed BR9 percentage voucher value and cap(testId: "T-28", subtotal: 400000, expectedVoucher: 30000, expectedTotal: 370000) [< 1 ms]
+  Passed BR9 percentage voucher value and cap(testId: "T-26", subtotal: 100000, expectedVoucher: 10000, expectedTotal: 105000) [< 1 ms]
+  Passed FR19 a one-day voucher is valid (A-09) [< 1 ms]
+  Passed BR9 a PERCENT voucher value must be 1 to 100(testId: "T-55", value: 1, expected: None) [< 1 ms]
+  Passed BR9 a PERCENT voucher value must be 1 to 100(testId: "T-54", value: 0, expected: PercentOutOfRange) [< 1 ms]
+  Passed BR9 a PERCENT voucher value must be 1 to 100(testId: "T-57", value: 101, expected: PercentOutOfRange) [< 1 ms]
+  Passed BR9 a PERCENT voucher value must be 1 to 100(testId: "T-56", value: 100, expected: None) [< 1 ms]
+  Passed SaigonBite.Tests.Payments.PaymentStrategyTests.BR14_cod_limit(amount: 1000000, ok: True) [7 ms]
+  Passed SaigonBite.Tests.Payments.PaymentStrategyTests.BR14_cod_limit(amount: 0, ok: False) [< 1 ms]
+  Passed BR13 the payment method must match the customer group(testId: "T-45", customer: ForeignTourist, method: PayPal, expectAllowed: True) [8 ms]
+  Passed BR9 voucher validity window and active flag(testId: "T-51", fromYear: 2026, fromMonth: 1, fromDay: 1, toYear: 2026, toMonth: 11, toDay: 29, isActive: True, expectedVoucher: 0, expectedTotal: 115000) [2 ms]
+  Passed BR9 voucher validity window and active flag(testId: "T-52", fromYear: 2026, fromMonth: 12, fromDay: 1, toYear: 2027, toMonth: 12, toDay: 31, isActive: True, expectedVoucher: 0, expectedTotal: 115000) [1 ms]
+  Passed BR9 voucher validity window and active flag(testId: "T-50", fromYear: 2026, fromMonth: 1, fromDay: 1, toYear: 2026, toMonth: 11, toDay: 30, isActive: True, expectedVoucher: 10000, expectedTotal: 105000) [< 1 ms]
+  Passed BR9 voucher validity window and active flag(testId: "T-53", fromYear: 2026, fromMonth: 1, fromDay: 1, toYear: 2027, toMonth: 12, toDay: 31, isActive: False, expectedVoucher: 0, expectedTotal: 115000) [< 1 ms]
+  Passed BR4 rush-hour windows(testId: "T-15", hour: 19, minute: 29, expectedRush: 3000, expectedTotal: 118000) [< 1 ms]
+  Passed BR4 rush-hour windows(testId: "T-14", hour: 17, minute: 30, expectedRush: 3000, expectedTotal: 118000) [< 1 ms]
+  Passed BR4 rush-hour windows(testId: "T-10", hour: 11, minute: 0, expectedRush: 3000, expectedTotal: 118000) [< 1 ms]
+  Passed TC-LOAD: badge for active orders and capacity (EP/BVA, BR7/BR8)(id: "TC-LOAD-10", active: 12, capacity: 10, percent: 120, badge: Full) [7 ms]
+  Passed BR4 rush-hour windows(testId: "T-16", hour: 19, minute: 30, expectedRush: 0, expectedTotal: 115000) [< 1 ms]
+  Passed BR4 rush-hour windows(testId: "T-12", hour: 13, minute: 0, expectedRush: 0, expectedTotal: 115000) [< 1 ms]
+  Passed BR4 rush-hour windows(testId: "T-11", hour: 12, minute: 59, expectedRush: 3000, expectedTotal: 118000) [< 1 ms]
+  Passed BR4 rush-hour windows(testId: "T-09", hour: 10, minute: 59, expectedRush: 0, expectedTotal: 115000) [< 1 ms]
+  Passed BR4 rush-hour windows(testId: "T-13", hour: 17, minute: 29, expectedRush: 0, expectedTotal: 115000) [< 1 ms]
+  Passed TC-LOAD: badge for active orders and capacity (EP/BVA, BR7/BR8)(id: "TC-LOAD-01", active: 0, capacity: 10, percent: 0, badge: Quiet) [< 1 ms]
+  Passed TC-LOAD: badge for active orders and capacity (EP/BVA, BR7/BR8)(id: "TC-LOAD-05", active: 31, capacity: 100, percent: 31, badge: Normal) [< 1 ms]
+  Passed TC-LOAD: badge for active orders and capacity (EP/BVA, BR7/BR8)(id: "TC-LOAD-04", active: 30, capacity: 100, percent: 30, badge: Normal) [< 1 ms]
+  Passed T-17 the heavy-rain surcharge is a flat 10,000 [< 1 ms]
+  Passed TC-LOAD: badge for active orders and capacity (EP/BVA, BR7/BR8)(id: "TC-LOAD-15", active: 6, capacity: 7, percent: 85.700000000000003, badge: Normal) [< 1 ms]
+  Passed TC-LOAD: badge for active orders and capacity (EP/BVA, BR7/BR8)(id: "TC-LOAD-13", active: 1, capacity: 3, percent: 33.299999999999997, badge: Normal) [< 1 ms]
+  Passed TC-LOAD: badge for active orders and capacity (EP/BVA, BR7/BR8)(id: "TC-LOAD-11", active: 0, capacity: 1, percent: 0, badge: Quiet) [< 1 ms]
+  Passed TC-LOAD: badge for active orders and capacity (EP/BVA, BR7/BR8)(id: "TC-LOAD-17", active: 180, capacity: 200, percent: 90, badge: Full) [< 1 ms]
+  Passed TC-LOAD: badge for active orders and capacity (EP/BVA, BR7/BR8)(id: "TC-LOAD-06", active: 62, capacity: 100, percent: 62, badge: Normal) [< 1 ms]
+  Passed TC-LOAD: badge for active orders and capacity (EP/BVA, BR7/BR8)(id: "TC-LOAD-14", active: 2, capacity: 7, percent: 28.600000000000001, badge: Quiet) [< 1 ms]
+  Passed BR15 invalid transitions are rejected by the business layer(testId: "S-02", from: Cancelled, to: Confirmed, actor: KitchenStaff) [8 ms]
+  Passed TC-LOAD: badge for active orders and capacity (EP/BVA, BR7/BR8)(id: "TC-LOAD-08", active: 90, capacity: 100, percent: 90, badge: Full) [< 1 ms]
+  Passed TC-LOAD: badge for active orders and capacity (EP/BVA, BR7/BR8)(id: "TC-LOAD-09", active: 91, capacity: 100, percent: 91, badge: Full) [< 1 ms]
+  Passed TC-LOAD: badge for active orders and capacity (EP/BVA, BR7/BR8)(id: "TC-LOAD-12", active: 1, capacity: 1, percent: 100, badge: Full) [< 1 ms]
+  Passed TC-LOAD: badge for active orders and capacity (EP/BVA, BR7/BR8)(id: "TC-LOAD-03", active: 29, capacity: 100, percent: 29, badge: Quiet) [< 1 ms]
+  Passed TC-LOAD: badge for active orders and capacity (EP/BVA, BR7/BR8)(id: "TC-LOAD-16", active: 59, capacity: 200, percent: 29.5, badge: Quiet) [< 1 ms]
+  Passed TC-LOAD: badge for active orders and capacity (EP/BVA, BR7/BR8)(id: "TC-LOAD-07", active: 89, capacity: 100, percent: 89, badge: Normal) [< 1 ms]
+  Passed TC-LOAD: badge for active orders and capacity (EP/BVA, BR7/BR8)(id: "TC-LOAD-02", active: 2, capacity: 10, percent: 20, badge: Quiet) [< 1 ms]
+  Passed BR13 the payment method must match the customer group(testId: "T-44", customer: Local, method: PayPal, expectAllowed: False) [7 ms]
+  Passed BR15 invalid transitions are rejected by the business layer(testId: "S-04", from: Ready, to: Delivered, actor: Shipper) [1 ms]
+  Passed BR13 the payment method must match the customer group(testId: "T-43", customer: ForeignTourist, method: MoMo, expectAllowed: False) [< 1 ms]
+  Passed BR12 quantity per line, 1 to 20(testId: "T-37", quantity: 1, expectAccepted: True, expectedTotal: 70000) [1 ms]
+  Passed TC-LOAD-18: capacity below 1 is rejected (A-06, no division by zero)(capacity: 0) [< 1 ms]
+  Passed TC-LOAD-18: capacity below 1 is rejected (A-06, no division by zero)(capacity: -1) [< 1 ms]
+  Passed BR12 quantity per line, 1 to 20(testId: "T-36", quantity: 0, expectAccepted: False, expectedTotal: 0) [< 1 ms]
+  Passed BR12 quantity per line, 1 to 20(testId: "T-39", quantity: 21, expectAccepted: False, expectedTotal: 0) [< 1 ms]
+  Passed BR12 quantity per line, 1 to 20(testId: "T-38", quantity: 20, expectAccepted: True, expectedTotal: 165000) [< 1 ms]
+  Passed BR15 invalid transitions are rejected by the business layer(testId: "S-06", from: OutForDelivery, to: Delivered, actor: KitchenStaff) [2 ms]
+  Passed BR15 invalid transitions are rejected by the business layer(testId: "S-03", from: Preparing, to: Cancelled, actor: Customer) [< 1 ms]
+  Passed BR15 invalid transitions are rejected by the business layer(testId: "S-05", from: Placed, to: Ready, actor: KitchenStaff) [< 1 ms]
+  Passed BR15 invalid transitions are rejected by the business layer(testId: "S-01", from: Delivered, to: Preparing, actor: KitchenStaff) [< 1 ms]
+  Passed BR12 lines per order, 1 to 30(testId: "T-40", lineCount: 30, expectAccepted: True, expectedTotal: 165000) [2 ms]
+  Passed S-09 an online-paid order is delivered without a cash confirmation [< 1 ms]
+  Passed S-08 the same transition succeeds once cash is confirmed [< 1 ms]
+  Passed S-07 a COD order cannot be delivered before cash is confirmed [< 1 ms]
+  Passed BR12 lines per order, 1 to 30(testId: "T-42", lineCount: 0, expectAccepted: False, expectedTotal: 0) [< 1 ms]
+  Passed BR12 lines per order, 1 to 30(testId: "T-41", lineCount: 31, expectAccepted: False, expectedTotal: 0) [< 1 ms]
+  Passed NFR1 a 30-line order is priced inside budget on 100 consecutive runs [25 ms]
+  Passed SaigonBite.Tests.Payments.PaymentStrategyTests.Tourist_gets_ApplePay_PayPal_Cod [54 ms]
+  Passed SaigonBite.Tests.Payments.PaymentStrategyTests.Mock_gateway_switch_declines_everything [1 ms]
+  Passed SaigonBite.Tests.Payments.PaymentStrategyTests.Gateway_decline_is_returned [2 ms]
+  Passed SaigonBite.Tests.Payments.PaymentStrategyTests.Online_refund_returns_full_amount [1 ms]
+  Passed SaigonBite.Tests.Payments.PaymentStrategyTests.BR13_forged_method_is_rejected(m: VNPay, c: ForeignTourist) [< 1 ms]
+  Passed SaigonBite.Tests.Payments.PaymentStrategyTests.BR13_forged_method_is_rejected(m: PayPal, c: Local) [< 1 ms]
+  Passed SaigonBite.Tests.Payments.PaymentStrategyTests.BR13_forged_method_is_rejected(m: MoMo, c: ForeignTourist) [< 1 ms]
+  Passed SaigonBite.Tests.Payments.PaymentStrategyTests.BR13_forged_method_is_rejected(m: ApplePay, c: Local) [< 1 ms]
+  Passed SaigonBite.Tests.Payments.PaymentStrategyTests.Cod_refund_is_nothing_to_refund [< 1 ms]
+  Passed SaigonBite.Tests.Payments.PaymentStrategyTests.Online_payment_is_Paid_with_reference [1 ms]
+  Passed SaigonBite.Tests.Payments.PaymentStrategyTests.Local_customer_gets_MoMo_VnPay_Cod [< 1 ms]
+warn: Microsoft.EntityFrameworkCore.Model.Validation[10622]
+      Entity 'Brand' has a global query filter defined and is the required end of a relationship with the entity 'HubBrand'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+warn: Microsoft.EntityFrameworkCore.Model.Validation[10622]
+      Entity 'Address' has a global query filter defined and is the required end of a relationship with the entity 'Order'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+warn: Microsoft.EntityFrameworkCore.Model.Validation[10622]
+      Entity 'MenuItem' has a global query filter defined and is the required end of a relationship with the entity 'OrderLine'. This may lead to unexpected results when the required entity is filtered out. Either configure the navigation as optional, or define matching query filters for both entities in the navigation. See https://go.microsoft.com/fwlink/?linkid=2131316 for more information.
+  Passed TC-HUB-03: a duplicate hub name is rejected without regard to case, also for a deactivated hub(name: "  SAIGON   CENTRAL HUB ", duplicate: True) [6 s]
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Testing
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: D:\repos\saigonBite\src\SaigonBite.Web
+warn: Microsoft.AspNetCore.HttpsPolicy.HttpsRedirectionMiddleware[3]
+      Failed to determine the https port for redirect.
+info: SaigonBite.Tests.SecurityTests+TestAuth[12]
+      AuthenticationScheme: Test was challenged.
+  Passed TC-RAIN-01: switching the flag on records who and when, and writes one audit row (FR12, NFR7) [6 s]
+  Passed TC-VCH-06: editing a voucher records what changed, and a voucher may keep its own code (FR19, NFR7) [6 s]
+  Passed TC-LOAD-19: FR9 check - capacity 10 with 2 Confirmed, 1 Preparing, 4 Placed is 30% Normal [6 s]
+  Passed TC-R2-08: the CSV export has the same rows and totals as the screen (FR51) [6 s]
+  Passed TC-ORD-01: a quote returns the nine components and the allowed methods, and writes nothing (FR25, BR13) [6 s]
+  Passed TC-RAIN-02: setting the flag to the value it already has changes and audits nothing [918 ms]
+info: SaigonBite.Tests.SecurityTests+TestAuth[12]
+      AuthenticationScheme: Test was challenged.
+info: SaigonBite.Tests.SecurityTests+TestAuth[12]
+      AuthenticationScheme: Test was challenged.
+info: SaigonBite.Tests.SecurityTests+TestAuth[12]
+      AuthenticationScheme: Test was challenged.
+info: SaigonBite.Tests.SecurityTests+TestAuth[12]
+      AuthenticationScheme: Test was challenged.
+info: SaigonBite.Tests.SecurityTests+TestAuth[12]
+      AuthenticationScheme: Test was challenged.
+info: SaigonBite.Tests.SecurityTests+TestAuth[12]
+      AuthenticationScheme: Test was challenged.
+info: SaigonBite.Tests.SecurityTests+TestAuth[12]
+      AuthenticationScheme: Test was challenged.
+  Passed TC-HUB-03: a duplicate hub name is rejected without regard to case, also for a deactivated hub(name: "Saigon Central Hub 2", duplicate: False) [1 s]
+  Passed TC-SEC-02: an anonymous visitor is refused on every UC2 / R2 page (NFR4)(url: "/admin/hubs/create") [7 s]
+  Passed TC-SEC-02: an anonymous visitor is refused on every UC2 / R2 page (NFR4)(url: "/admin/hubs/1/edit") [34 ms]
+  Passed TC-SEC-02: an anonymous visitor is refused on every UC2 / R2 page (NFR4)(url: "/admin/audit") [15 ms]
+  Passed TC-SEC-02: an anonymous visitor is refused on every UC2 / R2 page (NFR4)(url: "/admin/hubs/1") [4 ms]
+  Passed TC-SEC-02: an anonymous visitor is refused on every UC2 / R2 page (NFR4)(url: "/admin/hubs/1/deactivate") [25 ms]
+  Passed TC-SEC-02: an anonymous visitor is refused on every UC2 / R2 page (NFR4)(url: "/admin/reports/r2") [6 ms]
+  Passed TC-SEC-02: an anonymous visitor is refused on every UC2 / R2 page (NFR4)(url: "/admin/hubs") [5 ms]
+info: SaigonBite.Tests.SecurityTests+TestAuth[13]
+      AuthenticationScheme: Test was forbidden.
+info: SaigonBite.Tests.SecurityTests+TestAuth[13]
+      AuthenticationScheme: Test was forbidden.
+info: SaigonBite.Tests.SecurityTests+TestAuth[13]
+      AuthenticationScheme: Test was forbidden.
+info: SaigonBite.Tests.SecurityTests+TestAuth[13]
+      AuthenticationScheme: Test was forbidden.
+info: SaigonBite.Tests.SecurityTests+TestAuth[13]
+      AuthenticationScheme: Test was forbidden.
+info: SaigonBite.Tests.SecurityTests+TestAuth[13]
+      AuthenticationScheme: Test was forbidden.
+info: SaigonBite.Tests.SecurityTests+TestAuth[13]
+      AuthenticationScheme: Test was forbidden.
+info: SaigonBite.Tests.SecurityTests+TestAuth[13]
+      AuthenticationScheme: Test was forbidden.
+info: SaigonBite.Tests.SecurityTests+TestAuth[13]
+      AuthenticationScheme: Test was forbidden.
+info: SaigonBite.Tests.SecurityTests+TestAuth[13]
+      AuthenticationScheme: Test was forbidden.
+info: SaigonBite.Tests.SecurityTests+TestAuth[13]
+      AuthenticationScheme: Test was forbidden.
+info: SaigonBite.Tests.SecurityTests+TestAuth[13]
+      AuthenticationScheme: Test was forbidden.
+info: SaigonBite.Tests.SecurityTests+TestAuth[13]
+      AuthenticationScheme: Test was forbidden.
+info: SaigonBite.Tests.SecurityTests+TestAuth[13]
+      AuthenticationScheme: Test was forbidden.
+info: SaigonBite.Tests.SecurityTests+TestAuth[13]
+      AuthenticationScheme: Test was forbidden.
+info: SaigonBite.Tests.SecurityTests+TestAuth[13]
+      AuthenticationScheme: Test was forbidden.
+info: SaigonBite.Tests.SecurityTests+TestAuth[13]
+      AuthenticationScheme: Test was forbidden.
+info: SaigonBite.Tests.SecurityTests+TestAuth[13]
+      AuthenticationScheme: Test was forbidden.
+info: SaigonBite.Tests.SecurityTests+TestAuth[13]
+      AuthenticationScheme: Test was forbidden.
+  Passed TC-SEC-02: an anonymous visitor is refused on every UC2 / R2 page (NFR4)(url: "/admin/reports/r2.csv") [6 ms]
+  Passed TC-SEC-01: Kitchen Staff, Shipper and Customer get HTTP 403 on every UC2 / R2 page (NFR4, FR51)(url: "/admin/hubs") [57 ms]
+  Passed TC-SEC-01: Kitchen Staff, Shipper and Customer get HTTP 403 on every UC2 / R2 page (NFR4, FR51)(url: "/admin/hubs/1/deactivate") [12 ms]
+  Passed TC-VCH-10: a deleted voucher cannot be opened for editing or deleted twice (FR19) [1 s]
+  Passed TC-SEC-01: Kitchen Staff, Shipper and Customer get HTTP 403 on every UC2 / R2 page (NFR4, FR51)(url: "/admin/hubs/1") [13 ms]
+  Passed TC-SEC-01: Kitchen Staff, Shipper and Customer get HTTP 403 on every UC2 / R2 page (NFR4, FR51)(url: "/admin/reports/r2.csv") [13 ms]
+  Passed TC-SEC-01: Kitchen Staff, Shipper and Customer get HTTP 403 on every UC2 / R2 page (NFR4, FR51)(url: "/admin/reports/r2") [22 ms]
+  Passed TC-SEC-01: Kitchen Staff, Shipper and Customer get HTTP 403 on every UC2 / R2 page (NFR4, FR51)(url: "/admin/hubs/1/edit") [12 ms]
+info: SaigonBite.Tests.SecurityTests+TestAuth[13]
+      AuthenticationScheme: Test was forbidden.
+info: SaigonBite.Tests.SecurityTests+TestAuth[13]
+      AuthenticationScheme: Test was forbidden.
+info: SaigonBite.Tests.SecurityTests+TestAuth[13]
+      AuthenticationScheme: Test was forbidden.
+info: SaigonBite.Tests.SecurityTests+TestAuth[13]
+      AuthenticationScheme: Test was forbidden.
+info: SaigonBite.Tests.SecurityTests+TestAuth[13]
+      AuthenticationScheme: Test was forbidden.
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Testing
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: D:\repos\saigonBite\src\SaigonBite.Web
+warn: Microsoft.AspNetCore.HttpsPolicy.HttpsRedirectionMiddleware[3]
+      Failed to determine the https port for redirect.
+info: SaigonBite.Tests.SecurityTests+TestAuth[12]
+      AuthenticationScheme: Test was challenged.
+  Passed TC-SEC-01: Kitchen Staff, Shipper and Customer get HTTP 403 on every UC2 / R2 page (NFR4, FR51)(url: "/admin/audit") [12 ms]
+  Passed TC-SEC-01: Kitchen Staff, Shipper and Customer get HTTP 403 on every UC2 / R2 page (NFR4, FR51)(url: "/admin/hubs/create") [23 ms]
+  Passed TC-SEC-06: no UC2 / R2 controller depends on the database directly (strict layering, NFR2) [3 ms]
+  Passed TC-R2-05: a deactivated hub stays listed for a period in which it had orders, and is left out otherwise (FR11) [1 s]
+  Passed TC-HUB-03: a duplicate hub name is rejected without regard to case, also for a deactivated hub(name: "saigon central hub", duplicate: True) [667 ms]
+  Passed TC-SEC-03: a System Admin can open the UC2 list, the create form, R2 and its CSV(url: "/admin/reports/r2") [535 ms]
+  Passed TC-VCH-19: an order with no voucher leaves the four snapshot columns null (BR17) [822 ms]
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Testing
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: D:\repos\saigonBite\src\SaigonBite.Web
+warn: Microsoft.AspNetCore.HttpsPolicy.HttpsRedirectionMiddleware[3]
+      Failed to determine the https port for redirect.
+info: SaigonBite.Tests.SecurityTests+TestAuth[12]
+      AuthenticationScheme: Test was challenged.
+info: SaigonBite.Tests.SecurityTests+TestAuth[12]
+      AuthenticationScheme: Test was challenged.
+info: SaigonBite.Tests.SecurityTests+TestAuth[12]
+      AuthenticationScheme: Test was challenged.
+info: SaigonBite.Tests.SecurityTests+TestAuth[12]
+      AuthenticationScheme: Test was challenged.
+info: SaigonBite.Tests.SecurityTests+TestAuth[12]
+      AuthenticationScheme: Test was challenged.
+  Passed TC-VCH-SEC-02: an anonymous visitor is refused on every UC4 page (NFR4, AC9)(url: "/admin/vouchers") [8 s]
+  Passed TC-VCH-SEC-02: an anonymous visitor is refused on every UC4 page (NFR4, AC9)(url: "/admin/vouchers/1") [26 ms]
+  Passed TC-SEC-03: a System Admin can open the UC2 list, the create form, R2 and its CSV(url: "/admin/hubs") [306 ms]
+  Passed TC-VCH-SEC-02: an anonymous visitor is refused on every UC4 page (NFR4, AC9)(url: "/admin/vouchers?show=deleted") [15 ms]
+  Passed TC-VCH-SEC-02: an anonymous visitor is refused on every UC4 page (NFR4, AC9)(url: "/admin/vouchers/create") [5 ms]
+  Passed TC-VCH-SEC-02: an anonymous visitor is refused on every UC4 page (NFR4, AC9)(url: "/admin/vouchers/1/edit") [5 ms]
+  Passed TC-R2-07: an end date before the start date is refused [643 ms]
+info: SaigonBite.Tests.SecurityTests+TestAuth[13]
+      AuthenticationScheme: Test was forbidden.
+info: SaigonBite.Tests.SecurityTests+TestAuth[13]
+      AuthenticationScheme: Test was forbidden.
+info: SaigonBite.Tests.SecurityTests+TestAuth[13]
+      AuthenticationScheme: Test was forbidden.
+info: SaigonBite.Tests.SecurityTests+TestAuth[13]
+      AuthenticationScheme: Test was forbidden.
+info: SaigonBite.Tests.SecurityTests+TestAuth[13]
+      AuthenticationScheme: Test was forbidden.
+info: SaigonBite.Tests.SecurityTests+TestAuth[13]
+      AuthenticationScheme: Test was forbidden.
+info: SaigonBite.Tests.SecurityTests+TestAuth[13]
+      AuthenticationScheme: Test was forbidden.
+  Passed TC-VCH-SEC-02: an anonymous visitor is refused on every UC4 page (NFR4, AC9)(url: "/admin/vouchers/1/delete") [6 ms]
+  Passed TC-SEC-03: a System Admin can open the UC2 list, the create form, R2 and its CSV(url: "/admin/reports/r2.csv") [47 ms]
+  Passed TC-VCH-SEC-01: Kitchen Staff, Shipper and Customer get HTTP 403 on every UC4 page (NFR4, AC9)(url: "/admin/vouchers") [33 ms]
+  Passed TC-DEV-01: outside Development the switcher is indistinguishable from a route that never existed, for every role and anonymously(role: "KitchenStaff") [8 s]
+  Passed TC-DEV-01: outside Development the switcher is indistinguishable from a route that never existed, for every role and anonymously(role: "Admin") [9 ms]
+  Passed TC-VCH-SEC-01: Kitchen Staff, Shipper and Customer get HTTP 403 on every UC4 page (NFR4, AC9)(url: "/admin/vouchers/1/delete") [17 ms]
+info: SaigonBite.Tests.SecurityTests+TestAuth[13]
+      AuthenticationScheme: Test was forbidden.
+info: SaigonBite.Tests.SecurityTests+TestAuth[13]
+      AuthenticationScheme: Test was forbidden.
+info: SaigonBite.Tests.SecurityTests+TestAuth[13]
+      AuthenticationScheme: Test was forbidden.
+info: SaigonBite.Tests.SecurityTests+TestAuth[13]
+      AuthenticationScheme: Test was forbidden.
+info: SaigonBite.Tests.SecurityTests+TestAuth[13]
+      AuthenticationScheme: Test was forbidden.
+info: SaigonBite.Tests.SecurityTests+TestAuth[13]
+      AuthenticationScheme: Test was forbidden.
+  Passed TC-DEV-01: outside Development the switcher is indistinguishable from a route that never existed, for every role and anonymously(role: null) [5 ms]
+  Passed TC-ORD-18: re-pricing uses the conditions stored at placement, not today's load, weather or clock (BR17, FR38) [2 s]
+  Passed TC-DEV-01: outside Development the switcher is indistinguishable from a route that never existed, for every role and anonymously(role: "Customer") [5 ms]
+  Passed TC-VCH-SEC-01: Kitchen Staff, Shipper and Customer get HTTP 403 on every UC4 page (NFR4, AC9)(url: "/admin/vouchers?show=deleted") [52 ms]
+  Passed TC-DEV-01: outside Development the switcher is indistinguishable from a route that never existed, for every role and anonymously(role: "Shipper") [4 ms]
+  Passed TC-DEV-05: the switcher does not touch the database directly, like every other controller (NFR2) [1 ms]
+  Passed TC-VCH-SEC-01: Kitchen Staff, Shipper and Customer get HTTP 403 on every UC4 page (NFR4, AC9)(url: "/admin/vouchers/create") [14 ms]
+info: SaigonBite.Tests.SecurityTests+TestAuth[13]
+      AuthenticationScheme: Test was forbidden.
+info: SaigonBite.Tests.SecurityTests+TestAuth[13]
+      AuthenticationScheme: Test was forbidden.
+info: SaigonBite.Tests.SecurityTests+TestAuth[13]
+      AuthenticationScheme: Test was forbidden.
+info: SaigonBite.Tests.SecurityTests+TestAuth[13]
+      AuthenticationScheme: Test was forbidden.
+info: SaigonBite.Tests.SecurityTests+TestAuth[13]
+      AuthenticationScheme: Test was forbidden.
+  Passed TC-VCH-SEC-01: Kitchen Staff, Shipper and Customer get HTTP 403 on every UC4 page (NFR4, AC9)(url: "/admin/vouchers/1/edit") [16 ms]
+  Passed TC-VCH-SEC-01: Kitchen Staff, Shipper and Customer get HTTP 403 on every UC4 page (NFR4, AC9)(url: "/admin/vouchers/1") [13 ms]
+  Passed TC-HUB-03: a duplicate hub name is rejected without regard to case, also for a deactivated hub(name: "Saigon Central Hub", duplicate: True) [772 ms]
+  Passed TC-SEC-03: a System Admin can open the UC2 list, the create form, R2 and its CSV(url: "/admin/hubs/create") [317 ms]
+  Passed TC-VCH-SEC-03: a System Admin can open the UC4 list, both its tabs and the create form (AC9)(url: "/admin/vouchers?show=deleted") [265 ms]
+  Passed TC-VCH-SEC-03: a System Admin can open the UC4 list, both its tabs and the create form (AC9)(url: "/admin/vouchers/create") [74 ms]
+  Passed TC-DEV-03: no page renders the switcher outside Development [412 ms]
+  Passed TC-VCH-SEC-03: a System Admin can open the UC4 list, both its tabs and the create form (AC9)(url: "/admin/vouchers") [28 ms]
+  Passed TC-DEV-04: DevController carries [DevelopmentOnly] and is the only controller that does (code check) [3 ms]
+  Passed TC-VCH-SEC-04: VouchersController is marked [Authorize(Roles = "Admin")] with no anonymous holes, and does not touch the database (NFR2, NFR4) [2 ms]
+  Passed TC-VCH-12: BR9 measures MinSubtotal against S, not against (S - Q) and not against F (BR9 BVA)(id: "TC-VCH-12c", minSubtotal: 99999, expectedV: 9000) [706 ms]
+  Passed TC-VCH-SEC-05: a POST to a UC4 route without an anti-forgery token is rejected (NFR4d, AC9) [32 ms]
+  Passed TC-SEC-03: a System Admin can open the UC2 list, the create form, R2 and its CSV(url: "/admin/audit") [213 ms]
+  Passed TC-DEV-02: a GET on the switcher is 404 as well, so the route cannot be probed by hand [41 ms]
+  Passed TC-SEC-04: a POST without an anti-forgery token is rejected (NFR4d) [19 ms]
+info: Microsoft.Hosting.Lifetime[0]
+      Application is shutting down...
+info: Microsoft.Hosting.Lifetime[0]
+      Application is shutting down...
+info: Microsoft.Hosting.Lifetime[0]
+      Application is shutting down...
+  Passed TC-SEC-05: every UC2 / R2 controller is marked [Authorize(Roles = "Admin")] (code check, NFR2/NFR4) [2 ms]
+  Passed TC-R2-06: filtering by hub returns only that hub [748 ms]
+  Passed TC-HUB-09: a hub with an unfinished order cannot be deactivated (FR11, UC2 E2)(status: Placed) [816 ms]
+  Passed TC-ORD-22: cancelling an order paid online refunds it in full, once (BR16, FR39) [980 ms]
+  Passed TC-VCH-12: BR9 measures MinSubtotal against S, not against (S - Q) and not against F (BR9 BVA)(id: "TC-VCH-12d", minSubtotal: 95000, expectedV: 9000) [733 ms]
+  Passed TC-R2-02: orders handled counts only orders that reached Confirmed (A-13) [762 ms]
+  Passed TC-HUB-09: a hub with an unfinished order cannot be deactivated (FR11, UC2 E2)(status: Preparing) [729 ms]
+  Passed TC-VCH-12: BR9 measures MinSubtotal against S, not against (S - Q) and not against F (BR9 BVA)(id: "TC-VCH-12a", minSubtotal: 100001, expectedV: 0) [604 ms]
+  Passed TC-ORD-05: the engine's refusals reach the customer on the field that caused them (BR1, BR2, BR8, BR12)(id: "TC-ORD-05a", scenario: "below-minimum", expectedField: "Lines") [830 ms]
+  Passed TC-R2-01: FR50 check - confirmed 10:00/ready 10:20 and 10:10/10:40 average 25.0 minutes [656 ms]
+  Passed TC-RAIN-03: only a System Admin can switch the flag (NFR4)(role: Customer) [3 s]
+  Passed TC-HUB-09: a hub with an unfinished order cannot be deactivated (FR11, UC2 E2)(status: Ready) [765 ms]
+  Passed TC-VCH-12: BR9 measures MinSubtotal against S, not against (S - Q) and not against F (BR9 BVA)(id: "TC-VCH-12b", minSubtotal: 100000, expectedV: 9000) [688 ms]
+  Passed TC-ORD-05: the engine's refusals reach the customer on the field that caused them (BR1, BR2, BR8, BR12)(id: "TC-ORD-05d", scenario: "empty-cart", expectedField: "Lines") [708 ms]
+  Passed TC-R2-04: date range boundaries - From and To days are inclusive, in Vietnam time (BVA)(dayOffset: -1, hour: 23, minute: 59, included: False) [681 ms]
+  Passed TC-HUB-09: a hub with an unfinished order cannot be deactivated (FR11, UC2 E2)(status: OutForDelivery) [611 ms]
+  Passed TC-VCH-02: the money boxes accept the separators a human types, and refuse what is not a number (FR19)(id: "TC-VCH-02a", typed: "30000", expected: 30000) [569 ms]
+  Passed TC-ORD-05: the engine's refusals reach the customer on the field that caused them (BR1, BR2, BR8, BR12)(id: "TC-ORD-05e", scenario: "quantity-21", expectedField: "Lines") [668 ms]
+  Passed TC-R2-04: date range boundaries - From and To days are inclusive, in Vietnam time (BVA)(dayOffset: 0, hour: 23, minute: 59, included: True) [630 ms]
+  Passed TC-VCH-02: the money boxes accept the separators a human types, and refuse what is not a number (FR19)(id: "TC-VCH-02c", typed: "30 000", expected: 30000) [578 ms]
+  Passed TC-HUB-09: a hub with an unfinished order cannot be deactivated (FR11, UC2 E2)(status: Confirmed) [697 ms]
+  Passed TC-R2-04: date range boundaries - From and To days are inclusive, in Vietnam time (BVA)(dayOffset: 1, hour: 0, minute: 0, included: False) [548 ms]
+  Passed TC-ORD-05: the engine's refusals reach the customer on the field that caused them (BR1, BR2, BR8, BR12)(id: "TC-ORD-05c", scenario: "hub-full", expectedField: "HubId") [833 ms]
+  Passed TC-VCH-02: the money boxes accept the separators a human types, and refuse what is not a number (FR19)(id: "TC-VCH-02b", typed: "30,000", expected: 30000) [596 ms]
+  Passed TC-HUB-02: kitchen capacity must be a whole number from 1 to 200 (EP/BVA, A-06, FR8)(id: "TC-HUB-02b", capacity: "1", accepted: True) [631 ms]
+  Passed TC-R2-04: date range boundaries - From and To days are inclusive, in Vietnam time (BVA)(dayOffset: 0, hour: 0, minute: 0, included: True) [659 ms]
+  Passed TC-ORD-05: the engine's refusals reach the customer on the field that caused them (BR1, BR2, BR8, BR12)(id: "TC-ORD-05b", scenario: "too-far", expectedField: "HubId") [709 ms]
+  Passed TC-HUB-02: kitchen capacity must be a whole number from 1 to 200 (EP/BVA, A-06, FR8)(id: "TC-HUB-02c", capacity: "2", accepted: True) [577 ms]
+  Passed TC-VCH-01: creating a voucher writes the row and one audit entry in the same transaction (FR19, NFR7) [725 ms]
+  Passed TC-R2-09: current load in R2 comes from the same HubLoadCalculator as the hub list [798 ms]
+  Passed TC-HUB-02: kitchen capacity must be a whole number from 1 to 200 (EP/BVA, A-06, FR8)(id: "TC-HUB-02e", capacity: "200", accepted: True) [686 ms]
+  Passed TC-ORD-19: items can only be changed while the order is still Placed (FR38)(status: Confirmed) [866 ms]
+  Passed TC-RAIN-03: only a System Admin can switch the flag (NFR4)(role: Shipper) [3 s]
+  Passed TC-VCH-22: an order placed before the snapshot columns existed falls back to the voucher row and keeps its discount (BR17) [937 ms]
+  Passed TC-R2-03: Quiet Kitchen discounts count orders with Q > 0 that were not Cancelled, with the VND total (A-13) [753 ms]
+  Passed TC-HUB-02: kitchen capacity must be a whole number from 1 to 200 (EP/BVA, A-06, FR8)(id: "TC-HUB-02a", capacity: "0", accepted: False) [628 ms]
+  Passed TC-RAIN-03: only a System Admin can switch the flag (NFR4)(role: KitchenStaff) [563 ms]
+  Passed TC-ORD-19: items can only be changed while the order is still Placed (FR38)(status: Cancelled) [812 ms]
+  Passed TC-VCH-14: a fixed discount never exceeds (S - Q), so the food total reaches 0 but never goes negative (BR9 BVA)(id: "TC-VCH-14b", value: 90000, expectedV: 90000) [625 ms]
+  Passed TC-HUB-02: kitchen capacity must be a whole number from 1 to 200 (EP/BVA, A-06, FR8)(id: "TC-HUB-02g", capacity: "-1", accepted: False) [541 ms]
+  Passed TC-ORD-19: items can only be changed while the order is still Placed (FR38)(status: Preparing) [601 ms]
+  Passed TC-VCH-14: a fixed discount never exceeds (S - Q), so the food total reaches 0 but never goes negative (BR9 BVA)(id: "TC-VCH-14c", value: 120000, expectedV: 90000) [542 ms]
+  Passed TC-HUB-02: kitchen capacity must be a whole number from 1 to 200 (EP/BVA, A-06, FR8)(id: "TC-HUB-02f", capacity: "201", accepted: False) [577 ms]
+  Passed TC-ORD-19: items can only be changed while the order is still Placed (FR38)(status: OutForDelivery) [596 ms]
+  Passed TC-VCH-14: a fixed discount never exceeds (S - Q), so the food total reaches 0 but never goes negative (BR9 BVA)(id: "TC-VCH-14a", value: 50000, expectedV: 50000) [581 ms]
+  Passed TC-HUB-02: kitchen capacity must be a whole number from 1 to 200 (EP/BVA, A-06, FR8)(id: "TC-HUB-02d", capacity: "199", accepted: True) [565 ms]
+  Passed TC-ORD-19: items can only be changed while the order is still Placed (FR38)(status: Ready) [790 ms]
+  Passed TC-HUB-02: kitchen capacity must be a whole number from 1 to 200 (EP/BVA, A-06, FR8)(id: "TC-HUB-02h", capacity: "2.5", accepted: False) [515 ms]
+  Passed TC-VCH-15: the validity window is inclusive at both ends (BR9 BVA, A-14)(id: "TC-VCH-15d", fromDays: -30, toDays: -1, expectedV: 0) [798 ms]
+  Passed TC-HUB-02: kitchen capacity must be a whole number from 1 to 200 (EP/BVA, A-06, FR8)(id: "TC-HUB-02j", capacity: "", accepted: False) [521 ms]
+  Passed TC-VCH-15: the validity window is inclusive at both ends (BR9 BVA, A-14)(id: "TC-VCH-15b", fromDays: 0, toDays: 30, expectedV: 9000) [607 ms]
+  Passed TC-ORD-19: items can only be changed while the order is still Placed (FR38)(status: Delivered) [729 ms]
+  Passed TC-HUB-02: kitchen capacity must be a whole number from 1 to 200 (EP/BVA, A-06, FR8)(id: "TC-HUB-02i", capacity: "abc", accepted: False) [456 ms]
+  Passed TC-VCH-15: the validity window is inclusive at both ends (BR9 BVA, A-14)(id: "TC-VCH-15c", fromDays: -30, toDays: 0, expectedV: 9000) [598 ms]
+  Passed TC-ORD-17: changing the items replaces the lines and re-prices the order and its snapshot (FR38) [732 ms]
+  Passed TC-HUB-11: the database itself rejects a capacity outside 1-200 (CHECK constraint) [509 ms]
+  Passed TC-VCH-15: the validity window is inclusive at both ends (BR9 BVA, A-14)(id: "TC-VCH-15a", fromDays: 1, toDays: 30, expectedV: 0) [547 ms]
+  Passed TC-ORD-24: a cancelled order leaves the kitchen load, and the hub's other orders are untouched (BR8, FR9) [700 ms]
+  Passed TC-VCH-11: the badge the Admin reads is worked out from the two flags and today's date (FR19)(id: "TC-VCH-11a", active: True, fromDays: -7, toDays: 7, expected: Usable) [535 ms]
+  Passed TC-HUB-07: brands can be linked and unlinked; the change is audited (FR10, UC2 A3) [1 s]
+  Passed TC-ORD-21: a customer may cancel from Placed and Confirmed only; BR15 decides, not the view (FR39, FR46)(from: Preparing, allowed: False) [726 ms]
+  Passed TC-VCH-11: the badge the Admin reads is worked out from the two flags and today's date (FR19)(id: "TC-VCH-11b", active: False, fromDays: -7, toDays: 7, expected: Paused) [585 ms]
+  Passed TC-HUB-01: create a valid hub - active, load 0% Quiet, one audit row (FR8, NFR7) [640 ms]
+  Passed TC-VCH-11: the badge the Admin reads is worked out from the two flags and today's date (FR19)(id: "TC-VCH-11d", active: True, fromDays: -30, toDays: -1, expected: Expired) [543 ms]
+  Passed TC-ORD-21: a customer may cancel from Placed and Confirmed only; BR15 decides, not the view (FR39, FR46)(from: Placed, allowed: True) [682 ms]
+  Passed TC-VCH-11: the badge the Admin reads is worked out from the two flags and today's date (FR19)(id: "TC-VCH-11c", active: True, fromDays: 1, toDays: 30, expected: Scheduled) [487 ms]
+  Passed TC-ORD-21: a customer may cancel from Placed and Confirmed only; BR15 decides, not the view (FR39, FR46)(from: Delivered, allowed: False) [595 ms]
+  Passed TC-VCH-09: a voucher orders already used is still deleted, and those orders keep their discount (FR19, BR17) [645 ms]
+  Passed TC-ORD-21: a customer may cancel from Placed and Confirmed only; BR15 decides, not the view (FR39, FR46)(from: OutForDelivery, allowed: False) [554 ms]
+  Passed TC-VCH-03: a FR19 rule rejects on the field that caused it, and nothing is written (FR19, NFR7)(id: "TC-VCH-03f", code: "OK", value: "10", cap: "", field: "MaxDiscount") [430 ms]
+  Passed TC-ORD-21: a customer may cancel from Placed and Confirmed only; BR15 decides, not the view (FR39, FR46)(from: Ready, allowed: False) [545 ms]
+  Passed TC-ORD-21: a customer may cancel from Placed and Confirmed only; BR15 decides, not the view (FR39, FR46)(from: Confirmed, allowed: True) [609 ms]
+  Passed TC-ORD-14: the detail shows the stored breakdown and the status timeline (FR36, FR37, FR47) [653 ms]
+  Passed TC-HUB-04: no brand, unknown district, pin outside HCMC and empty fields are all reported (UC2 E1) [3 s]
+  Passed TC-ORD-11: cash on delivery is recorded as pending, not paid, until the shipper confirms it (FR35, FR44) [562 ms]
+  Passed TC-HUB-08: two Admins edit the same hub - the first save wins, the second is told to refresh (NFR5, UC2 E3) [533 ms]
+  Passed TC-ORD-06: a dish that is sold out or off the menu stops the order before anything is written (FR23) [495 ms]
+  Passed TC-HUB-06: lowering capacity 10 to 5 with 4 active orders moves the load 40% to 80% at once; stored totals unchanged (FR10, BR17) [621 ms]
+  Passed TC-ORD-04: a usable voucher is taken on (S - Q), not on S (BR9, BR10 step 3) [477 ms]
+  Passed TC-VCH-03: a FR19 rule rejects on the field that caused it, and nothing is written (FR19, NFR7)(id: "TC-VCH-03b", code: "SAI GON", value: "10", cap: "30000", field: "Code") [3 s]
+  Passed TC-ORD-02: a tourist is offered Apple Pay, PayPal and cash, never MoMo (BR13, FR33) [522 ms]
+  Passed TC-HUB-05: the list shows live load and badge, and splits active and deactivated hubs (FR9) [988 ms]
+  Passed TC-ORD-03: an unusable voucher is ignored with a reason, and the order still prices (BR9, FR32)(id: "TC-ORD-03b", code: "SWITCHEDOFF", expectedReason: "That voucher is no longer active.") [550 ms]
+  Passed TC-HUB-10: a hub whose orders are all Delivered, Cancelled or Failed is deactivated, hidden from customers, kept for history (FR11) [569 ms]
+  Passed TC-ORD-03: an unusable voucher is ignored with a reason, and the order still prices (BR9, FR32)(id: "TC-ORD-03c", code: "EXPIRED", expectedReason: "That voucher is outside its validity dates.") [513 ms]
+  Passed TC-ORD-03: an unusable voucher is ignored with a reason, and the order still prices (BR9, FR32)(id: "TC-ORD-03a", code: "NOSUCHCODE", expectedReason: "No voucher with that code.") [464 ms]
+  Passed TC-ORD-23: cancelling a cash order refunds nothing, because nothing was taken (BR16, FR39) [512 ms]
+  Passed TC-ORD-13: a dish soft-deleted after the order still appears on it, at the price paid (FR17, FR36) [539 ms]
+  Passed TC-ORD-20: a change that breaks a pricing rule is refused and nothing is saved (BR1, BR12, FR38)(id: "TC-ORD-20c", scenario: "quantity-21") [472 ms]
+  Passed TC-VCH-03: a FR19 rule rejects on the field that caused it, and nothing is written (FR19, NFR7)(id: "TC-VCH-03a", code: "", value: "10", cap: "30000", field: "Code") [3 s]
+  Passed TC-ORD-20: a change that breaks a pricing rule is refused and nothing is saved (BR1, BR12, FR38)(id: "TC-ORD-20b", scenario: "below-minimum") [490 ms]
+  Passed TC-ORD-20: a change that breaks a pricing rule is refused and nothing is saved (BR1, BR12, FR38)(id: "TC-ORD-20a", scenario: "empty") [473 ms]
+  Passed TC-ORD-07: placing writes the order, its lines, its snapshot, its first history row and a paid charge (FR35, FR36, FR47) [584 ms]
+  Passed TC-ORD-08: a stored order re-priced from its snapshot reproduces its total, even after the menu and the hub change (BR17, NFR6c) [465 ms]
+  Passed TC-ORD-12: only a customer may place an order; staff are refused (NFR4) [377 ms]
+  Passed TC-ORD-16: my orders lists only mine, newest first, with the stored total (FR37) [573 ms]
+  Passed TC-ORD-09: order codes run in sequence within the day (FR37) [489 ms]
+  Passed TC-VCH-03: a FR19 rule rejects on the field that caused it, and nothing is written (FR19, NFR7)(id: "TC-VCH-03c", code: "OK", value: "abc", cap: "30000", field: "Value") [3 s]
+  Passed TC-ORD-15: one customer cannot open, change or cancel another customer's order (NFR4) [595 ms]
+  Passed TC-ORD-10: a tourist paying by MoMo is refused on the payment field and no order is created (BR13, FR33) [442 ms]
+  Passed TC-VCH-03: a FR19 rule rejects on the field that caused it, and nothing is written (FR19, NFR7)(id: "TC-VCH-03e", code: "OK", value: "101", cap: "30000", field: "Value") [3 s]
+  Passed TC-VCH-03: a FR19 rule rejects on the field that caused it, and nothing is written (FR19, NFR7)(id: "TC-VCH-03d", code: "OK", value: "0", cap: "30000", field: "Value") [390 ms]
+  Passed TC-VCH-08: a deleted code is free to use again, because the unique index is filtered on IsDeleted (FR19) [437 ms]
+  Passed TC-VCH-18: placing an order freezes the voucher's four terms in its price snapshot (BR17, FR36) [515 ms]
+  Passed TC-VCH-13: a percentage discount is clamped by MaxDiscount, on the (S - Q) basis (BR9 BVA)(id: "TC-VCH-13b", cap: 9000, expectedV: 9000) [441 ms]
+  Passed TC-VCH-13: a percentage discount is clamped by MaxDiscount, on the (S - Q) basis (BR9 BVA)(id: "TC-VCH-13c", cap: 5000, expectedV: 5000) [454 ms]
+  Passed TC-VCH-13: a percentage discount is clamped by MaxDiscount, on the (S - Q) basis (BR9 BVA)(id: "TC-VCH-13a", cap: 10000, expectedV: 9000) [453 ms]
+  Passed TC-VCH-04: the valid-from / valid-to window may be one day but must not run backwards (FR19 BVA)(id: "TC-VCH-04c", fromDays: 0, toDays: 1, expected: True) [376 ms]
+  Passed TC-VCH-04: the valid-from / valid-to window may be one day but must not run backwards (FR19 BVA)(id: "TC-VCH-04a", fromDays: 0, toDays: -1, expected: False) [3 s]
+  Passed TC-VCH-04: the valid-from / valid-to window may be one day but must not run backwards (FR19 BVA)(id: "TC-VCH-04b", fromDays: 0, toDays: 0, expected: True) [352 ms]
+  Passed TC-VCH-16: a switched-off voucher is found and named, which is not the same answer as an unknown code (BR9, FR20) [397 ms]
+  Passed TC-VCH-05: a duplicate code is refused whatever case it is typed in (FR19) [367 ms]
+  Passed TC-VCH-24: at most one voucher per order - the code applied last is the one that counts (BR9, FR28) [440 ms]
+  Passed TC-VCH-17: BR6 waives the delivery fee on S, and a voucher cannot take the order back below the threshold (BR6, BR9) [412 ms]
+  Passed TC-VCH-21: an edit still re-prices from the frozen terms after the voucher has been gutted and soft-deleted (BR17, FR19) [518 ms]
+[xUnit.net 00:00:47.27]   Finished:    SaigonBite.Tests
+  Passed TC-VCH-20: changing the items re-prices the voucher from the snapshot, not from the voucher as it is today (BR17, FR38) [528 ms]
+  Passed TC-VCH-23: a voucher whose minimum the edited cart no longer clears stops discounting, measured on the new S (BR9, BR17) [462 ms]
+  Passed TC-VCH-07: a soft delete keeps the row, hides it from FR20 and moves it to the Admin's Deleted tab (FR19) [444 ms]
+
+Test Run Successful.
+Total tests: 291
+     Passed: 291
+ Total time: 48.3822 Seconds
