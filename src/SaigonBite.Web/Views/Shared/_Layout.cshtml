@@ -1,4 +1,4 @@
-﻿@inject IWebHostEnvironment Env
+@inject IWebHostEnvironment Env
 @{
     var path = Context.Request.Path.Value ?? "";
     var returnUrl = path + Context.Request.QueryString;
@@ -66,6 +66,16 @@
                     <a class="sb-nav @(Active("/orders/new") + Active("/orders/menu"))" href="/orders/new">@L["Order food"]</a>
                     <a class="sb-nav @(path.Equals("/orders", StringComparison.OrdinalIgnoreCase) || System.Text.RegularExpressions.Regex.IsMatch(path, @"^/orders/\d+", System.Text.RegularExpressions.RegexOptions.IgnoreCase) ? "active" : "")" href="/orders">@L["My orders"]</a>
                 }
+                @if (role == Roles.KitchenStaff)
+                {
+                    <p class="sb-eyebrow mt-3">@L["UC6 · Kitchen"]</p>
+                    <a class="sb-nav @Active("/kitchen")" href="/kitchen">@L["Kitchen.Title"]</a>
+                }
+                @if (role == Roles.Shipper)
+                {
+                    <p class="sb-eyebrow mt-3">@L["UC6 · Deliveries"]</p>
+                    <a class="sb-nav @Active("/shipper")" href="/shipper">@L["Shipper.Title"]</a>
+                }
                 @if (role == Roles.Admin)
                 {
                     <p class="sb-eyebrow mt-3">@L["UC2 · Hubs & capacity"]</p>
@@ -73,11 +83,13 @@
                     <a class="sb-nav" href="/admin/hubs/create">+ @L["New hub"]</a>
                     <p class="sb-eyebrow mt-3">@L["Reports"]</p>
                     <a class="sb-nav @Active("/admin/reports/r2")" href="/admin/reports/r2">R2 · @L["Hub utilization"]</a>
-                    <span class="sb-nav disabled" title="UC7 · 523K0043">R1 · @L["Revenue"]</span>
+                    <a class="sb-nav @Active("/admin/reports/r1")" href="/admin/reports/r1">R1 · @L["Revenue"]</a>
                     <p class="sb-eyebrow mt-3">@L["Other modules"]</p>
-                    <span class="sb-nav disabled" title="UC3 · 523K0043">@L["Menu & brands"]</span>
+                    <a class="sb-nav @Active("/admin/menu")" href="/admin/menu">@L["Menu.Title"]</a>
+                    <a class="sb-nav @Active("/admin/brands")" href="/admin/brands">@L["Brand.Title"]</a>
                     <a class="sb-nav @Active("/admin/vouchers")" href="/admin/vouchers">@L["Vouchers"]</a>
-                    <span class="sb-nav disabled" title="UC5 · 523K0043">@L["User accounts"]</span>
+                    <a class="sb-nav @Active("/admin/users")" href="/admin/users">@L["Users.Title"]</a>
+                    <a class="sb-nav @Active("/admin/deliveries")" href="/admin/deliveries">@L["Deliveries.Title"]</a>
                     <a class="sb-nav @Active("/admin/audit")" href="/admin/audit">@L["Audit log"]</a>
                 }
             </nav>

@@ -1,0 +1,59 @@
+@using SaigonBite.Web.ViewModels
+@using SaigonBite.Data.Entities
+@model ShipperBoardVm
+@{ ViewData["Title"] = L["Shipper.Title"].Value; }
+<h1 class="h3 mb-3">@L["Shipper.Title"]</h1>
+@if (TempData["Error"] is string err) { <div class="alert alert-danger">@err</div> }
+<div class="row g-4">
+  <div class="col-12 col-lg-6">
+    <h2 class="h5">@L["Shipper.Ready"]</h2>
+    @if (Model.Active is not null) { <div class="alert alert-info">@L["Shipper.OneAtATime"]</div> }
+    @if (!Model.Ready.Any()) { <div class="alert alert-light border">@L["Shipper.NoReady"]</div> }
+    <ul class="list-group">
+    @foreach (var o in Model.Ready)
+    {
+      <li class="list-group-item d-flex align-items-center gap-2">
+        <div class="flex-grow-1"><strong>@o.Code</strong><div class="small text-muted">@o.Address</div></div>
+        <span class="badge text-bg-light border">@L[ViewText.PayKey(o.Method)]</span>
+        <form method="post" asp-action="Claim"><input type="hidden" name="orderId" value="@o.OrderId" />
+          <button class="btn btn-sm btn-primary" disabled="@(Model.Active is not null)">@L["Shipper.Claim"]</button></form>
+      </li>
+    }
+    </ul>
+  </div>
+  <div class="col-12 col-lg-6">
+    <h2 class="h5">@L["Shipper.Active"]</h2>
+    @if (Model.Active is null) { <div class="alert alert-light border">@L["Shipper.NoActive"]</div> }
+    else
+    {
+      var a = Model.Active;
+      <div class="card"><div class="card-body">
+        <div class="d-flex justify-content-between"><strong>@a.Code</strong><span class="badge text-bg-secondary">@L["Order." + a.Status]</span></div>
+        <div class="text-muted small mb-2">@a.Address</div>
+        <div class="mb-3">@L["Delivery.Total"]: <strong>@a.Total.ToString("N0")</strong> · @L[ViewText.PayKey(a.Method)]</div>
+        @if (a.Status == OrderStatus.Ready)
+        {
+          <form method="post" asp-action="PickUp"><input type="hidden" name="orderId" value="@a.OrderId" /><button class="btn btn-primary">@L["Shipper.PickUp"]</button></form>
+        }
+        else
+        {
+          <form method="post" asp-action="Deliver" class="mb-3">
+            <input type="hidden" name="orderId" value="@a.OrderId" />
+            @if (a.IsCod)
+            {
+              <div class="alert alert-warning py-2">@L["Shipper.CodNote"]</div>
+              <div class="form-check mb-2"><input class="form-check-input" type="checkbox" name="cashConfirmed" value="true" id="cash" />
+                <label class="form-check-label" for="cash">@L["Shipper.CashCollected"] (@a.Total.ToString("N0"))</label></div>
+            }
+            <button class="btn btn-success">@L["Shipper.Delivered"]</button>
+          </form>
+          <form method="post" asp-action="Fail" class="d-flex gap-2">
+            <input type="hidden" name="orderId" value="@a.OrderId" />
+            <input class="form-control" name="note" placeholder="@L["Delivery.Reason"]" required />
+            <button class="btn btn-outline-danger text-nowrap">@L["Shipper.Failed"]</button>
+          </form>
+        }
+      </div></div>
+    }
+  </div>
+</div>

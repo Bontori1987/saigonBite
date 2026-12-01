@@ -1,0 +1,39 @@
+@model SaigonBite.Web.ViewModels.RegisterPageVm
+@{ ViewData["Title"] = L["Account.Register"].Value; }
+<div class="mx-auto" style="max-width:480px">
+<h1 class="h3 mb-3">@L["Account.Register"]</h1>
+<ul class="nav nav-pills mb-3">
+  <li class="nav-item"><a class="nav-link @(Model.IsTourist ? "" : "active")" asp-action="Register" asp-route-tourist="false">@L["Account.Local"]</a></li>
+  <li class="nav-item"><a class="nav-link @(Model.IsTourist ? "active" : "")" asp-action="Register" asp-route-tourist="true">@L["Account.Tourist"]</a></li>
+</ul>
+<div asp-validation-summary="ModelOnly" class="alert alert-danger py-2"></div>
+
+@if (!Model.IsTourist)
+{
+  <form method="post" asp-action="RegisterLocal">
+    <div class="mb-3"><label class="form-label" asp-for="Local.FullName">@L["Account.FullName"]</label>
+      <input class="form-control" asp-for="Local.FullName" /><span class="text-danger small">@Html.ValidationMessage("Local.FullName")</span></div>
+    <div class="mb-3"><label class="form-label" asp-for="Local.Phone">@L["Account.Phone"]</label>
+      <input class="form-control" asp-for="Local.Phone" inputmode="numeric" /><span class="text-danger small">@Html.ValidationMessage("Local.Phone")</span></div>
+    <div class="mb-3"><label class="form-label" asp-for="Local.Password">@L["Account.Password"]</label>
+      <input class="form-control" asp-for="Local.Password" /><span class="text-danger small">@Html.ValidationMessage("Local.Password")</span></div>
+    <button class="btn btn-primary w-100">@L["Account.Register"]</button>
+  </form>
+}
+else
+{
+  <form method="post" asp-action="RegisterTourist">
+    <div class="mb-3"><label class="form-label" asp-for="Tourist.FullName">@L["Account.FullName"]</label>
+      <input class="form-control" asp-for="Tourist.FullName" /><span class="text-danger small">@Html.ValidationMessage("Tourist.FullName")</span></div>
+    <div class="mb-3"><label class="form-label" asp-for="Tourist.PassportNumber">@L["Account.Passport"]</label>
+      <input class="form-control" asp-for="Tourist.PassportNumber" /><span class="text-danger small">@Html.ValidationMessage("Tourist.PassportNumber")</span></div>
+    <div class="mb-3"><label class="form-label" asp-for="Tourist.Nationality">@L["Account.Nationality"]</label>
+      <input class="form-control" asp-for="Tourist.Nationality" /><span class="text-danger small">@Html.ValidationMessage("Tourist.Nationality")</span></div>
+    <div class="mb-3"><label class="form-label" asp-for="Tourist.Email">@L["Account.Email"]</label>
+      <input class="form-control" asp-for="Tourist.Email" /><span class="text-danger small">@Html.ValidationMessage("Tourist.Email")</span></div>
+    <div class="mb-3"><label class="form-label" asp-for="Tourist.Password">@L["Account.Password"]</label>
+      <input class="form-control" asp-for="Tourist.Password" /><span class="text-danger small">@Html.ValidationMessage("Tourist.Password")</span></div>
+    <button class="btn btn-primary w-100">@L["Account.Register"]</button>
+  </form>
+}
+</div>

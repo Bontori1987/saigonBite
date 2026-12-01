@@ -288,4 +288,541 @@
   <data name="Switch role" xml:space="preserve"><value>Đổi vai</value></data>
   <data name="Demo accounts · Development only" xml:space="preserve"><value>Tài khoản demo · chỉ dùng khi phát triển</value></data>
   <data name="Note:" xml:space="preserve"><value>Ghi chú:</value></data>
+  <data name="Account.Code" xml:space="preserve">
+    <value>Mã xác minh</value>
+  </data>
+  <data name="Account.CodeHelp" xml:space="preserve">
+    <value>6 chữ số, có hiệu lực 5 phút, tối đa 5 lần thử.</value>
+  </data>
+  <data name="Account.DemoCode" xml:space="preserve">
+    <value>Mã mô phỏng</value>
+  </data>
+  <data name="Account.Email" xml:space="preserve">
+    <value>Email</value>
+  </data>
+  <data name="Account.FullName" xml:space="preserve">
+    <value>Họ và tên</value>
+  </data>
+  <data name="Account.Identifier" xml:space="preserve">
+    <value>Số điện thoại hoặc email</value>
+  </data>
+  <data name="Account.Local" xml:space="preserve">
+    <value>Khách trong nước</value>
+  </data>
+  <data name="Account.Login" xml:space="preserve">
+    <value>Đăng nhập</value>
+  </data>
+  <data name="Account.Logout" xml:space="preserve">
+    <value>Đăng xuất</value>
+  </data>
+  <data name="Account.Nationality" xml:space="preserve">
+    <value>Quốc tịch</value>
+  </data>
+  <data name="Account.NoAccount" xml:space="preserve">
+    <value>Chưa có tài khoản?</value>
+  </data>
+  <data name="Account.Passport" xml:space="preserve">
+    <value>Số hộ chiếu</value>
+  </data>
+  <data name="Account.Password" xml:space="preserve">
+    <value>Mật khẩu</value>
+  </data>
+  <data name="Account.Phone" xml:space="preserve">
+    <value>Số điện thoại</value>
+  </data>
+  <data name="Account.Register" xml:space="preserve">
+    <value>Đăng ký</value>
+  </data>
+  <data name="Account.Remember" xml:space="preserve">
+    <value>Ghi nhớ đăng nhập</value>
+  </data>
+  <data name="Account.Tourist" xml:space="preserve">
+    <value>Du khách nước ngoài</value>
+  </data>
+  <data name="Account.Verify" xml:space="preserve">
+    <value>Xác minh tài khoản</value>
+  </data>
+  <data name="Brand.Edit" xml:space="preserve">
+    <value>Sửa thương hiệu</value>
+  </data>
+  <data name="Brand.Hubs" xml:space="preserve">
+    <value>Số bếp</value>
+  </data>
+  <data name="Brand.HubsOperating" xml:space="preserve">
+    <value>Bếp vận hành</value>
+  </data>
+  <data name="Brand.Items" xml:space="preserve">
+    <value>Số món</value>
+  </data>
+  <data name="Brand.Name" xml:space="preserve">
+    <value>Tên thương hiệu</value>
+  </data>
+  <data name="Brand.New" xml:space="preserve">
+    <value>Thêm thương hiệu</value>
+  </data>
+  <data name="Brand.Title" xml:space="preserve">
+    <value>Thương hiệu</value>
+  </data>
+  <data name="Brand.UnlinkNote" xml:space="preserve">
+    <value>Gỡ một bếp chỉ xóa thương hiệu khỏi bếp đó.</value>
+  </data>
+  <data name="Common.Cancel" xml:space="preserve">
+    <value>Hủy</value>
+  </data>
+  <data name="Common.Delete" xml:space="preserve">
+    <value>Xóa</value>
+  </data>
+  <data name="Common.Edit" xml:space="preserve">
+    <value>Sửa</value>
+  </data>
+  <data name="Common.Filter" xml:space="preserve">
+    <value>Lọc</value>
+  </data>
+  <data name="Common.Save" xml:space="preserve">
+    <value>Lưu</value>
+  </data>
+  <data name="Common.Search" xml:space="preserve">
+    <value>Tìm kiếm…</value>
+  </data>
+  <data name="Deliveries.AllOutcomes" xml:space="preserve">
+    <value>Mọi trạng thái</value>
+  </data>
+  <data name="Deliveries.AllShippers" xml:space="preserve">
+    <value>Mọi shipper</value>
+  </data>
+  <data name="Deliveries.Assign" xml:space="preserve">
+    <value>Giao shipper</value>
+  </data>
+  <data name="Deliveries.Cancel" xml:space="preserve">
+    <value>Hủy đơn</value>
+  </data>
+  <data name="Deliveries.Shipper" xml:space="preserve">
+    <value>Shipper</value>
+  </data>
+  <data name="Deliveries.Title" xml:space="preserve">
+    <value>Giao hàng</value>
+  </data>
+  <data name="Delivery.Order" xml:space="preserve">
+    <value>Đơn</value>
+  </data>
+  <data name="Delivery.Placed" xml:space="preserve">
+    <value>Đặt lúc</value>
+  </data>
+  <data name="Delivery.Reason" xml:space="preserve">
+    <value>Lý do</value>
+  </data>
+  <data name="Delivery.Total" xml:space="preserve">
+    <value>Tổng (VND)</value>
+  </data>
+  <data name="Err.BrandDuplicate" xml:space="preserve">
+    <value>Đã có thương hiệu trùng tên.</value>
+  </data>
+  <data name="Err.BrandRequired" xml:space="preserve">
+    <value>Vui lòng chọn thương hiệu.</value>
+  </data>
+  <data name="Err.CashMismatch" xml:space="preserve">
+    <value>Tiền mặt phải bằng tổng đơn.</value>
+  </data>
+  <data name="Err.CashNotConfirmed" xml:space="preserve">
+    <value>Hãy xác nhận đã thu tiền mặt trước.</value>
+  </data>
+  <data name="Err.CategoryRequired" xml:space="preserve">
+    <value>Vui lòng chọn danh mục.</value>
+  </data>
+  <data name="Err.CodLimit" xml:space="preserve">
+    <value>Thanh toán khi nhận hàng áp dụng đến 1.000.000 VND.</value>
+  </data>
+  <data name="Err.CodRequired" xml:space="preserve">
+    <value>Nhập mã xác minh.</value>
+  </data>
+  <data name="Err.CodeExpired" xml:space="preserve">
+    <value>Mã đã hết hạn hoặc hết lượt thử. Đã cấp mã mới.</value>
+  </data>
+  <data name="Err.CodeWrong" xml:space="preserve">
+    <value>Mã không đúng.</value>
+  </data>
+  <data name="Err.Duplicate" xml:space="preserve">
+    <value>Số điện thoại hoặc email này đã được đăng ký.</value>
+  </data>
+  <data name="Err.EmailInvalid" xml:space="preserve">
+    <value>Nhập email hợp lệ.</value>
+  </data>
+  <data name="Err.Forbidden" xml:space="preserve">
+    <value>Bạn không có quyền truy cập trang này.</value>
+  </data>
+  <data name="Err.HubRequired" xml:space="preserve">
+    <value>Nhân viên bếp cần đúng một bếp.</value>
+  </data>
+  <data name="Err.IdentifierRequired" xml:space="preserve">
+    <value>Nhập số điện thoại hoặc email.</value>
+  </data>
+  <data name="Err.InvalidTransition" xml:space="preserve">
+    <value>Không thể chuyển sang trạng thái này.</value>
+  </data>
+  <data name="Err.LoginFailed" xml:space="preserve">
+    <value>Số điện thoại/email hoặc mật khẩu không đúng.</value>
+  </data>
+  <data name="Err.NameRequired" xml:space="preserve">
+    <value>Vui lòng nhập tên.</value>
+  </data>
+  <data name="Err.NationalityRequired" xml:space="preserve">
+    <value>Chọn quốc tịch.</value>
+  </data>
+  <data name="Err.NoPaymentReference" xml:space="preserve">
+    <value>Không có mã giao dịch để hoàn tiền.</value>
+  </data>
+  <data name="Err.NotAssignedShipper" xml:space="preserve">
+    <value>Chỉ shipper được giao mới thực hiện được.</value>
+  </data>
+  <data name="Err.NotCodOrder" xml:space="preserve">
+    <value>Đây không phải đơn thanh toán khi nhận hàng.</value>
+  </data>
+  <data name="Err.NotFound" xml:space="preserve">
+    <value>Không tìm thấy.</value>
+  </data>
+  <data name="Err.OrderUpdated" xml:space="preserve">
+    <value>Đơn hàng vừa được cập nhật, vui lòng tải lại.</value>
+  </data>
+  <data name="Err.PassportInvalid" xml:space="preserve">
+    <value>Hộ chiếu phải gồm 6 đến 9 chữ cái hoặc chữ số.</value>
+  </data>
+  <data name="Err.PasswordRequired" xml:space="preserve">
+    <value>Nhập mật khẩu.</value>
+  </data>
+  <data name="Err.PasswordWeak" xml:space="preserve">
+    <value>Mật khẩu cần ít nhất 8 ký tự.</value>
+  </data>
+  <data name="Err.PaymentAmountInvalid" xml:space="preserve">
+    <value>Số tiền thanh toán không hợp lệ.</value>
+  </data>
+  <data name="Err.PaymentDeclined" xml:space="preserve">
+    <value>Thanh toán bị từ chối.</value>
+  </data>
+  <data name="Err.PaymentMethodNotAllowed" xml:space="preserve">
+    <value>Phương thức thanh toán này không dành cho tài khoản của bạn.</value>
+  </data>
+  <data name="Err.PhoneInvalid" xml:space="preserve">
+    <value>Số điện thoại phải gồm 10 chữ số và bắt đầu bằng 03, 05, 07, 08 hoặc 09.</value>
+  </data>
+  <data name="Err.PriceInvalid" xml:space="preserve">
+    <value>Giá phải là số nguyên lớn hơn 0.</value>
+  </data>
+  <data name="Err.ReasonRequired" xml:space="preserve">
+    <value>Bắt buộc nhập lý do.</value>
+  </data>
+  <data name="Err.RefundAmountInvalid" xml:space="preserve">
+    <value>Số tiền hoàn không hợp lệ.</value>
+  </data>
+  <data name="Err.RoleInvalid" xml:space="preserve">
+    <value>Vai trò không hợp lệ.</value>
+  </data>
+  <data name="Err.ShipperBusy" xml:space="preserve">
+    <value>Bạn đang giữ một đơn.</value>
+  </data>
+  <data name="Err.TransitionNotWired" xml:space="preserve">
+    <value>Chưa kết nối máy trạng thái đơn hàng.</value>
+  </data>
+  <data name="Item.Brand" xml:space="preserve">
+    <value>Thương hiệu</value>
+  </data>
+  <data name="Item.Category" xml:space="preserve">
+    <value>Danh mục</value>
+  </data>
+  <data name="Item.Description" xml:space="preserve">
+    <value>Mô tả</value>
+  </data>
+  <data name="Item.Name" xml:space="preserve">
+    <value>Món</value>
+  </data>
+  <data name="Item.NameEn" xml:space="preserve">
+    <value>Tên (tiếng Anh)</value>
+  </data>
+  <data name="Item.NameVi" xml:space="preserve">
+    <value>Tên (tiếng Việt)</value>
+  </data>
+  <data name="Item.Price" xml:space="preserve">
+    <value>Giá (VND)</value>
+  </data>
+  <data name="Item.Status" xml:space="preserve">
+    <value>Tình trạng</value>
+  </data>
+  <data name="Kitchen.Confirm" xml:space="preserve">
+    <value>Xác nhận</value>
+  </data>
+  <data name="Kitchen.Empty" xml:space="preserve">
+    <value>Chưa có đơn nào trong hàng đợi.</value>
+  </data>
+  <data name="Kitchen.Ready" xml:space="preserve">
+    <value>Báo sẵn sàng</value>
+  </data>
+  <data name="Kitchen.Reject" xml:space="preserve">
+    <value>Từ chối</value>
+  </data>
+  <data name="Kitchen.Start" xml:space="preserve">
+    <value>Bắt đầu chế biến</value>
+  </data>
+  <data name="Kitchen.Title" xml:space="preserve">
+    <value>Hàng đợi đơn của bếp</value>
+  </data>
+  <data name="Kitchen.WaitingShipper" xml:space="preserve">
+    <value>Chờ shipper</value>
+  </data>
+  <data name="Menu.Add" xml:space="preserve">
+    <value>Thêm</value>
+  </data>
+  <data name="Menu.AllBrands" xml:space="preserve">
+    <value>Mọi thương hiệu</value>
+  </data>
+  <data name="Menu.AllCategories" xml:space="preserve">
+    <value>Mọi danh mục</value>
+  </data>
+  <data name="Menu.AnyStatus" xml:space="preserve">
+    <value>Mọi tình trạng</value>
+  </data>
+  <data name="Menu.Available" xml:space="preserve">
+    <value>Còn hàng</value>
+  </data>
+  <data name="Menu.Delete" xml:space="preserve">
+    <value>Xóa món</value>
+  </data>
+  <data name="Menu.DeleteNote" xml:space="preserve">
+    <value>Món biến mất khỏi mọi thực đơn. Đơn cũ vẫn hiển thị và báo cáo R1 vẫn tính doanh thu của món.</value>
+  </data>
+  <data name="Menu.Edit" xml:space="preserve">
+    <value>Sửa món</value>
+  </data>
+  <data name="Menu.Empty" xml:space="preserve">
+    <value>Không có món phù hợp.</value>
+  </data>
+  <data name="Menu.Keep" xml:space="preserve">
+    <value>Giữ lại</value>
+  </data>
+  <data name="Menu.New" xml:space="preserve">
+    <value>Thêm món</value>
+  </data>
+  <data name="Menu.Title" xml:space="preserve">
+    <value>Món trong thực đơn</value>
+  </data>
+  <data name="Menu.Unavailable" xml:space="preserve">
+    <value>Tạm hết</value>
+  </data>
+  <data name="Nav.Brands" xml:space="preserve">
+    <value>Thương hiệu</value>
+  </data>
+  <data name="Nav.Deliveries" xml:space="preserve">
+    <value>Giao hàng</value>
+  </data>
+  <data name="Nav.Kitchen" xml:space="preserve">
+    <value>Bếp</value>
+  </data>
+  <data name="Nav.Menu" xml:space="preserve">
+    <value>Thực đơn</value>
+  </data>
+  <data name="Nav.Shipper" xml:space="preserve">
+    <value>Bảng nhận đơn</value>
+  </data>
+  <data name="Nav.Users" xml:space="preserve">
+    <value>Tài khoản</value>
+  </data>
+  <data name="Order.Cancelled" xml:space="preserve">
+    <value>Đã hủy</value>
+  </data>
+  <data name="Order.Confirmed" xml:space="preserve">
+    <value>Đã xác nhận</value>
+  </data>
+  <data name="Order.Delivered" xml:space="preserve">
+    <value>Đã giao</value>
+  </data>
+  <data name="Order.Failed" xml:space="preserve">
+    <value>Giao thất bại</value>
+  </data>
+  <data name="Order.OutForDelivery" xml:space="preserve">
+    <value>Đang giao</value>
+  </data>
+  <data name="Order.Placed" xml:space="preserve">
+    <value>Đã đặt</value>
+  </data>
+  <data name="Order.Preparing" xml:space="preserve">
+    <value>Đang chế biến</value>
+  </data>
+  <data name="Order.Ready" xml:space="preserve">
+    <value>Sẵn sàng</value>
+  </data>
+  <data name="Pay.ApplePay" xml:space="preserve">
+    <value>Apple Pay</value>
+  </data>
+  <data name="Pay.Cod" xml:space="preserve">
+    <value>Thanh toán khi nhận hàng</value>
+  </data>
+  <data name="Pay.MoMo" xml:space="preserve">
+    <value>MoMo</value>
+  </data>
+  <data name="Pay.PayPal" xml:space="preserve">
+    <value>PayPal</value>
+  </data>
+  <data name="Pay.VnPay" xml:space="preserve">
+    <value>VNPay</value>
+  </data>
+  <data name="Role.Admin" xml:space="preserve">
+    <value>Quản trị viên</value>
+  </data>
+  <data name="Role.KitchenStaff" xml:space="preserve">
+    <value>Nhân viên bếp</value>
+  </data>
+  <data name="Role.Shipper" xml:space="preserve">
+    <value>Shipper</value>
+  </data>
+  <data name="Shipper.Active" xml:space="preserve">
+    <value>Đơn của tôi</value>
+  </data>
+  <data name="Shipper.CashCollected" xml:space="preserve">
+    <value>Đã thu tiền mặt</value>
+  </data>
+  <data name="Shipper.Claim" xml:space="preserve">
+    <value>Nhận đơn</value>
+  </data>
+  <data name="Shipper.CodNote" xml:space="preserve">
+    <value>Thanh toán khi nhận hàng: xác nhận đã thu tiền trước khi báo Đã giao.</value>
+  </data>
+  <data name="Shipper.Delivered" xml:space="preserve">
+    <value>Đã giao</value>
+  </data>
+  <data name="Shipper.Failed" xml:space="preserve">
+    <value>Giao thất bại</value>
+  </data>
+  <data name="Shipper.NoActive" xml:space="preserve">
+    <value>Bạn chưa có đơn đang giao.</value>
+  </data>
+  <data name="Shipper.NoReady" xml:space="preserve">
+    <value>Chưa có đơn sẵn sàng.</value>
+  </data>
+  <data name="Shipper.OneAtATime" xml:space="preserve">
+    <value>Bạn đang giữ một đơn. Hoàn tất trước khi nhận đơn khác.</value>
+  </data>
+  <data name="Shipper.PickUp" xml:space="preserve">
+    <value>Đã lấy hàng: Đang giao</value>
+  </data>
+  <data name="Shipper.Ready" xml:space="preserve">
+    <value>Sẵn sàng lấy hàng</value>
+  </data>
+  <data name="Shipper.Title" xml:space="preserve">
+    <value>Bảng nhận đơn</value>
+  </data>
+  <data name="Users.Active" xml:space="preserve">
+    <value>Đang hoạt động</value>
+  </data>
+  <data name="Users.Create" xml:space="preserve">
+    <value>Tạo tài khoản</value>
+  </data>
+  <data name="Users.Deactivate" xml:space="preserve">
+    <value>Ngưng</value>
+  </data>
+  <data name="Users.Deactivated" xml:space="preserve">
+    <value>Đã ngưng</value>
+  </data>
+  <data name="Users.Hub" xml:space="preserve">
+    <value>Bếp</value>
+  </data>
+  <data name="Users.New" xml:space="preserve">
+    <value>Tạo tài khoản nhân viên</value>
+  </data>
+  <data name="Users.Reactivate" xml:space="preserve">
+    <value>Bật lại</value>
+  </data>
+  <data name="Users.Role" xml:space="preserve">
+    <value>Vai trò</value>
+  </data>
+  <data name="Users.TempPassword" xml:space="preserve">
+    <value>Mật khẩu tạm</value>
+  </data>
+  <data name="Users.Title" xml:space="preserve">
+    <value>Tài khoản người dùng</value>
+  </data>
+  <data name="Err.WrongActor" xml:space="preserve">
+    <value>Bạn không có quyền thực hiện thay đổi trạng thái này.</value>
+  </data>
+  <data name="Err.RefundFailed" xml:space="preserve">
+    <value>Hoàn tiền thất bại nên trạng thái chưa được thay đổi.</value>
+  </data>
+  <data name="Err.DateRange" xml:space="preserve">
+    <value>Ngày bắt đầu sau ngày kết thúc nên hai ngày đã được đổi chỗ.</value>
+  </data>
+  <data name="Nav.Reports" xml:space="preserve">
+    <value>Báo cáo</value>
+  </data>
+  <data name="Nav.Rain" xml:space="preserve">
+    <value>Mưa lớn</value>
+  </data>
+  <data name="Rain.Title" xml:space="preserve">
+    <value>Cờ mưa lớn</value>
+  </data>
+  <data name="Rain.Status" xml:space="preserve">
+    <value>Trạng thái hiện tại</value>
+  </data>
+  <data name="Rain.On" xml:space="preserve">
+    <value>BẬT</value>
+  </data>
+  <data name="Rain.Off" xml:space="preserve">
+    <value>TẮT</value>
+  </data>
+  <data name="Rain.LastChange" xml:space="preserve">
+    <value>Thay đổi lần cuối</value>
+  </data>
+  <data name="Rain.Note" xml:space="preserve">
+    <value>Khi BẬT, đơn mới bị phụ phí mưa 10.000 ₫. Đơn đã đặt giữ nguyên giá.</value>
+  </data>
+  <data name="Rain.TurnOn" xml:space="preserve">
+    <value>Bật</value>
+  </data>
+  <data name="Rain.TurnOff" xml:space="preserve">
+    <value>Tắt</value>
+  </data>
+  <data name="Report.R1" xml:space="preserve">
+    <value>Báo cáo doanh thu (R1)</value>
+  </data>
+  <data name="Report.From" xml:space="preserve">
+    <value>Từ ngày</value>
+  </data>
+  <data name="Report.To" xml:space="preserve">
+    <value>Đến ngày</value>
+  </data>
+  <data name="Report.Run" xml:space="preserve">
+    <value>Xem báo cáo</value>
+  </data>
+  <data name="Report.Total" xml:space="preserve">
+    <value>Tổng doanh thu</value>
+  </data>
+  <data name="Report.Orders" xml:space="preserve">
+    <value>Số đơn</value>
+  </data>
+  <data name="Report.NoData" xml:space="preserve">
+    <value>Không có đơn nào trong khoảng ngày này.</value>
+  </data>
+  <data name="Report.ByBrandCategory" xml:space="preserve">
+    <value>Doanh thu theo thương hiệu và nhóm món</value>
+  </data>
+  <data name="Report.ByPayment" xml:space="preserve">
+    <value>Doanh thu theo phương thức thanh toán</value>
+  </data>
+  <data name="Report.Brand" xml:space="preserve">
+    <value>Thương hiệu</value>
+  </data>
+  <data name="Report.Category" xml:space="preserve">
+    <value>Nhóm món</value>
+  </data>
+  <data name="Report.Units" xml:space="preserve">
+    <value>Số lượng</value>
+  </data>
+  <data name="Report.Revenue" xml:space="preserve">
+    <value>Doanh thu</value>
+  </data>
+  <data name="Report.Method" xml:space="preserve">
+    <value>Phương thức</value>
+  </data>
+  <data name="Report.ItemNote" xml:space="preserve">
+    <value>Doanh thu theo thương hiệu/nhóm món tính theo tiền món (giá x số lượng), chưa gồm phí giao hàng và giảm giá.</value>
+  </data>
+  <data name="Report.ExcludedNote" xml:space="preserve">
+    <value>Đơn Cancelled và Failed không được tính. Tổng tiền dùng số tiền đã làm tròn của từng đơn.</value>
+  </data>
 </root>

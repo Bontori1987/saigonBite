@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" id="root">
+    <xsd:element name="root" msdata:IsDataSet="true"><xsd:complexType><xsd:choice maxOccurs="unbounded">
+      <xsd:element name="data"><xsd:complexType><xsd:sequence><xsd:element name="value" type="xsd:string" minOccurs="0" /></xsd:sequence>
+        <xsd:attribute name="name" type="xsd:string" use="required" /><xsd:attribute name="type" type="xsd:string" /></xsd:complexType></xsd:element>
+    </xsd:choice></xsd:complexType></xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Account.Code" xml:space="preserve"><value>Verification code</value></data>
+  <data name="Account.CodeHelp" xml:space="preserve"><value>6 digits, valid for 5 minutes, 5 attempts.</value></data>
+  <data name="Account.DemoCode" xml:space="preserve"><value>Simulated code</value></data>
+  <data name="Account.Email" xml:space="preserve"><value>Email</value></data>
+  <data name="Account.FullName" xml:space="preserve"><value>Full name</value></data>
+  <data name="Account.Identifier" xml:space="preserve"><value>Phone or email</value></data>
+  <data name="Account.Local" xml:space="preserve"><value>Local Customer</value></data>
+  <data name="Account.Login" xml:space="preserve"><value>Log in</value></data>
+  <data name="Account.Logout" xml:space="preserve"><value>Log out</value></data>
+  <data name="Account.Nationality" xml:space="preserve"><value>Nationality</value></data>
+  <data name="Account.NoAccount" xml:space="preserve"><value>No account yet?</value></data>
+  <data name="Account.Passport" xml:space="preserve"><value>Passport number</value></data>
+  <data name="Account.Password" xml:space="preserve"><value>Password</value></data>
+  <data name="Account.Phone" xml:space="preserve"><value>Mobile number</value></data>
+  <data name="Account.Register" xml:space="preserve"><value>Register</value></data>
+  <data name="Account.Remember" xml:space="preserve"><value>Remember me</value></data>
+  <data name="Account.Tourist" xml:space="preserve"><value>Foreign Tourist</value></data>
+  <data name="Account.Verify" xml:space="preserve"><value>Verify your account</value></data>
+  <data name="Brand.Edit" xml:space="preserve"><value>Edit brand</value></data>
+  <data name="Brand.Hubs" xml:space="preserve"><value>Hubs</value></data>
+  <data name="Brand.HubsOperating" xml:space="preserve"><value>Operated by these hubs</value></data>
+  <data name="Brand.Items" xml:space="preserve"><value>Items</value></data>
+  <data name="Brand.Name" xml:space="preserve"><value>Brand name</value></data>
+  <data name="Brand.New" xml:space="preserve"><value>New brand</value></data>
+  <data name="Brand.Title" xml:space="preserve"><value>Brands</value></data>
+  <data name="Brand.UnlinkNote" xml:space="preserve"><value>Unlinking a hub removes the brand from that hub only.</value></data>
+  <data name="Common.Cancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="Common.Delete" xml:space="preserve"><value>Delete</value></data>
+  <data name="Common.Edit" xml:space="preserve"><value>Edit</value></data>
+  <data name="Common.Filter" xml:space="preserve"><value>Filter</value></data>
+  <data name="Common.Save" xml:space="preserve"><value>Save</value></data>
+  <data name="Common.Search" xml:space="preserve"><value>Search…</value></data>
+  <data name="Deliveries.AllOutcomes" xml:space="preserve"><value>All statuses</value></data>
+  <data name="Deliveries.AllShippers" xml:space="preserve"><value>All shippers</value></data>
+  <data name="Deliveries.Assign" xml:space="preserve"><value>Assign</value></data>
+  <data name="Deliveries.Cancel" xml:space="preserve"><value>Cancel order</value></data>
+  <data name="Deliveries.Shipper" xml:space="preserve"><value>Shipper</value></data>
+  <data name="Deliveries.Title" xml:space="preserve"><value>Deliveries</value></data>
+  <data name="Delivery.Order" xml:space="preserve"><value>Order</value></data>
+  <data name="Delivery.Placed" xml:space="preserve"><value>Placed at</value></data>
+  <data name="Delivery.Reason" xml:space="preserve"><value>Reason</value></data>
+  <data name="Delivery.Total" xml:space="preserve"><value>Total (VND)</value></data>
+  <data name="Err.BrandDuplicate" xml:space="preserve"><value>A brand with this name already exists.</value></data>
+  <data name="Err.BrandRequired" xml:space="preserve"><value>Please choose a brand.</value></data>
+  <data name="Err.CashMismatch" xml:space="preserve"><value>Cash must equal the order total.</value></data>
+  <data name="Err.CashNotConfirmed" xml:space="preserve"><value>Confirm the cash collected first.</value></data>
+  <data name="Err.CategoryRequired" xml:space="preserve"><value>Please choose a category.</value></data>
+  <data name="Err.CodLimit" xml:space="preserve"><value>Cash on Delivery is available up to 1,000,000 VND.</value></data>
+  <data name="Err.CodRequired" xml:space="preserve"><value>Enter the code.</value></data>
+  <data name="Err.CodeExpired" xml:space="preserve"><value>The code expired or was used up. A new code was issued.</value></data>
+  <data name="Err.CodeWrong" xml:space="preserve"><value>Wrong code.</value></data>
+  <data name="Err.Duplicate" xml:space="preserve"><value>This phone or email is already registered.</value></data>
+  <data name="Err.EmailInvalid" xml:space="preserve"><value>Enter a valid email.</value></data>
+  <data name="Err.Forbidden" xml:space="preserve"><value>You do not have access to this page.</value></data>
+  <data name="Err.HubRequired" xml:space="preserve"><value>Kitchen Staff need exactly one hub.</value></data>
+  <data name="Err.IdentifierRequired" xml:space="preserve"><value>Enter your phone or email.</value></data>
+  <data name="Err.InvalidTransition" xml:space="preserve"><value>This status change is not allowed.</value></data>
+  <data name="Err.LoginFailed" xml:space="preserve"><value>Incorrect phone/email or password.</value></data>
+  <data name="Err.NameRequired" xml:space="preserve"><value>Name is required.</value></data>
+  <data name="Err.NationalityRequired" xml:space="preserve"><value>Choose a nationality.</value></data>
+  <data name="Err.NoPaymentReference" xml:space="preserve"><value>No payment reference to refund.</value></data>
+  <data name="Err.NotAssignedShipper" xml:space="preserve"><value>Only the assigned shipper can do this.</value></data>
+  <data name="Err.NotCodOrder" xml:space="preserve"><value>This is not a Cash on Delivery order.</value></data>
+  <data name="Err.NotFound" xml:space="preserve"><value>Not found.</value></data>
+  <data name="Err.OrderUpdated" xml:space="preserve"><value>This order was just updated, please refresh.</value></data>
+  <data name="Err.PassportInvalid" xml:space="preserve"><value>Passport must be 6 to 9 letters or digits.</value></data>
+  <data name="Err.PasswordRequired" xml:space="preserve"><value>Enter your password.</value></data>
+  <data name="Err.PasswordWeak" xml:space="preserve"><value>Password needs at least 8 characters.</value></data>
+  <data name="Err.PaymentAmountInvalid" xml:space="preserve"><value>Invalid payment amount.</value></data>
+  <data name="Err.PaymentDeclined" xml:space="preserve"><value>The payment was declined.</value></data>
+  <data name="Err.PaymentMethodNotAllowed" xml:space="preserve"><value>This payment method is not available for your account.</value></data>
+  <data name="Err.PhoneInvalid" xml:space="preserve"><value>Phone must have 10 digits and start with 03, 05, 07, 08 or 09.</value></data>
+  <data name="Err.PriceInvalid" xml:space="preserve"><value>Price must be a whole number greater than 0.</value></data>
+  <data name="Err.ReasonRequired" xml:space="preserve"><value>A reason is required.</value></data>
+  <data name="Err.RefundAmountInvalid" xml:space="preserve"><value>Invalid refund amount.</value></data>
+  <data name="Err.RoleInvalid" xml:space="preserve"><value>Invalid role.</value></data>
+  <data name="Err.ShipperBusy" xml:space="preserve"><value>You already hold an active order.</value></data>
+  <data name="Err.TransitionNotWired" xml:space="preserve"><value>Order state machine is not connected yet.</value></data>
+  <data name="Item.Brand" xml:space="preserve"><value>Brand</value></data>
+  <data name="Item.Category" xml:space="preserve"><value>Category</value></data>
+  <data name="Item.Description" xml:space="preserve"><value>Description</value></data>
+  <data name="Item.Name" xml:space="preserve"><value>Item</value></data>
+  <data name="Item.NameEn" xml:space="preserve"><value>Name (English)</value></data>
+  <data name="Item.NameVi" xml:space="preserve"><value>Name (Vietnamese)</value></data>
+  <data name="Item.Price" xml:space="preserve"><value>Price (VND)</value></data>
+  <data name="Item.Status" xml:space="preserve"><value>Status</value></data>
+  <data name="Kitchen.Confirm" xml:space="preserve"><value>Confirm</value></data>
+  <data name="Kitchen.Empty" xml:space="preserve"><value>No orders in the queue.</value></data>
+  <data name="Kitchen.Ready" xml:space="preserve"><value>Mark Ready</value></data>
+  <data name="Kitchen.Reject" xml:space="preserve"><value>Reject</value></data>
+  <data name="Kitchen.Start" xml:space="preserve"><value>Start preparing</value></data>
+  <data name="Kitchen.Title" xml:space="preserve"><value>Hub order queue</value></data>
+  <data name="Kitchen.WaitingShipper" xml:space="preserve"><value>Waiting for a shipper</value></data>
+  <data name="Menu.Add" xml:space="preserve"><value>Add</value></data>
+  <data name="Menu.AllBrands" xml:space="preserve"><value>All brands</value></data>
+  <data name="Menu.AllCategories" xml:space="preserve"><value>All categories</value></data>
+  <data name="Menu.AnyStatus" xml:space="preserve"><value>Any status</value></data>
+  <data name="Menu.Available" xml:space="preserve"><value>Available</value></data>
+  <data name="Menu.Delete" xml:space="preserve"><value>Delete item</value></data>
+  <data name="Menu.DeleteNote" xml:space="preserve"><value>The item disappears from every menu. Old orders still show it and report R1 still counts its revenue.</value></data>
+  <data name="Menu.Edit" xml:space="preserve"><value>Edit item</value></data>
+  <data name="Menu.Empty" xml:space="preserve"><value>No items match.</value></data>
+  <data name="Menu.Keep" xml:space="preserve"><value>Keep item</value></data>
+  <data name="Menu.New" xml:space="preserve"><value>New item</value></data>
+  <data name="Menu.Title" xml:space="preserve"><value>Menu items</value></data>
+  <data name="Menu.Unavailable" xml:space="preserve"><value>Unavailable</value></data>
+  <data name="Nav.Brands" xml:space="preserve"><value>Brands</value></data>
+  <data name="Nav.Deliveries" xml:space="preserve"><value>Deliveries</value></data>
+  <data name="Nav.Kitchen" xml:space="preserve"><value>Kitchen</value></data>
+  <data name="Nav.Menu" xml:space="preserve"><value>Menu</value></data>
+  <data name="Nav.Shipper" xml:space="preserve"><value>Pickup board</value></data>
+  <data name="Nav.Users" xml:space="preserve"><value>Accounts</value></data>
+  <data name="Order.Cancelled" xml:space="preserve"><value>Cancelled</value></data>
+  <data name="Order.Confirmed" xml:space="preserve"><value>Confirmed</value></data>
+  <data name="Order.Delivered" xml:space="preserve"><value>Delivered</value></data>
+  <data name="Order.Failed" xml:space="preserve"><value>Failed</value></data>
+  <data name="Order.OutForDelivery" xml:space="preserve"><value>Out for delivery</value></data>
+  <data name="Order.Placed" xml:space="preserve"><value>Placed</value></data>
+  <data name="Order.Preparing" xml:space="preserve"><value>Preparing</value></data>
+  <data name="Order.Ready" xml:space="preserve"><value>Ready</value></data>
+  <data name="Pay.ApplePay" xml:space="preserve"><value>Apple Pay</value></data>
+  <data name="Pay.Cod" xml:space="preserve"><value>Cash on Delivery</value></data>
+  <data name="Pay.MoMo" xml:space="preserve"><value>MoMo</value></data>
+  <data name="Pay.PayPal" xml:space="preserve"><value>PayPal</value></data>
+  <data name="Pay.VnPay" xml:space="preserve"><value>VNPay</value></data>
+  <data name="Role.Admin" xml:space="preserve"><value>System Admin</value></data>
+  <data name="Role.KitchenStaff" xml:space="preserve"><value>Kitchen Staff</value></data>
+  <data name="Role.Shipper" xml:space="preserve"><value>Shipper</value></data>
+  <data name="Shipper.Active" xml:space="preserve"><value>My active order</value></data>
+  <data name="Shipper.CashCollected" xml:space="preserve"><value>Cash collected</value></data>
+  <data name="Shipper.Claim" xml:space="preserve"><value>Claim</value></data>
+  <data name="Shipper.CodNote" xml:space="preserve"><value>Cash on Delivery: confirm the cash before marking Delivered.</value></data>
+  <data name="Shipper.Delivered" xml:space="preserve"><value>Delivered</value></data>
+  <data name="Shipper.Failed" xml:space="preserve"><value>Mark Failed</value></data>
+  <data name="Shipper.NoActive" xml:space="preserve"><value>You have no active order.</value></data>
+  <data name="Shipper.NoReady" xml:space="preserve"><value>No orders are ready.</value></data>
+  <data name="Shipper.OneAtATime" xml:space="preserve"><value>You already hold an order. Finish it before claiming another.</value></data>
+  <data name="Shipper.PickUp" xml:space="preserve"><value>Picked up: Out for Delivery</value></data>
+  <data name="Shipper.Ready" xml:space="preserve"><value>Ready for pickup</value></data>
+  <data name="Shipper.Title" xml:space="preserve"><value>Pickup board</value></data>
+  <data name="Users.Active" xml:space="preserve"><value>Active</value></data>
+  <data name="Users.Create" xml:space="preserve"><value>Create account</value></data>
+  <data name="Users.Deactivate" xml:space="preserve"><value>Deactivate</value></data>
+  <data name="Users.Deactivated" xml:space="preserve"><value>Deactivated</value></data>
+  <data name="Users.Hub" xml:space="preserve"><value>Hub</value></data>
+  <data name="Users.New" xml:space="preserve"><value>New staff account</value></data>
+  <data name="Users.Reactivate" xml:space="preserve"><value>Reactivate</value></data>
+  <data name="Users.Role" xml:space="preserve"><value>Role</value></data>
+  <data name="Users.TempPassword" xml:space="preserve"><value>Temporary password</value></data>
+  <data name="Users.Title" xml:space="preserve"><value>User accounts</value></data>
+  <data name="Err.WrongActor" xml:space="preserve"><value>You are not allowed to make this status change.</value></data>
+  <data name="Err.RefundFailed" xml:space="preserve"><value>The refund failed, so the status was not changed.</value></data>
+  <data name="Err.DateRange" xml:space="preserve"><value>The start date was after the end date, so the dates were swapped.</value></data>
+  <data name="Nav.Reports" xml:space="preserve"><value>Reports</value></data>
+  <data name="Nav.Rain" xml:space="preserve"><value>Heavy rain</value></data>
+  <data name="Rain.Title" xml:space="preserve"><value>Heavy-rain flag</value></data>
+  <data name="Rain.Status" xml:space="preserve"><value>Current state</value></data>
+  <data name="Rain.On" xml:space="preserve"><value>ON</value></data>
+  <data name="Rain.Off" xml:space="preserve"><value>OFF</value></data>
+  <data name="Rain.LastChange" xml:space="preserve"><value>Last changed</value></data>
+  <data name="Rain.Note" xml:space="preserve"><value>When ON, new orders get the 10,000 VND rain surcharge. Existing orders keep their price.</value></data>
+  <data name="Rain.TurnOn" xml:space="preserve"><value>Turn ON</value></data>
+  <data name="Rain.TurnOff" xml:space="preserve"><value>Turn OFF</value></data>
+  <data name="Report.R1" xml:space="preserve"><value>Revenue report (R1)</value></data>
+  <data name="Report.From" xml:space="preserve"><value>From</value></data>
+  <data name="Report.To" xml:space="preserve"><value>To</value></data>
+  <data name="Report.Run" xml:space="preserve"><value>Show report</value></data>
+  <data name="Report.Total" xml:space="preserve"><value>Total revenue</value></data>
+  <data name="Report.Orders" xml:space="preserve"><value>Orders</value></data>
+  <data name="Report.NoData" xml:space="preserve"><value>No orders in this date range.</value></data>
+  <data name="Report.ByBrandCategory" xml:space="preserve"><value>Revenue by brand and menu category</value></data>
+  <data name="Report.ByPayment" xml:space="preserve"><value>Revenue by payment method</value></data>
+  <data name="Report.Brand" xml:space="preserve"><value>Brand</value></data>
+  <data name="Report.Category" xml:space="preserve"><value>Category</value></data>
+  <data name="Report.Units" xml:space="preserve"><value>Units</value></data>
+  <data name="Report.Revenue" xml:space="preserve"><value>Revenue</value></data>
+  <data name="Report.Method" xml:space="preserve"><value>Payment method</value></data>
+  <data name="Report.ItemNote" xml:space="preserve"><value>Brand and category revenue counts item sales (price x quantity), before delivery fees and discounts.</value></data>
+  <data name="Report.ExcludedNote" xml:space="preserve"><value>Cancelled and Failed orders are excluded. Totals use each order's rounded total.</value></data>
+</root>

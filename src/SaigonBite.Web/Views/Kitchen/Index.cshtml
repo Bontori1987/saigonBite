@@ -1,0 +1,44 @@
+@using SaigonBite.Business.Deliveries
+@using SaigonBite.Data.Entities
+@model IReadOnlyList<DeliveryRow>
+@{ ViewData["Title"] = L["Kitchen.Title"].Value; }
+<h1 class="h3 mb-3">@L["Kitchen.Title"]</h1>
+@if (TempData["Error"] is string err) { <div class="alert alert-danger">@err</div> }
+@if (!Model.Any()) { <div class="alert alert-light border">@L["Kitchen.Empty"]</div> }
+else
+{
+<div class="table-responsive"><table class="table align-middle">
+  <thead><tr><th>@L["Delivery.Order"]</th><th>@L["Delivery.Placed"]</th><th class="text-end">@L["Delivery.Total"]</th><th>@L["Item.Status"]</th><th></th></tr></thead>
+  <tbody>
+  @foreach (var o in Model)
+  {
+    <tr>
+      <td><strong>@o.Code</strong></td>
+      <td>@o.PlacedAt.ToString("dd/MM HH:mm")</td>
+      <td class="text-end">@o.Total.ToString("N0")</td>
+      <td><span class="badge text-bg-secondary">@L["Order." + o.Status]</span></td>
+      <td class="text-end">
+        @if (o.Status == OrderStatus.Placed)
+        {
+          <form method="post" asp-action="Advance" class="d-inline"><input type="hidden" name="orderId" value="@o.OrderId" /><input type="hidden" name="to" value="Confirmed" />
+            <button class="btn btn-sm btn-primary">@L["Kitchen.Confirm"]</button></form>
+          <form method="post" asp-action="Reject" class="d-inline-flex gap-1"><input type="hidden" name="orderId" value="@o.OrderId" />
+            <input class="form-control form-control-sm" name="reason" placeholder="@L["Delivery.Reason"]" required style="width:160px" />
+            <button class="btn btn-sm btn-outline-danger">@L["Kitchen.Reject"]</button></form>
+        }
+        else if (o.Status == OrderStatus.Confirmed)
+        {
+          <form method="post" asp-action="Advance"><input type="hidden" name="orderId" value="@o.OrderId" /><input type="hidden" name="to" value="Preparing" />
+            <button class="btn btn-sm btn-outline-primary">@L["Kitchen.Start"]</button></form>
+        }
+        else if (o.Status == OrderStatus.Preparing)
+        {
+          <form method="post" asp-action="Advance"><input type="hidden" name="orderId" value="@o.OrderId" /><input type="hidden" name="to" value="Ready" />
+            <button class="btn btn-sm btn-outline-primary">@L["Kitchen.Ready"]</button></form>
+        }
+        else { <span class="text-muted small">@L["Kitchen.WaitingShipper"]</span> }
+      </td>
+    </tr>
+  }
+  </tbody></table></div>
+}

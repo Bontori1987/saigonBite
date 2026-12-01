@@ -37,7 +37,7 @@ public sealed class AuthService : IAuthService
         User? user = id.Contains('@')
             ? await _db.Users.FirstOrDefaultAsync(u => u.Email == id)
             : await _db.Users.OfType<LocalCustomer>().FirstOrDefaultAsync(u => u.PhoneNumber == id);
-        if (user is null || !user.IsActive) return null;
+        if (user is null || !user.IsActive || !user.IsVerified) return null;   // UC5: the code must be confirmed first (FR3)
 
         var check = _hasher.VerifyHashedPassword(user, user.PasswordHash, password);
         if (check == PasswordVerificationResult.Failed) return null;
