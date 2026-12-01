@@ -13,6 +13,8 @@ using SaigonBite.Business.Settings;
 using SaigonBite.Data;
 using SaigonBite.Data.Entities;
 using SaigonBite.Business.Payments;
+using SaigonBite.Business.Orders;
+using SaigonBite.Business.Vouchers;
 
 namespace SaigonBite.Business;
 
@@ -40,9 +42,13 @@ public static class DependencyInjection
         services.AddScoped<ISystemSettingService, SystemSettingService>();
         services.AddScoped<IHubUtilizationReportService, HubUtilizationReportService>();
 
-        // UC1 / UC4 (523C0021) and UC3 / UC5 / UC6 / R1 (523K0043): register your services here.
+        // UC1 / UC4 (523C0021)
         services.AddSaigonBitePayments(config);
+        services.AddScoped<IOrderService, OrderService>();
+        services.AddScoped<IVoucherService, VoucherService>();
         services.AddScoped<DbSeeder>();
+
+        // and UC3 / UC5 / UC6 / R1 (523K0043): register your services here.
         return services;
     }
 }

@@ -76,5 +76,21 @@ public class Voucher
     public decimal MinSubtotal { get; set; }
     public DateOnly ValidFrom { get; set; }
     public DateOnly ValidTo { get; set; }
+
+    /// <summary>BR9: the engine ignores a voucher that is switched off. A business state, not a delete.</summary>
     public bool IsActive { get; set; } = true;
+
+    /// <summary>
+    /// FR19 delete, kept apart from <see cref="IsActive"/> on purpose.
+    ///
+    /// IsActive is a state the admin flips while the voucher still exists — a promotion paused for a
+    /// week — and BR9 reads it. This is the record's lifecycle instead. The global query filter hides a
+    /// deleted voucher, so applying its code answers "no voucher with that code", while an inactive one
+    /// is still found and answers "that voucher is no longer active", which is the message FR20 owes the
+    /// customer. One column could not say both things.
+    ///
+    /// Orders keep pointing at the row by Id, so a deleted voucher still shows correctly in history.
+    /// </summary>
+    public bool IsDeleted { get; set; }
+    public DateTime? DeletedAt { get; set; }
 }

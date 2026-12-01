@@ -75,6 +75,21 @@ public class PriceSnapshot
     /// <summary>V: voucher discount (BR9).</summary>
     public decimal VoucherDiscount { get; set; }
 
+    /// <summary>
+    /// BR17: the voucher's terms exactly as they stood when the order was placed. Null when no
+    /// voucher was applied.
+    ///
+    /// Storing the computed V alone is not enough. Editing the items (FR38) changes S, so V has to be
+    /// worked out again — and reading the VOUCHER row at that moment would price the order on terms it
+    /// never agreed to, because UC4 lets an admin edit or delete a voucher afterwards. These four are
+    /// everything PricingEngine needs for step (3): the type and its value, the cap a PERCENT is
+    /// clamped to, and the minimum subtotal that decides whether it applies at all.
+    /// </summary>
+    public VoucherType? VoucherType { get; set; }
+    public decimal? VoucherValue { get; set; }
+    public decimal? VoucherMaxDiscount { get; set; }
+    public decimal? VoucherMinSubtotal { get; set; }
+
     /// <summary>F = S - Q - V.</summary>
     public decimal FoodTotal { get; set; }
 

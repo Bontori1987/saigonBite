@@ -1,0 +1,14 @@
+@* UC4: one badge for what a voucher is doing right now, instead of three columns to cross-read. *@
+@using SaigonBite.Business.Vouchers
+@model VoucherState
+@{
+    var (css, label) = Model switch
+    {
+        VoucherState.Usable    => ("quiet",  L["Usable"]),
+        VoucherState.Paused    => ("normal", L["Paused"]),
+        VoucherState.Scheduled => ("normal", L["Scheduled"]),
+        VoucherState.Expired   => ("off",    L["Expired"]),
+        _                      => ("full",   L["Deleted"])
+    };
+}
+<span class="sb-badge @css">@label</span>

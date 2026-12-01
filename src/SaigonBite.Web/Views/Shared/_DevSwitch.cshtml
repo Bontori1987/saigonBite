@@ -1,0 +1,47 @@
+@* Demo role switcher. Development only - see DevController and DevelopmentOnlyAttribute. 523C0021 *@
+@using SaigonBite.Business.Accounts
+@using SaigonBite.Data.Entities
+@inject IDemoAccountService DemoAccounts
+@{
+    var accounts = await DemoAccounts.ListAsync();
+    var here = (Context.Request.Path.Value ?? "") + Context.Request.QueryString;
+    var meId = int.TryParse(User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value, out var i) ? i : 0;
+
+    string Label(UserRole r) => r switch
+    {
+        UserRole.Admin        => "Admin",
+        UserRole.KitchenStaff => "Kitchen",
+        UserRole.Shipper      => "Shipper",
+        UserRole.Customer     => "Customer",
+        _                     => r.ToString()
+    };
+}
+<div class="dropdown sb-devswitch">
+    <button class="btn btn-sm dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false" type="button">
+        <span class="sb-devtag">DEV</span> @L["Switch role"]
+    </button>
+    <ul class="dropdown-menu dropdown-menu-end">
+        <li><h6 class="dropdown-header">@L["Demo accounts · Development only"]</h6></li>
+        @foreach (var group in accounts.GroupBy(a => a.Role))
+        {
+            <li><hr class="dropdown-divider" /></li>
+            <li><h6 class="dropdown-header py-1">@Label(group.Key)</h6></li>
+            @foreach (var a in group)
+            {
+                <li>
+                    <form method="post" action="/dev/switch" class="d-grid">
+                        <input type="hidden" name="userId" value="@a.Id" />
+                        <input type="hidden" name="returnUrl" value="@here" />
+                        <button class="dropdown-item @(a.Id == meId ? "active" : "")" type="submit">
+                            @a.FullName
+                            @if (a.Detail is { Length: > 0 } detail)
+                            {
+                                <small class="d-block text-muted">@detail</small>
+                            }
+                        </button>
+                    </form>
+                </li>
+            }
+        }
+    </ul>
+</div>

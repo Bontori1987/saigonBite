@@ -112,6 +112,95 @@ a:hover { color: var(--accent-ink); text-decoration: underline; }
 .sb-switch.on { background: #2563EB; }
 .sb-switch.on i { left: 29px; }
 
+/* UC1: menu, cart and order timeline (523C0021) */
+.sb-menu-item { display: flex; gap: 12px; align-items: center; padding: 10px 0; border-bottom: 1px dashed var(--line); }
+.sb-menu-item:last-child { border-bottom: 0; }
+.sb-menu-item.off { opacity: .55; }
+.sb-menu-item b { display: block; font-weight: 650; }
+.sb-menu-item small { color: var(--muted); }
+.sb-menu-item .sb-price { margin-left: auto; font-weight: 650; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sb-qty { width: 72px; text-align: center; font-variant-numeric: tabular-nums; }
+.sb-sticky { position: sticky; top: 86px; }
+.sb-break { list-style: none; padding: 0; margin: 0; font-variant-numeric: tabular-nums; }
+.sb-break li { display: flex; justify-content: space-between; gap: 16px; padding: 8px 0; border-bottom: 1px dashed var(--line); }
+.sb-break li span small { display: block; color: var(--muted); font-size: .78rem; font-variant-numeric: normal; }
+.sb-break li.sub { border-top: 1px solid var(--line); border-bottom: 0; font-weight: 650; }
+.sb-break li.total { border-top: 2px solid var(--ink); border-bottom: 0; font-size: 1.15rem; font-weight: 750; padding-top: 12px; }
+.sb-break li.zero { color: var(--muted); }
+.sb-break b { white-space: nowrap; }
+.sb-step { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--off-soft); color: var(--muted); font-size: .68rem; font-weight: 700; margin-right: 8px; }
+.sb-time { list-style: none; padding: 0; margin: 0; }
+.sb-time li { position: relative; padding: 0 0 18px 26px; border-left: 2px solid var(--line); }
+.sb-time li:last-child { border-left-color: transparent; padding-bottom: 0; }
+.sb-time li::before { content: ""; position: absolute; left: -7px; top: 4px; width: 12px; height: 12px; border-radius: 50%; background: var(--line); border: 2px solid var(--card); }
+.sb-time li.now::before { background: var(--accent); }
+.sb-time b { font-weight: 650; }
+.sb-time small { display: block; color: var(--muted); }
+
+/* UC1: hub picker — two groups, a display-only filter, nearest-kitchen hint (523C0021).
+   Named .sb-filter, not .sb-chip: .sb-chip is already the static name pill in the top bar and in
+   _RainCard, so reusing it here would restyle both of those. */
+.sb-hub-group { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: baseline; margin-bottom: 8px; }
+.sb-filters { display: flex; flex-wrap: wrap; gap: 6px; margin-left: auto; }
+.sb-filter { border: 1px solid var(--line); background: var(--card); color: var(--muted); border-radius: 999px; padding: 4px 12px; font-size: .82rem; font-weight: 600; white-space: nowrap; }
+.sb-filter:hover { border-color: var(--ink); color: var(--ink); }
+.sb-filter.on { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-ink); }
+.sb-filter-count { margin: 0 0 8px; }
+.sb-reco { display: inline-block; border-radius: 999px; padding: 2px 9px; font-size: .72rem; font-weight: 700; background: var(--accent-soft); color: var(--accent-ink); border: 1px solid var(--accent); white-space: nowrap; vertical-align: 2px; }
+.sb-hub-blocked { margin-top: 18px; border-top: 1px solid var(--line); }
+.sb-hub-blocked > summary { cursor: pointer; padding: 10px 0; font-size: .88rem; font-weight: 650; color: var(--muted); }
+.sb-hub-blocked > summary:hover, .sb-hub-blocked[open] > summary { color: var(--ink); }
+
+/* UC4: a voucher code is an identifier the customer has to read out and type, so it is set in a
+   monospace face where 0/O and 1/l cannot be confused (523C0021). */
+.sb-code { font-family: ui-monospace, "JetBrains Mono", "SF Mono", Consolas, monospace; letter-spacing: .02em; }
+a.sb-code { text-decoration: none; }
+input.sb-code { letter-spacing: .06em; }
+
+/* UC1: the three steps of placing an order, and the summary of step 1 carried onto step 2. */
+.sb-steps { display: flex; flex-wrap: wrap; gap: 6px 10px; list-style: none; padding: 0; margin: 0 0 16px; }
+.sb-steps li { display: inline-flex; align-items: center; gap: 7px; font-size: .85rem; color: var(--muted); }
+.sb-steps li + li::before { content: "›"; margin-right: 3px; color: var(--line); }
+.sb-steps-n { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--off-soft); color: var(--muted); font-size: .74rem; font-weight: 700; }
+.sb-steps li.done { color: var(--quiet); }
+.sb-steps li.done .sb-steps-n { background: var(--quiet-soft); color: var(--quiet); }
+.sb-steps li.on { color: var(--accent-ink); font-weight: 650; }
+.sb-steps li.on .sb-steps-n { background: var(--accent); color: #fff; }
+
+.sb-trip { display: flex; flex-wrap: wrap; gap: 10px 26px; align-items: center; padding: 12px 18px; background: var(--accent-soft); border: 1px solid #F3C9AE; border-radius: 12px; }
+.sb-trip > div { display: flex; flex-direction: column; line-height: 1.3; min-width: 0; }
+.sb-trip-k { font-size: .7rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--accent-ink); }
+.sb-trip b { font-weight: 650; }
+.sb-trip small { color: var(--muted); font-size: .78rem; }
+
+.sb-dish-search { margin-left: auto; min-width: 200px; max-width: 280px; flex: 1 1 200px; }
+.sb-brand-group[hidden] { display: none; }
+
+/* UC1: the cart lives in a drawer, behind a bar pinned to the bottom of the window, so the address,
+   kitchen table and menu get the page's full width (523C0021).
+   Fixed and not sticky on purpose: a sticky bottom bar only pins while its own parent still extends
+   below the viewport, and as the last block on the page it never does. */
+.sb-cartbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 15; background: var(--card); border-top: 1px solid var(--line); box-shadow: 0 -4px 16px rgba(28,25,23,.08); }
+.sb-cartbar-in { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; padding-top: 10px; padding-bottom: 10px; }
+.sb-cartbar-open { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); border-radius: 999px; padding: 6px 14px 6px 7px; font-size: .9rem; font-weight: 650; }
+.sb-cartbar-open:hover { border-color: var(--ink); }
+.sb-cartbar-badge { min-width: 24px; height: 24px; padding: 0 6px; border-radius: 999px; background: var(--accent); color: #fff; font-size: .78rem; font-weight: 700; display: inline-grid; place-items: center; }
+.sb-cartbar-sum { display: flex; flex-direction: column; line-height: 1.25; min-width: 0; }
+.sb-cartbar-sum b { font-size: 1.05rem; font-variant-numeric: tabular-nums; }
+.sb-cartbar-sum small { color: var(--muted); font-size: .8rem; }
+.sb-cartbar-in > .btn { margin-left: auto; }
+.sb-cart-drawer { width: min(430px, 100vw); }
+.sb-cart-drawer .offcanvas-header { border-bottom: 1px solid var(--line); }
+
+/* The bar is fixed, so the shared footer needs room under it. Guarded by :has(), so only a page that
+   actually renders a cart bar is affected and the UC2 pages keep their own spacing. */
+body:has(.sb-cartbar) .sb-foot { padding-bottom: 88px; }
+
+@media (max-width: 575.98px) {
+    .sb-filters { margin-left: 0; }
+    .sb-cartbar-in > .btn { margin-left: 0; width: 100%; }
+}
+
 /* below 768 px each table row becomes a card (NFR3) */
 @media (max-width: 767.98px) {
     .sb-cards-sm thead { display: none; }
@@ -122,3 +211,14 @@ a:hover { color: var(--accent-ink); text-decoration: underline; }
     .sb-dash-row { grid-template-columns: 1fr; gap: 4px; }
     .sb-rain { flex-wrap: wrap; }
 }
+
+/* ---- Demo role switcher (Development only, see _DevSwitch.cshtml). 523C0021 ----------------
+   Deliberately loud: an amber tag next to a role name is there so nobody watching the demo, and
+   nobody taking a screenshot for the report, mistakes this control for a product feature. */
+.sb-devswitch > button { background: #fff7ed; border: 1px solid #fdba74; color: #9a3412; font-weight: 600; }
+.sb-devswitch > button:hover { background: #ffedd5; }
+.sb-devtag { background: #ea580c; color: #fff; border-radius: 4px; padding: 0 5px; font-size: 10px;
+             letter-spacing: .06em; margin-right: 4px; vertical-align: 1px; }
+.sb-devswitch .dropdown-menu { min-width: 260px; }
+.sb-devswitch form { margin: 0; }
+.sb-devswitch .dropdown-item small { font-size: 11px; }

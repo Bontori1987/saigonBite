@@ -1,0 +1,145 @@
+@* UC4 FR19 - one form for both create and edit, the way Hubs/Form.cshtml does it. 523C0021 *@
+@using SaigonBite.Business.Vouchers
+@using DataEntities = SaigonBite.Data.Entities
+@model VoucherFormViewModel
+@{
+    var creating = Model.Id is null;
+    ViewData["Title"] = creating ? L["New voucher"] : L["Edit voucher"];
+    var errorCount = ViewData.ModelState.Values.Sum(v => v.Errors.Count);
+    var formAction = creating ? "/admin/vouchers/create" : $"/admin/vouchers/{Model.Id}/edit";
+    var isPercent = Model.Input.Type == DataEntities.VoucherType.Percent;
+}
+<p class="sb-eyebrow">UC4 · @L["Admin"] · @(creating ? L["Create"] : L["Update"])</p>
+<h1 class="sb-h1">@(creating ? L["Create a voucher"] : L["Edit voucher"])</h1>
+<p class="sb-lead">@L["The code is unique and compared without case. A percentage voucher needs a ceiling; a fixed voucher never takes the food total below zero."]</p>
+
+<div class="row g-3">
+    <div class="col-lg-7">
+        <form method="post" action="@formAction" asp-antiforgery="true" class="sb-card" novalidate>
+            @if (errorCount > 0)
+            {
+                <div class="sb-alert bad">✕ @L["{0} fields need attention. Nothing was saved.", errorCount]</div>
+                <div asp-validation-summary="ModelOnly" class="sb-field-error"></div>
+            }
+
+            <div class="mb-3" style="max-width:300px">
+                <label class="form-label" for="Input_Code">@L["Voucher code"]</label>
+                <input class="form-control sb-code @Err("Input.Code")" id="Input_Code" name="Input.Code"
+                       value="@Model.Input.Code" maxlength="30" style="text-transform:uppercase" placeholder="SAIGON10" />
+                <span asp-validation-for="Input.Code" class="sb-field-error"></span>
+                <div class="form-text">@L["This is what the customer types at checkout."]</div>
+            </div>
+
+            <fieldset class="mb-3">
+                <legend class="form-label fs-6">@L["Discount type"]</legend>
+                <div class="d-flex flex-wrap gap-2" id="typePicker">
+                    <label class="sb-check @(isPercent ? "on" : "")">
+                        <input type="radio" name="Input.Type" value="Percent" checked="@isPercent" /> @L["Percentage of the food"]
+                    </label>
+                    <label class="sb-check @(isPercent ? "" : "on")">
+                        <input type="radio" name="Input.Type" value="Fixed" checked="@(!isPercent)" /> @L["Fixed amount"]
+                    </label>
+                </div>
+            </fieldset>
+
+            <div class="row g-3 mb-3">
+                <div class="col-sm-6">
+                    <label class="form-label" for="Input_Value">
+                        <span data-when="Percent">@L["Percentage (1–100)"]</span>
+                        <span data-when="Fixed">@L["Discount amount (VND)"]</span>
+                    </label>
+                    <input class="form-control @Err("Input.Value")" id="Input_Value" name="Input.Value"
+                           value="@Model.Input.Value" inputmode="decimal" />
+                    <span asp-validation-for="Input.Value" class="sb-field-error"></span>
+                </div>
+                <div class="col-sm-6" data-when="Percent">
+                    <label class="form-label" for="Input_MaxDiscount">@L["Maximum discount (VND)"]</label>
+                    <input class="form-control @Err("Input.MaxDiscount")" id="Input_MaxDiscount" name="Input.MaxDiscount"
+                           value="@Model.Input.MaxDiscount" inputmode="numeric" placeholder="30000" />
+                    <span asp-validation-for="Input.MaxDiscount" class="sb-field-error"></span>
+                    <div class="form-text">@L["A percentage without a ceiling could discount any amount, so this is required."]</div>
+                </div>
+            </div>
+
+            <div class="mb-3" style="max-width:300px">
+                <label class="form-label" for="Input_MinSubtotal">@L["Minimum order value (VND)"]</label>
+                <input class="form-control @Err("Input.MinSubtotal")" id="Input_MinSubtotal" name="Input.MinSubtotal"
+                       value="@Model.Input.MinSubtotal" inputmode="numeric" placeholder="0" />
+                <span asp-validation-for="Input.MinSubtotal" class="sb-field-error"></span>
+                <div class="form-text">@L["Checked against the items subtotal, before any discount. 0 means no minimum."]</div>
+            </div>
+
+            <div class="row g-3 mb-3" style="max-width:460px">
+                <div class="col-6">
+                    <label class="form-label" for="Input_ValidFrom">@L["Valid from"]</label>
+                    <input class="form-control @Err("Input.ValidFrom")" id="Input_ValidFrom" name="Input.ValidFrom"
+                           type="date" value="@Model.Input.ValidFrom?.ToString("yyyy-MM-dd")" />
+                    <span asp-validation-for="Input.ValidFrom" class="sb-field-error"></span>
+                </div>
+                <div class="col-6">
+                    <label class="form-label" for="Input_ValidTo">@L["Valid to"]</label>
+                    <input class="form-control @Err("Input.ValidTo")" id="Input_ValidTo" name="Input.ValidTo"
+                           type="date" value="@Model.Input.ValidTo?.ToString("yyyy-MM-dd")" />
+                    <span asp-validation-for="Input.ValidTo" class="sb-field-error"></span>
+                </div>
+            </div>
+            <p class="sb-meta mb-3">@L["Both days are included: a voucher runs from 00:00 on the first day to 23:59 on the last."]</p>
+
+            <label class="sb-check @(Model.Input.IsActive ? "on" : "") mb-3">
+                <input type="checkbox" name="Input.IsActive" value="true" checked="@Model.Input.IsActive" />
+                @L["Switched on"]
+            </label>
+            <input type="hidden" name="Input.IsActive" value="false" />
+            <p class="sb-meta mb-3">@L["Switching a voucher off is not the same as deleting it: the customer is told it is no longer active instead of being told the code does not exist."]</p>
+
+            <div class="d-flex gap-2">
+                <button class="btn sb-btn">@L["Save voucher"]</button>
+                <a class="btn sb-btn-ghost" href="@(creating ? "/admin/vouchers" : $"/admin/vouchers/{Model.Id}")">@L["Cancel"]</a>
+            </div>
+        </form>
+    </div>
+
+    <div class="col-lg-5">
+        <aside class="sb-card">
+            <h2 class="h6">@L["How this voucher will be applied"]</h2>
+            <ol class="sb-break">
+                <li><span><span class="sb-step">1</span>@L["Items subtotal"]<small>@L["S, before anything is taken off"]</small></span></li>
+                <li><span><span class="sb-step">2</span>@L["Quiet Kitchen discount"]<small>@L["Q, 10% if the kitchen is quiet"]</small></span></li>
+                <li class="sub"><span><span class="sb-step">3</span>@L["This voucher"]<small>@L["taken on (S − Q), never on S"]</small></span></li>
+            </ol>
+            <div class="sb-note">
+                i&nbsp; @L["The minimum order value is checked against S, but the discount itself is worked out on (S − Q). A fixed voucher is cut down so the food total stops at zero and never goes negative."]
+            </div>
+        </aside>
+    </div>
+</div>
+
+@section Scripts {
+<script>
+    // Display aid only: the server decides which fields matter. A fixed voucher has no ceiling,
+    // because BR9 already clamps it to (S - Q), so showing that box would invite dead configuration.
+    (function () {
+        const picker = document.getElementById('typePicker');
+        if (!picker) return;
+
+        function show() {
+            const type = picker.querySelector('input:checked')?.value ?? 'Percent';
+            document.querySelectorAll('[data-when]').forEach(el => {
+                el.hidden = el.dataset.when !== type;
+            });
+            picker.querySelectorAll('.sb-check').forEach(l =>
+                l.classList.toggle('on', l.querySelector('input').checked));
+        }
+
+        picker.addEventListener('change', show);
+        show();
+
+        document.querySelectorAll('.sb-check input[type=checkbox]').forEach(cb =>
+            cb.addEventListener('change', () => cb.parentElement.classList.toggle('on', cb.checked)));
+    })();
+</script>
+}
+
+@functions {
+    string Err(string key) => ViewData.ModelState.TryGetValue(key, out var e) && e.Errors.Count > 0 ? "is-invalid" : "";
+}

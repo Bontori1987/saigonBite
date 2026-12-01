@@ -1,4 +1,5 @@
-﻿@{
+﻿@inject IWebHostEnvironment Env
+@{
     var path = Context.Request.Path.Value ?? "";
     var returnUrl = path + Context.Request.QueryString;
     var culture = System.Globalization.CultureInfo.CurrentUICulture.Name;
@@ -13,6 +14,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>@ViewData["Title"] · SaigonBite</title>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    @* site.css has named Be Vietnam Pro as the first font since Part 2, but nothing ever loaded it,
+       so every page silently fell back to Segoe UI. It is chosen for its complete Vietnamese
+       diacritics: stacked marks such as ế and ộ stay legible at 13px, which the system stack does not
+       guarantee. Without a network the fallback is simply what the app looked like before. *@
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@@400;500;600;700&display=swap" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
 </head>
 <body>
@@ -23,6 +31,13 @@
             <span><b>SaigonBite</b><small>@L["Cloud kitchens · Ho Chi Minh City"]</small></span>
         </a>
         <div class="ms-auto d-flex align-items-center gap-2">
+            @* Demo role switcher. Rendered only in Development; the route behind it answers 404
+               anywhere else (DevelopmentOnlyAttribute), and the service it needs is not registered
+               outside Development either, so this partial cannot appear in a deployed build. *@
+            @if (Env.IsDevelopment())
+            {
+                <partial name="_DevSwitch" />
+            }
             <form method="post" asp-controller="Home" asp-action="Language" class="sb-lang">
                 <input type="hidden" name="returnUrl" value="@returnUrl" />
                 <button name="culture" value="en-US" class="@(culture == "vi-VN" ? "" : "on")">EN</button>
@@ -45,6 +60,12 @@
         {
             <nav class="col-lg-3 sb-side">
                 <a class="sb-nav @(path == "/" || path.StartsWith("/Home", StringComparison.OrdinalIgnoreCase) ? "active" : "")" asp-controller="Home" asp-action="Index">@L["Dashboard"]</a>
+                @if (role == Roles.Customer)
+                {
+                    <p class="sb-eyebrow mt-3">@L["UC1 · My orders"]</p>
+                    <a class="sb-nav @(Active("/orders/new") + Active("/orders/menu"))" href="/orders/new">@L["Order food"]</a>
+                    <a class="sb-nav @(path.Equals("/orders", StringComparison.OrdinalIgnoreCase) || System.Text.RegularExpressions.Regex.IsMatch(path, @"^/orders/\d+", System.Text.RegularExpressions.RegexOptions.IgnoreCase) ? "active" : "")" href="/orders">@L["My orders"]</a>
+                }
                 @if (role == Roles.Admin)
                 {
                     <p class="sb-eyebrow mt-3">@L["UC2 · Hubs & capacity"]</p>
@@ -55,7 +76,7 @@
                     <span class="sb-nav disabled" title="UC7 · 523K0043">R1 · @L["Revenue"]</span>
                     <p class="sb-eyebrow mt-3">@L["Other modules"]</p>
                     <span class="sb-nav disabled" title="UC3 · 523K0043">@L["Menu & brands"]</span>
-                    <span class="sb-nav disabled" title="UC4 · 523C0021">@L["Vouchers"]</span>
+                    <a class="sb-nav @Active("/admin/vouchers")" href="/admin/vouchers">@L["Vouchers"]</a>
                     <span class="sb-nav disabled" title="UC5 · 523K0043">@L["User accounts"]</span>
                     <a class="sb-nav @Active("/admin/audit")" href="/admin/audit">@L["Audit log"]</a>
                 }

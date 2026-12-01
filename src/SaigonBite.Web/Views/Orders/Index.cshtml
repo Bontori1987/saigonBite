@@ -1,0 +1,63 @@
+@* UC1 FR37 - the customer's own orders, newest first. 523C0021 *@
+@using SaigonBite.Business.Orders
+@using SaigonBite.Domain.Orders
+@model OrderIndexViewModel
+@{
+    ViewData["Title"] = L["My orders"];
+}
+<p class="sb-eyebrow">UC1 · @L["Customer"] · @L["Read"]</p>
+<div class="d-flex flex-wrap align-items-center gap-2">
+    <h1 class="sb-h1 mb-0">@L["My orders"]</h1>
+    <a class="btn sb-btn ms-auto" asp-action="Start">+ @L["Order food"]</a>
+</div>
+<p class="sb-lead">@L["Every order keeps the price it was given when it was placed, even if the kitchen load, the weather or the menu changes afterwards."]</p>
+
+<section class="sb-card">
+    @if (Model.Orders.Count == 0)
+    {
+        <p class="sb-empty">
+            @L["You have not ordered anything yet."]<br />
+            <a class="btn sb-btn mt-3" asp-action="Start">@L["Order food"]</a>
+        </p>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table sb-table sb-cards-sm align-middle">
+                <thead>
+                <tr>
+                    <th>@L["Order"]</th><th>@L["Placed"]</th><th>@L["Hub"]</th>
+                    <th>@L["Items"]</th><th>@L["Payment"]</th><th>@L["Status"]</th>
+                    <th class="text-end">@L["Total"]</th><th></th>
+                </tr>
+                </thead>
+                <tbody>
+                @foreach (var o in Model.Orders)
+                {
+                    <tr class="@(o.Status is OrderStatus.Cancelled or OrderStatus.Failed ? "muted" : "")">
+                        <td data-label="@L["Order"]">
+                            <a class="fw-semibold" asp-action="Details" asp-route-id="@o.Id">@o.Code</a>
+                        </td>
+                        <td data-label="@L["Placed"]">@o.PlacedAt.ToString("dd/MM/yyyy HH:mm")</td>
+                        <td data-label="@L["Hub"]">@o.HubName</td>
+                        <td data-label="@L["Items"]">@o.LineCount</td>
+                        <td data-label="@L["Payment"]">@L[OrderDisplay.PaymentLabel(o.PaymentMethod)]</td>
+                        <td data-label="@L["Status"]">
+                            <span class="sb-badge @OrderDisplay.StatusCss(o.Status)">@L[OrderDisplay.StatusLabel(o.Status)]</span>
+                        </td>
+                        <td data-label="@L["Total"]" class="text-end fw-semibold">@OrderDisplay.Vnd(o.RoundedTotal)</td>
+                        <td class="text-nowrap text-end">
+                            <a class="btn btn-sm sb-btn-ghost" asp-action="Details" asp-route-id="@o.Id">@L["Track"]</a>
+                            @if (o.Status == OrderStatus.Placed)
+                            {
+                                <a class="btn btn-sm sb-btn-ghost" asp-action="Edit" asp-route-id="@o.Id">@L["Change items"]</a>
+                            }
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+        <div class="sb-note">i&nbsp; @L["Items can be changed while an order is still Placed. It can be cancelled until the kitchen starts cooking; an online payment is then refunded in full."]</div>
+    }
+</section>

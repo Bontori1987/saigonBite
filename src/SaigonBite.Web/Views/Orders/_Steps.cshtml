@@ -1,0 +1,17 @@
+@* UC1: where the customer is in the three steps of placing an order. Model is the current step.
+   Each step is one screen and one group of requirements: 1 = FR21/FR22, 2 = FR23, 3 = FR25-FR35. *@
+@model int
+@{
+    var steps = new[] { L["Deliver to"].Value, L["Dishes"].Value, L["Check and pay"].Value };
+}
+<ol class="sb-steps" aria-label="@L["Order steps"]">
+    @for (var i = 0; i < steps.Length; i++)
+    {
+        var n = i + 1;
+        var state = n < Model ? "done" : n == Model ? "on" : "";
+        <li class="@state" @(n == Model ? "aria-current=step" : "")>
+            <span class="sb-steps-n">@(n < Model ? "✓" : n.ToString())</span>
+            <span>@steps[i]</span>
+        </li>
+    }
+</ol>

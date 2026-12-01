@@ -1,0 +1,80 @@
+@* UC4 FR19 - the Admin voucher list, with the deleted ones on their own tab. 523C0021 *@
+@using SaigonBite.Business.Vouchers
+@model VoucherListViewModel
+@{
+    ViewData["Title"] = L["Vouchers"];
+    var deleted = Model.Filter == VoucherListFilter.Deleted;
+}
+<p class="sb-eyebrow">UC4 · @L["Admin"] · @L["Read"]</p>
+<h1 class="sb-h1">@L["Vouchers"]</h1>
+<p class="sb-lead">@L["A voucher is taken off the food total after the Quiet Kitchen discount, never off the delivery fee, and at most one applies to an order."]</p>
+
+<section class="sb-card">
+    <form method="get" class="d-flex flex-wrap gap-2 align-items-center mb-3">
+        <input type="hidden" name="show" value="@(deleted ? "deleted" : "live")" />
+        <input name="search" value="@Model.Search" class="form-control sb-search" placeholder="@L["Search by code…"]" />
+        <a class="sb-pill @(deleted ? "" : "on")" href="?show=live&search=@Model.Search">@L["Live"] · @Model.Page.LiveCount</a>
+        <a class="sb-pill @(deleted ? "on" : "")" href="?show=deleted&search=@Model.Search">@L["Deleted"] · @Model.Page.DeletedCount</a>
+        <a class="btn sb-btn ms-auto" asp-action="Create">+ @L["New voucher"]</a>
+    </form>
+
+    @if (Model.Page.Items.Count == 0)
+    {
+        <p class="sb-empty">@(deleted ? L["No voucher has been deleted."] : L["No voucher matches your search."])</p>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table sb-table sb-cards-sm align-middle">
+                <thead>
+                <tr>
+                    <th>@L["Code"]</th><th>@L["Discount"]</th><th>@L["Minimum order"]</th>
+                    <th>@L["Valid"]</th><th>@L["State"]</th><th class="text-end">@L["Orders"]</th><th></th>
+                </tr>
+                </thead>
+                <tbody>
+                @foreach (var v in Model.Page.Items)
+                {
+                    <tr class="@(v.IsDeleted ? "muted" : "")">
+                        <td data-label="@L["Code"]">
+                            <a class="fw-semibold sb-code" asp-action="Details" asp-route-id="@v.Id">@v.Code</a>
+                        </td>
+                        <td data-label="@L["Discount"]">
+                            @if (v.Type == SaigonBite.Data.Entities.VoucherType.Percent)
+                            {
+                                <b>@v.Value.ToString("0.##")%</b>
+                                <small class="d-block text-muted">@L["up to {0}", OrderDisplay.Vnd(v.MaxDiscount ?? 0)]</small>
+                            }
+                            else
+                            {
+                                <b>@OrderDisplay.Vnd(v.Value)</b>
+                                <small class="d-block text-muted">@L["fixed amount"]</small>
+                            }
+                        </td>
+                        <td data-label="@L["Minimum order"]">@(v.MinSubtotal > 0 ? OrderDisplay.Vnd(v.MinSubtotal) : L["none"].Value)</td>
+                        <td data-label="@L["Valid"]">
+                            @v.ValidFrom.ToString("dd/MM/yyyy")
+                            <small class="d-block text-muted">@L["to"] @v.ValidTo.ToString("dd/MM/yyyy")</small>
+                        </td>
+                        <td data-label="@L["State"]"><partial name="_State" model="v.State" /></td>
+                        <td data-label="@L["Orders"]" class="text-end">@v.TimesUsed</td>
+                        <td class="text-nowrap text-end">
+                            @if (v.IsDeleted)
+                            {
+                                <a class="btn btn-sm sb-btn-ghost" asp-action="Details" asp-route-id="@v.Id">@L["View"]</a>
+                            }
+                            else
+                            {
+                                <a class="btn btn-sm sb-btn-ghost" asp-action="Edit" asp-route-id="@v.Id">@L["Edit"]</a>
+                                <a class="btn btn-sm sb-btn-ghost" asp-action="Delete" asp-route-id="@v.Id">@L["Delete"]</a>
+                            }
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    }
+
+    <div class="sb-note">i&nbsp; @L["Pausing a voucher and deleting it are different: a paused voucher still tells the customer it is switched off, a deleted one is simply not found. Either way, orders that already used it keep the discount they were charged."]</div>
+</section>

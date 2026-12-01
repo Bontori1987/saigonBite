@@ -1,0 +1,197 @@
+@* UC1 step 1 - FR21, FR22: where the order goes and which kitchen cooks it. 523C0021
+
+   The dishes moved to their own screen. One kitchen's menu runs to about a hundred rows, which
+   buried the address and the kitchen table underneath it and left this page meaningless to read. *@
+@using SaigonBite.Business.Hubs
+@using SaigonBite.Business.Orders
+@model OrderStartViewModel
+@{
+    ViewData["Title"] = L["Order food"];
+    var maxKm = SaigonBite.Domain.Pricing.PricingPolicy.MaxDistanceKm;
+    var band1Km = SaigonBite.Domain.Pricing.PricingPolicy.Band1LimitKm;   // BR3: cheapest delivery band
+}
+<p class="sb-eyebrow">UC1 · @L["Customer"] · @L["Create"]</p>
+<h1 class="sb-h1">@L["Order food"]</h1>
+<partial name="_Steps" model="1" />
+<p class="sb-lead">@L["Delivery reaches {0} km from the kitchen. A Quiet kitchen takes 10% off the food; a Full kitchen cannot accept new orders.", maxKm.ToString("0.0")]</p>
+
+@if (Model.Addresses.Count == 0)
+{
+    <div class="sb-alert warn">@L["You have no delivery address yet. Add one to your account before ordering."]</div>
+    return;
+}
+
+@* ---- FR21: where it goes ---- *@
+<section class="sb-card">
+    <h2 class="h6">1 · @L["Deliver to"]</h2>
+    <form method="post" asp-action="ChooseAddress" class="d-flex flex-wrap gap-2 align-items-end">
+        <div class="flex-grow-1" style="max-width:520px">
+            <label class="form-label" for="addressId">@L["Delivery address"]</label>
+            <select class="form-select" id="addressId" name="addressId">
+                @foreach (var a in Model.Addresses)
+                {
+                    <option value="@a.Id" selected="@(a.Id == Model.AddressId)">@a.Label — @a.Display</option>
+                }
+            </select>
+        </div>
+        <button class="btn sb-btn-ghost">@L["Use this address"]</button>
+    </form>
+    <p class="sb-meta mt-2 mb-0">@L["Distances, and so the delivery fee, are measured from this address."]</p>
+</section>
+
+@* ---- FR21, FR22: which kitchen ----
+     Two groups instead of one long list. The kitchens that can take the order come first with the
+     filters; the refused ones stay on the page, collapsed, because FR22 asks the customer to pick
+     another kitchen and they cannot do that if the alternatives are hidden. *@
+<section class="sb-card mt-3">
+    <h2 class="h6">2 · @L["Choose a kitchen"]</h2>
+
+    @if (Model.Hubs.Count == 0)
+    {
+        <p class="sb-empty">@L["No kitchen is set up yet."]</p>
+    }
+    else
+    {
+        <div class="sb-hub-group">
+            <p class="sb-eyebrow mb-0">@L["Available now"] · @Model.AvailableHubs.Count</p>
+            @if (Model.AvailableHubs.Count > 1)
+            {
+                @* Filters by what changes the price: BR7 takes 10% off the food at a Quiet kitchen,
+                   and BR3 band 1 is the cheapest delivery fee. *@
+                <div class="sb-filters" id="hubFilters" role="group" aria-label="@L["Filter kitchens"]">
+                    <button type="button" class="sb-filter on" data-filter="all" aria-pressed="true">@L["All"]</button>
+                    <button type="button" class="sb-filter" data-filter="quiet" aria-pressed="false">@L["Quiet · 10% off food"]</button>
+                    <button type="button" class="sb-filter" data-filter="near" aria-pressed="false">@L["Within {0} km · lowest fee", band1Km.ToString("0.0")]</button>
+                </div>
+            }
+        </div>
+
+        @if (Model.AvailableHubs.Count == 0)
+        {
+            <p class="sb-empty">@L["No kitchen can take your order from this address right now. Try another address, or check the list below."]</p>
+        }
+        else
+        {
+            <p class="sb-meta sb-filter-count" id="hubCount" aria-live="polite"></p>
+            <div class="table-responsive">
+                <table class="table sb-table sb-cards-sm align-middle" id="hubTable">
+                    <thead>
+                    <tr><th>@L["Hub"]</th><th>@L["Distance"]</th><th style="min-width:150px">@L["Load"]</th><th>@L["Status"]</th><th></th></tr>
+                    </thead>
+                    <tbody>
+                    @foreach (var h in Model.AvailableHubs)
+                    {
+                        <tr data-quiet="@h.Load.QuietDiscountApplies.ToString().ToLowerInvariant()"
+                            data-near="@((h.DistanceKm <= band1Km).ToString().ToLowerInvariant())">
+                            <td data-label="@L["Hub"]">
+                                <b>@h.Name</b>
+                                @if (h.Id == Model.RecommendedHubId)
+                                {
+                                    <span class="sb-reco ms-1">@L["Closest to you"]</span>
+                                }
+                                <small class="d-block text-muted">@h.District</small>
+                            </td>
+                            <td data-label="@L["Distance"]">@h.DistanceKm.ToString("0.00") km</td>
+                            <td data-label="@L["Load"]"><partial name="_LoadBar" model="h.Load" /></td>
+                            <td data-label="@L["Status"]"><partial name="_Badge" model="h.Load" /></td>
+                            <td class="text-end">
+                                <form method="post" asp-action="ChooseHub">
+                                    <input type="hidden" name="hubId" value="@h.Id" />
+                                    <button class="btn btn-sm @(h.Id == Model.RecommendedHubId ? "sb-btn" : "sb-btn-ghost")">
+                                        @(h.Id == Model.HubId ? L["See the menu"] : L["Choose"])
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                    </tbody>
+                </table>
+            </div>
+            <p class="sb-empty" id="hubNoMatch" hidden>@L["No kitchen matches that filter."]</p>
+        }
+
+        @if (Model.BlockedHubs.Count > 0)
+        {
+            <details class="sb-hub-blocked">
+                <summary>@L["{0} kitchens cannot take your order", Model.BlockedHubs.Count]</summary>
+                <div class="table-responsive">
+                    <table class="table sb-table sb-cards-sm align-middle">
+                        <thead>
+                        <tr><th>@L["Hub"]</th><th>@L["Distance"]</th><th>@L["Why"]</th></tr>
+                        </thead>
+                        <tbody>
+                        @foreach (var h in Model.BlockedHubs)
+                        {
+                            <tr class="muted">
+                                <td data-label="@L["Hub"]">
+                                    <b>@h.Name</b>
+                                    <small class="d-block text-muted">@h.District</small>
+                                </td>
+                                <td data-label="@L["Distance"]">@h.DistanceKm.ToString("0.00") km</td>
+                                <td data-label="@L["Why"]">
+                                    @* Coverage first: a hub that is both too far and full is refused by BR2
+                                       before BR8 is ever reached, so that is the reason to show. *@
+                                    @if (!h.WithinCoverage)
+                                    {
+                                        <span class="sb-badge off">@L["Too far"]</span>
+                                        <small class="d-block text-muted">@L["Past the {0} km delivery limit.", maxKm.ToString("0.0")]</small>
+                                    }
+                                    else
+                                    {
+                                        <partial name="_Badge" model="h.Load" />
+                                        <small class="d-block text-muted">@L["The kitchen is at {0}% of its capacity.", h.Load.Percent.ToString("0.0")]</small>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                        </tbody>
+                    </table>
+                </div>
+            </details>
+        }
+
+        <div class="sb-note">i&nbsp; @L["A kitchen further than {0} km away, or one shown as Full, cannot take the order. Both rules are checked again when the order is placed.", maxKm.ToString("0.0")]</div>
+    }
+</section>
+
+@section Scripts {
+<script>
+    // Display aid only: which kitchens may take an order is decided on the server by BR2 and BR8, and
+    // checked again when the order is placed. This only hides rows the customer asked not to see, so
+    // filtering costs no round trip and cannot lose the cart or the chosen kitchen held in Session.
+    (function () {
+        const bar = document.getElementById('hubFilters');
+        const table = document.getElementById('hubTable');
+        if (!bar || !table) return;
+
+        const rows = Array.from(table.tBodies[0].rows);
+        const count = document.getElementById('hubCount');
+        const noMatch = document.getElementById('hubNoMatch');
+        const template = @Html.Raw(Json.Serialize(L["Showing {0} of {1} kitchens"].Value));
+
+        function apply(filter) {
+            let shown = 0;
+            rows.forEach(row => {
+                const keep = filter === 'all' || row.dataset[filter] === 'true';
+                row.hidden = !keep;
+                if (keep) shown++;
+            });
+            if (count) count.textContent = template.replace('{0}', shown).replace('{1}', rows.length);
+            if (noMatch) noMatch.hidden = shown > 0;
+        }
+
+        bar.addEventListener('click', e => {
+            const btn = e.target.closest('.sb-filter');
+            if (!btn) return;
+            bar.querySelectorAll('.sb-filter').forEach(b => {
+                const on = b === btn;
+                b.classList.toggle('on', on);
+                b.setAttribute('aria-pressed', on ? 'true' : 'false');
+            });
+            apply(btn.dataset.filter);
+        });
+
+        apply('all');
+    })();
+</script>
+}

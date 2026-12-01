@@ -1,0 +1,98 @@
+@* UC1 FR38 - change the dishes while the order is still Placed. 523C0021 *@
+@using SaigonBite.Business.Orders
+@model OrderEditViewModel
+@{
+    ViewData["Title"] = L["Change items"];
+    var maxQty = SaigonBite.Domain.Pricing.PricingPolicy.MaxQuantityPerLine;
+    // Current quantity per dish, so the form can be drawn from the hub's whole menu with the
+    // ordered dishes already filled in. One submit then covers changing, removing and adding.
+    var ordered = Model.Order.Lines.ToDictionary(l => l.MenuItemId, l => l.Quantity);
+    var inOrder = Model.Menu.Where(m => ordered.ContainsKey(m.Id)).ToList();
+    var rest = Model.Menu.Where(m => !ordered.ContainsKey(m.Id)).ToList();
+    // A dish that was ordered and has since left the menu cannot be re-posted, so it is listed
+    // read-only rather than silently dropped from the form.
+    var goneFromMenu = Model.Order.Lines.Where(l => Model.Menu.All(m => m.Id != l.MenuItemId)).ToList();
+}
+<p class="sb-eyebrow">UC1 · @L["Customer"] · @L["Update"]</p>
+<h1 class="sb-h1">@L["Change items"] · @Model.Order.Code</h1>
+<p class="sb-lead">@L["The order is re-priced with the kitchen load, the time of day and the weather it was placed under, not today's. Only the dishes change."]</p>
+
+<form method="post" asp-action="Edit" asp-route-id="@Model.Order.Id">
+    <div class="row g-3">
+        <div class="col-lg-8">
+            <section class="sb-card">
+                <h2 class="h6">@L["In this order"]</h2>
+                @if (inOrder.Count == 0)
+                {
+                    <p class="sb-empty">@L["Nothing left in the order. Choose at least one dish below."]</p>
+                }
+                @foreach (var item in inOrder)
+                {
+                    <div class="sb-menu-item @(item.IsAvailable ? "" : "off")">
+                        <div>
+                            <b>@item.Name</b>
+                            <small>@item.BrandName · @OrderDisplay.Vnd(item.Price)@(item.IsAvailable ? "" : " · " + L["sold out"])</small>
+                        </div>
+                        <input type="hidden" name="menuItemIds" value="@item.Id" />
+                        <input class="form-control form-control-sm sb-qty ms-auto" type="number" name="quantities"
+                               value="@ordered[item.Id]" min="0" max="@maxQty" aria-label="@L["Quantity"]" />
+                    </div>
+                }
+
+                @if (goneFromMenu.Count > 0)
+                {
+                    <div class="sb-alert warn mt-3">
+                        @L["These dishes are no longer on the menu and will be dropped if you save:"]
+                        <b>@string.Join(", ", goneFromMenu.Select(l => l.Name))</b>
+                    </div>
+                }
+
+                <h2 class="h6 mt-4">@L["Add more from {0}", Model.Order.HubName]</h2>
+                @if (rest.Count == 0)
+                {
+                    <p class="sb-empty">@L["Your order already has every dish this kitchen offers."]</p>
+                }
+                @foreach (var brand in rest.GroupBy(m => m.BrandName))
+                {
+                    <p class="sb-eyebrow mt-3">@brand.Key</p>
+                    @foreach (var item in brand)
+                    {
+                        <div class="sb-menu-item @(item.IsAvailable ? "" : "off")">
+                            <div>
+                                <b>@item.Name</b>
+                                <small>@item.Category · @OrderDisplay.Vnd(item.Price)@(item.IsAvailable ? "" : " · " + L["sold out"])</small>
+                            </div>
+                            @* A sold-out dish the order does not already have gets no input at all, so it
+                               cannot be added. It is still listed, because hiding it would make the dish look
+                               as though the kitchen never cooked it. *@
+                            @if (item.IsAvailable)
+                            {
+                                <input type="hidden" name="menuItemIds" value="@item.Id" />
+                                <input class="form-control form-control-sm sb-qty ms-auto" type="number" name="quantities"
+                                       value="0" min="0" max="@maxQty" aria-label="@L["Quantity"]" />
+                            }
+                            else
+                            {
+                                <span class="sb-badge off ms-auto">@L["sold out"]</span>
+                            }
+                        </div>
+                    }
+                }
+            </section>
+        </div>
+
+        <div class="col-lg-4">
+            <aside class="sb-card sb-sticky">
+                <h2 class="h6">@L["Before you save"]</h2>
+                <ul class="sb-break">
+                    <li><span>@L["Current total"]</span><b>@OrderDisplay.Vnd(Model.Order.Breakdown.RoundedTotal)</b></li>
+                </ul>
+                <div class="sb-note">
+                    i&nbsp; @L["Set a quantity to 0 to drop a dish. The minimum order value and the 1-to-20 limit per dish still apply, so a change that breaks them is refused and nothing is saved."]
+                </div>
+                <button class="btn sb-btn w-100 mt-3">@L["Save the new items"]</button>
+                <a class="btn sb-btn-ghost w-100 mt-2" asp-action="Details" asp-route-id="@Model.Order.Id">@L["Cancel"]</a>
+            </aside>
+        </div>
+    </div>
+</form>

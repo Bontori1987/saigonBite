@@ -1,0 +1,236 @@
+@* UC1 step 2 - FR23: the chosen kitchen's dishes and the cart. 523C0021
+
+   One kitchen offers about a hundred rows, because the seed lists every dish once per size, so the
+   search box is not a nicety here - it is the only way to reach a dish without scrolling. The cart
+   is a drawer behind a bar pinned to the bottom, so the running subtotal and the BR1 shortfall stay
+   visible the whole way down the list. *@
+@using SaigonBite.Business.Hubs
+@using SaigonBite.Business.Orders
+@model MenuViewModel
+@{
+    ViewData["Title"] = L["Dishes at {0}", Model.Hub.Name].Value;
+    var maxQty = SaigonBite.Domain.Pricing.PricingPolicy.MaxQuantityPerLine;
+    var minSubtotal = SaigonBite.Domain.Pricing.PricingPolicy.MinimumSubtotal;
+
+    var quantity = Model.Cart.Sum(c => c.Quantity);
+    var belowMinimum = Model.CartSubtotal < minSubtotal;                  // BR1
+    var hasSoldOut = Model.Cart.Any(c => !c.IsAvailable);
+    var canCheckout = Model.CanCheckout && !belowMinimum;
+
+    // Set by the controller after an edit made inside the drawer, so the reload does not close it.
+    var openCart = TempData["OpenCart"] is true;
+}
+<p class="sb-eyebrow">UC1 · @L["Customer"] · @L["Create"]</p>
+<h1 class="sb-h1">@L["Choose your dishes"]</h1>
+<partial name="_Steps" model="2" />
+
+@* Step 1's answers, kept in view so the customer never loses track of where the food is coming
+   from or what the delivery fee will be measured against. *@
+<div class="sb-trip">
+    <div>
+        <span class="sb-trip-k">@L["Deliver to"]</span>
+        <b>@(Model.Address?.Display ?? "-")</b>
+    </div>
+    <div>
+        <span class="sb-trip-k">@L["Kitchen"]</span>
+        <b>@Model.Hub.Name</b>
+        <small>@Model.Hub.District · @Model.Hub.DistanceKm.ToString("0.00") km</small>
+    </div>
+    <div>
+        <span class="sb-trip-k">@L["Load"]</span>
+        <partial name="_Badge" model="Model.Hub.Load" />
+    </div>
+    <a class="btn btn-sm sb-btn-ghost ms-auto" asp-action="Start">@L["Change"]</a>
+</div>
+
+<section class="sb-card mt-3">
+    <div class="sb-hub-group">
+        <h2 class="h6 mb-0">@L["Menu at {0}", Model.Hub.Name]</h2>
+        @if (Model.Menu.Count > 0)
+        {
+            <div class="sb-dish-search">
+                <label class="visually-hidden" for="dishSearch">@L["Search dishes"]</label>
+                <input class="form-control form-control-sm" id="dishSearch" type="search"
+                       placeholder="@L["Search dishes…"]" autocomplete="off" />
+            </div>
+        }
+    </div>
+
+    @if (Model.Menu.Count == 0)
+    {
+        <p class="sb-empty">@L["This kitchen has no dishes on its menu yet."]</p>
+    }
+    else
+    {
+        <p class="sb-meta sb-filter-count" id="dishCount" aria-live="polite"></p>
+
+        @foreach (var brand in Model.Menu.GroupBy(m => m.BrandName))
+        {
+            <div class="sb-brand-group">
+                <p class="sb-eyebrow mt-3">@brand.Key</p>
+                @foreach (var item in brand)
+                {
+                    <div class="sb-menu-item @(item.IsAvailable ? "" : "off")"
+                         data-name="@($"{item.Name} {item.Category} {brand.Key}".ToLowerInvariant())">
+                        <div>
+                            <b>@item.Name</b>
+                            <small>@item.Category@(item.IsAvailable ? "" : " · " + L["sold out"])</small>
+                        </div>
+                        <span class="sb-price">@OrderDisplay.Vnd(item.Price)</span>
+                        @if (item.IsAvailable)
+                        {
+                            <form method="post" asp-action="UpdateCart" class="d-flex gap-2">
+                                <input type="hidden" name="menuItemId" value="@item.Id" />
+                                <input class="form-control form-control-sm sb-qty" type="number" name="quantity"
+                                       value="1" min="1" max="@maxQty" aria-label="@L["Quantity"]" />
+                                <button class="btn btn-sm sb-btn">@L["Add"]</button>
+                            </form>
+                        }
+                    </div>
+                }
+            </div>
+        }
+
+        <p class="sb-empty" id="dishNoMatch" hidden>@L["No dish matches that search."]</p>
+    }
+</section>
+
+@* ---- The cart: a bar pinned to the bottom, opening a drawer ---- *@
+<div class="sb-cartbar" role="region" aria-label="@L["Your cart"]">
+    <div class="container-xl sb-cartbar-in">
+        <button type="button" class="sb-cartbar-open" data-bs-toggle="offcanvas"
+                data-bs-target="#cartDrawer" aria-controls="cartDrawer">
+            <span class="sb-cartbar-badge">@quantity</span>
+            <span>@L["Your cart"]</span>
+        </button>
+
+        <div class="sb-cartbar-sum">
+            <b>@OrderDisplay.Vnd(Model.CartSubtotal)</b>
+            <small>
+                @if (Model.Cart.Count == 0)
+                {
+                    @L["Nothing in the cart yet."]
+                }
+                else if (hasSoldOut)
+                {
+                    @L["Remove the sold-out dishes before you continue."]
+                }
+                else if (belowMinimum)
+                {
+                    @L["Add {0} more to reach the {1} minimum.", OrderDisplay.Vnd(minSubtotal - Model.CartSubtotal), OrderDisplay.Vnd(minSubtotal)]
+                }
+                else
+                {
+                    @L["Items only. Delivery and surcharges are added at checkout."]
+                }
+            </small>
+        </div>
+
+        <a class="btn sb-btn @(canCheckout ? "" : "disabled")" asp-action="Checkout">@L["Continue to checkout"]</a>
+    </div>
+</div>
+
+<div class="offcanvas offcanvas-end sb-cart-drawer" tabindex="-1" id="cartDrawer"
+     aria-labelledby="cartDrawerTitle" data-open="@openCart.ToString().ToLowerInvariant()">
+    <div class="offcanvas-header">
+        <h2 class="h6 mb-0" id="cartDrawerTitle">@L["Your cart"]</h2>
+        @if (Model.Cart.Count > 0)
+        {
+            <form method="post" asp-action="ClearCart" class="ms-auto me-2">
+                <button class="btn btn-sm sb-btn-ghost">@L["Empty"]</button>
+            </form>
+        }
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="@L["Close"]"></button>
+    </div>
+    <div class="offcanvas-body">
+        @if (Model.Cart.Count == 0)
+        {
+            <p class="sb-empty">@L["Nothing in the cart yet."]</p>
+        }
+        else
+        {
+            @foreach (var row in Model.Cart)
+            {
+                <div class="sb-menu-item @(row.IsAvailable ? "" : "off")">
+                    <div>
+                        <b>@row.Name</b>
+                        <small>@row.BrandName · @OrderDisplay.Vnd(row.UnitPrice)@(row.IsAvailable ? "" : " · " + L["sold out"])</small>
+                    </div>
+                    <span class="sb-price">@OrderDisplay.Vnd(row.LineTotal)</span>
+                </div>
+                <form method="post" asp-action="UpdateCart" class="d-flex gap-2 mb-2">
+                    <input type="hidden" name="menuItemId" value="@row.MenuItemId" />
+                    <input class="form-control form-control-sm sb-qty" type="number" name="quantity"
+                           value="@row.Quantity" min="0" max="@maxQty" aria-label="@L["Quantity"]" />
+                    <button class="btn btn-sm sb-btn-ghost" name="op" value="set">@L["Update"]</button>
+                    <button class="btn btn-sm sb-btn-ghost" name="op" value="remove">@L["Remove"]</button>
+                </form>
+            }
+
+            <ul class="sb-break mt-2">
+                <li class="sub"><span>@L["Items subtotal"]</span><b>@OrderDisplay.Vnd(Model.CartSubtotal)</b></li>
+            </ul>
+
+            @if (belowMinimum)
+            {
+                <div class="sb-alert warn mt-3 mb-0">
+                    @L["The minimum order is {0}. Add {1} more to continue.", OrderDisplay.Vnd(minSubtotal), OrderDisplay.Vnd(minSubtotal - Model.CartSubtotal)]
+                </div>
+            }
+            else if (hasSoldOut)
+            {
+                <div class="sb-alert bad mt-3 mb-0">@L["Remove the sold-out dishes before you continue."]</div>
+            }
+
+            <a class="btn sb-btn w-100 mt-3 @(canCheckout ? "" : "disabled")"
+               asp-action="Checkout">@L["Continue to checkout"]</a>
+            <p class="small text-muted mt-2 mb-0">@L["Delivery, surcharges and discounts are shown on the next page before you pay."]</p>
+        }
+    </div>
+</div>
+
+@section Scripts {
+<script>
+    // Search is display only: it hides dishes the customer did not ask for. What is actually on the
+    // menu was decided by the service, which already drops deleted dishes (FR23).
+    (function () {
+        const box = document.getElementById('dishSearch');
+        if (!box) return;
+
+        const groups = Array.from(document.querySelectorAll('.sb-brand-group'));
+        const items = Array.from(document.querySelectorAll('.sb-menu-item[data-name]'));
+        const count = document.getElementById('dishCount');
+        const noMatch = document.getElementById('dishNoMatch');
+        const template = @Html.Raw(Json.Serialize(L["Showing {0} of {1} dishes"].Value));
+
+        function apply() {
+            const q = box.value.trim().toLowerCase();
+            let shown = 0;
+            items.forEach(el => {
+                const keep = q === '' || el.dataset.name.includes(q);
+                el.hidden = !keep;
+                if (keep) shown++;
+            });
+            // A brand heading with nothing left under it is noise, so the whole group goes.
+            groups.forEach(g => {
+                g.hidden = !g.querySelector('.sb-menu-item[data-name]:not([hidden])');
+            });
+            if (count) count.textContent = template.replace('{0}', shown).replace('{1}', items.length);
+            if (noMatch) noMatch.hidden = shown > 0;
+        }
+
+        box.addEventListener('input', apply);
+        apply();
+    })();
+
+    // Every cart edit is a real POST and a real reload, which closes the drawer. The controller flags
+    // the edits that came from inside the drawer so it reopens here and the customer is not thrown
+    // back to the top of the menu.
+    (function () {
+        const drawer = document.getElementById('cartDrawer');
+        if (drawer && drawer.dataset.open === 'true' && window.bootstrap) {
+            bootstrap.Offcanvas.getOrCreateInstance(drawer).show();
+        }
+    })();
+</script>
+}

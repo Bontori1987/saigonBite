@@ -28,8 +28,15 @@ public sealed class DbSeeder
 
     public async Task SeedAsync(string demoPassword, int historicOrders = 1000)
     {
-        if (await _db.Hubs.IgnoreQueryFilters().AnyAsync()) return;
         var now = _clock.Now;
+
+        // UC4 vouchers are topped up before the guard below, not inside it. The guard protects the
+        // bulk demo data, which must not be generated twice; but the sample vouchers were added
+        // after the development database had already been seeded, so putting them under the guard
+        // would mean they never appear and FR20 has nothing to demonstrate its messages with.
+        await EnsureVouchersAsync(now);
+
+        if (await _db.Hubs.IgnoreQueryFilters().AnyAsync()) return;
         var hash = _hasher.HashPassword(null!, demoPassword);
 
         // ---------------- brands and menu (UC3 data)
@@ -91,9 +98,6 @@ public sealed class DbSeeder
         }
         _db.Customers.AddRange(customers);
 
-        _db.Vouchers.AddRange(
-            new Voucher { Code = "SAIGON10", Type = VoucherType.Percent, Value = 10, MaxDiscount = 30000, MinSubtotal = 100000, ValidFrom = DateOnly.FromDateTime(now.AddDays(-60)), ValidTo = DateOnly.FromDateTime(now.AddDays(60)) },
-            new Voucher { Code = "WELCOME50", Type = VoucherType.Fixed, Value = 50000, MinSubtotal = 150000, ValidFrom = DateOnly.FromDateTime(now.AddDays(-60)), ValidTo = DateOnly.FromDateTime(now.AddDays(60)) });
 
         await _db.SaveChangesAsync();
 
@@ -250,6 +254,36 @@ public sealed class DbSeeder
         var roll = _rng.Next(100);
         var minutes = roll < 40 ? _rng.Next(11 * 60, 13 * 60) : roll < 75 ? _rng.Next(17 * 60 + 30, 19 * 60 + 30) : _rng.Next(9 * 60, 21 * 60);
         return TimeSpan.FromMinutes(minutes);
+    }
+
+    /// <summary>
+    /// UC4 sample vouchers (FR19, FR20). Inserts only the codes that are missing, so it is safe to
+    /// call on every start and on a database that already holds demo data.
+    ///
+    /// The last three exist so each rejection message FR20 can produce has something to produce it
+    /// with: a window that has closed, a promotion switched off, and a minimum no demo basket reaches.
+    /// Deleted codes are looked up too, through IgnoreQueryFilters, so a voucher the admin removed is
+    /// not quietly resurrected on the next start.
+    /// </summary>
+    public async Task EnsureVouchersAsync(DateTime now)
+    {
+        var today = DateOnly.FromDateTime(now);
+
+        var wanted = new[]
+        {
+            new Voucher { Code = "SAIGON10",  Type = VoucherType.Percent, Value = 10,     MaxDiscount = 30_000, MinSubtotal =   100_000, ValidFrom = today.AddDays(-60), ValidTo = today.AddDays(60) },
+            new Voucher { Code = "WELCOME50", Type = VoucherType.Fixed,   Value = 50_000,                       MinSubtotal =   150_000, ValidFrom = today.AddDays(-60), ValidTo = today.AddDays(60) },
+            new Voucher { Code = "EXPIRED20", Type = VoucherType.Percent, Value = 20,     MaxDiscount = 50_000, MinSubtotal =         0, ValidFrom = today.AddDays(-90), ValidTo = today.AddDays(-30) },
+            new Voucher { Code = "PAUSED15",  Type = VoucherType.Percent, Value = 15,     MaxDiscount = 40_000, MinSubtotal =         0, ValidFrom = today.AddDays(-30), ValidTo = today.AddDays(30), IsActive = false },
+            new Voucher { Code = "BIGSPEND",  Type = VoucherType.Fixed,   Value = 100_000,                      MinSubtotal = 1_000_000, ValidFrom = today.AddDays(-30), ValidTo = today.AddDays(30) }
+        };
+
+        var existing = await _db.Vouchers.IgnoreQueryFilters().Select(v => v.Code).ToListAsync();
+        var missing = wanted.Where(v => !existing.Contains(v.Code, StringComparer.OrdinalIgnoreCase)).ToList();
+        if (missing.Count == 0) return;
+
+        _db.Vouchers.AddRange(missing);
+        await _db.SaveChangesAsync();
     }
 
     private int Pick(int[] weights)

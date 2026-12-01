@@ -4,10 +4,14 @@ using SaigonBite.Business.Auditing;
 using SaigonBite.Business.Common;
 using SaigonBite.Business.Hubs;
 using SaigonBite.Business.Options;
+using SaigonBite.Business.Orders;
+using SaigonBite.Business.Payments;
 using SaigonBite.Business.Reports;
 using SaigonBite.Business.Settings;
+using SaigonBite.Business.Vouchers;
 using SaigonBite.Data;
 using SaigonBite.Data.Entities;
+using SaigonBite.Domain.Payments;
 
 namespace SaigonBite.Tests;
 
@@ -49,8 +53,45 @@ public sealed class TestDb : IAsyncDisposable
         db ??= Db;
         return new HubService(db, Load(db), Audit(db), Clock, Policy);
     }
-    public SystemSettingService Settings() => new(Db, Audit(), Clock);
+    public SystemSettingService Settings(AppDbContext? db = null)
+    {
+        db ??= Db;
+        return new SystemSettingService(db, Audit(db), Clock);
+    }
     public HubUtilizationReportService R2() => new(Db, Load(), Clock);
+
+    // ------------- UC1 / payment services (523C0021), wired exactly as AddSaigonBite does
+
+    /// <summary>
+    /// The five real strategies behind the simulated gateway. MockGatewayOptions.ApproveAll is on by
+    /// default, so a charge either succeeds or is refused by a rule, never at random (A-03).
+    /// </summary>
+    public static PaymentStrategyResolver Resolver()
+    {
+        var gateway = new MockPaymentGateway(new MockGatewayOptions());
+        var codOptions = new PaymentOptions();
+        IPaymentStrategy[] strategies =
+        [
+            new MoMoPayment(gateway), new VnPayPayment(gateway), new ApplePayPayment(gateway),
+            new PayPalPayment(gateway), new CodPayment(codOptions)
+        ];
+        return new PaymentStrategyResolver(strategies);
+    }
+
+    public PaymentService Payments(AppDbContext? db = null) => new(Resolver(), db ?? Db);
+
+    public OrderService Orders(AppDbContext? db = null)
+    {
+        db ??= Db;
+        return new OrderService(db, Load(db), Settings(db), Payments(db), Clock);
+    }
+
+    /// <summary>UC4 admin side (FR19), wired exactly as AddSaigonBite does.</summary>
+    public VoucherService Vouchers(AppDbContext? db = null)
+    {
+        db ??= Db;
+        return new VoucherService(db, Audit(db), Clock);
+    }
 
     // ------------- data builders
     public StaffUser Admin { get; private set; } = null!;
@@ -71,6 +112,63 @@ public sealed class TestDb : IAsyncDisposable
         return this;
     }
 
+    public Actor CustomerActor => new(Customer.Id, UserRole.Customer);
+
+    /// <summary>A second customer, of the other type, for the BR13 and NFR4 cases.</summary>
+    public ForeignTourist Tourist { get; private set; } = null!;
+    public Actor TouristActor => new(Tourist.Id, UserRole.Customer);
+
+    public async Task<TestDb> WithTouristAsync()
+    {
+        Tourist = new ForeignTourist
+        {
+            FullName = "Test Tourist", Email = "tourist@test.local", Role = UserRole.Customer,
+            CustomerType = CustomerType.Tourist, PassportNumber = "X1234567", Nationality = "France",
+            PasswordHash = "x", CreatedAt = Now,
+            Addresses = { new Address { Label = "Hotel", StreetOrHotel = "20 Dong Khoi", Latitude = 10.77m, Longitude = 106.70m } }
+        };
+        Db.Add(Tourist);
+        await Db.SaveChangesAsync();
+        return this;
+    }
+
+    public async Task<MenuItem> MenuItemAsync(Brand brand, string nameEn, decimal price,
+                                              bool available = true, bool deleted = false)
+    {
+        var m = new MenuItem
+        {
+            BrandId = brand.Id, NameEn = nameEn, NameVi = nameEn, Category = "Main",
+            Price = price, IsAvailable = available, IsDeleted = deleted
+        };
+        Db.MenuItems.Add(m);
+        await Db.SaveChangesAsync();
+        return m;
+    }
+
+    public async Task<Voucher> VoucherAsync(string code, VoucherType type, decimal value,
+                                            decimal? maxDiscount = null, decimal minSubtotal = 0,
+                                            bool active = true, int validFromDays = -7, int validToDays = 7)
+    {
+        // Today is a default interface member on IClock, so it is reached through the interface.
+        var today = ((IClock)Clock).Today;
+
+        // CK_VOUCHER_Percent requires a cap on every percent voucher, so a test that does not care
+        // about the cap gets one high enough never to bite instead of a null the database refuses.
+        if (type == VoucherType.Percent) maxDiscount ??= 1_000_000m;
+
+        var v = new Voucher
+        {
+            Code = code, Type = type, Value = value, MaxDiscount = maxDiscount, MinSubtotal = minSubtotal,
+            IsActive = active, ValidFrom = today.AddDays(validFromDays), ValidTo = today.AddDays(validToDays)
+        };
+        Db.Vouchers.Add(v);
+        await Db.SaveChangesAsync();
+        return v;
+    }
+
+    /// <summary>Sets the city-wide heavy-rain flag through the real service, so BR5 reads it as production does.</summary>
+    public async Task SetRainAsync(bool on) => Assert.True((await Settings().SetHeavyRainAsync(on, AdminActor)).Succeeded);
+
     public async Task<Brand> BrandAsync(string name = "Pho Express")
     {
         var b = new Brand { Name = name, Description = "test" };
@@ -79,11 +177,12 @@ public sealed class TestDb : IAsyncDisposable
         return b;
     }
 
-    public async Task<Hub> HubAsync(string name, int capacity, Brand brand, bool active = true)
+    public async Task<Hub> HubAsync(string name, int capacity, Brand brand, bool active = true,
+                                    decimal latitude = 10.77m, decimal longitude = 106.70m)
     {
         var h = new Hub
         {
-            Name = name, District = "District 1", StreetAddress = "1 Test St", Latitude = 10.77m, Longitude = 106.70m,
+            Name = name, District = "District 1", StreetAddress = "1 Test St", Latitude = latitude, Longitude = longitude,
             KitchenCapacity = capacity, IsActive = active, DeactivatedAt = active ? null : Now.AddDays(-5),
             HubBrands = { new HubBrand { BrandId = brand.Id } }
         };

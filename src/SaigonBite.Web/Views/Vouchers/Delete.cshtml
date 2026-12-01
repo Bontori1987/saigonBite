@@ -1,0 +1,42 @@
+@* UC4 FR19 - confirm a soft delete, the way Hubs/Deactivate.cshtml does. 523C0021 *@
+@using SaigonBite.Business.Vouchers
+@model VoucherDetail
+@{
+    ViewData["Title"] = L["Delete voucher"];
+}
+<p class="sb-eyebrow">UC4 · @L["Admin"] · @L["Delete (soft)"]</p>
+<h1 class="sb-h1">@L["Delete {0}?", Model.Code]</h1>
+<p class="sb-lead">@L["Deleting is a soft delete: the row stays, so orders that used this voucher keep the discount they were charged. Customers who type the code are simply told no such voucher exists."]</p>
+
+<section class="sb-card" style="max-width:720px">
+    @if (Model.IsDeleted)
+    {
+        <div class="sb-alert warn">@L["This voucher is already deleted."]</div>
+        <a class="btn sb-btn-ghost mt-2" asp-action="Index" asp-route-show="deleted">@L["Back to vouchers"]</a>
+    }
+    else
+    {
+        @if (Model.TimesUsed > 0)
+        {
+            <div class="sb-alert warn">
+                @L["{0} orders already used this voucher, together worth {1} in discounts. Those orders are not touched.",
+                   Model.TimesUsed, OrderDisplay.Vnd(Model.TotalDiscountGiven)]
+            </div>
+        }
+
+        <ul class="sb-statlist mb-3">
+            <li><span>@L["Code"]</span><b class="sb-code">@Model.Code</b></li>
+            <li><span>@L["State"]</span><partial name="_State" model="Model.State" /></li>
+            <li><span>@L["Orders that used it"]</span><b>@Model.TimesUsed</b></li>
+        </ul>
+
+        <div class="sb-note mb-3">
+            i&nbsp; @L["If you only want to stop the voucher for a while, edit it and switch it off instead. A switched-off voucher tells the customer it is no longer active, which is friendlier than pretending it never existed."]
+        </div>
+
+        <form method="post" class="d-flex gap-2">
+            <button class="btn sb-btn-danger">@L["Yes, delete"]</button>
+            <a class="btn sb-btn-ghost" asp-action="Details" asp-route-id="@Model.Id">@L["Cancel"]</a>
+        </form>
+    }
+</section>

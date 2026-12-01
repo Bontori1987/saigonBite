@@ -1,0 +1,185 @@
+@* UC1 FR25-FR35 - the nine-step breakdown and the payment choice. 523C0021 *@
+@using SaigonBite.Business.Orders
+@using SaigonBite.Domain.Pricing
+@model CheckoutViewModel
+@{
+    ViewData["Title"] = L["Checkout"];
+    var q = Model.Quote;
+    var b = q.Breakdown;
+    var freeFrom = SaigonBite.Domain.Pricing.PricingPolicy.FreeDeliveryFrom;
+    var cashLimit = SaigonBite.Domain.Pricing.PricingPolicy.CashLimit;
+    var step = 0;
+    // BR6 waives both the delivery fee and the rush surcharge once the items subtotal reaches the
+    // threshold, so a zero on those two rows means two different things. The view says which.
+    // The test is on the subtotal, not the food total: a voucher or the Quiet discount must not be
+    // able to take an order back below the free-delivery line (see PricingEngine step 5).
+    var freeDelivery = b.Subtotal >= freeFrom;
+}
+<p class="sb-eyebrow">UC1 · @L["Customer"] · @L["Checkout"]</p>
+<h1 class="sb-h1">@L["Check and pay"]</h1>
+<p class="sb-lead">@L["This is the price you will be charged. It is worked out once, stored with the order and never recalculated afterwards."]</p>
+
+<div class="row g-3">
+    <div class="col-lg-7">
+        @* ---- What is being delivered ---- *@
+        <section class="sb-card">
+            <h2 class="h6">@L["Your order"]</h2>
+            <div class="table-responsive">
+                <table class="table sb-table sb-cards-sm align-middle">
+                    <thead>
+                    <tr><th>@L["Dish"]</th><th class="text-end">@L["Unit price"]</th><th class="text-center">@L["Qty"]</th><th class="text-end">@L["Line total"]</th></tr>
+                    </thead>
+                    <tbody>
+                    @foreach (var line in q.Lines)
+                    {
+                        <tr>
+                            <td data-label="@L["Dish"]">@line.Name</td>
+                            <td data-label="@L["Unit price"]" class="text-end">@OrderDisplay.Vnd(line.UnitPrice)</td>
+                            <td data-label="@L["Qty"]" class="text-center">@line.Quantity</td>
+                            <td data-label="@L["Line total"]" class="text-end fw-semibold">@OrderDisplay.Vnd(line.LineTotal)</td>
+                        </tr>
+                    }
+                    </tbody>
+                </table>
+            </div>
+            <p class="small text-muted mt-2 mb-0">
+                @L["From {0} · {1} km away · delivered to {2}", q.Hub.Name, q.DistanceKm.ToString("0.00"), Model.Address?.Display ?? "-"]
+            </p>
+            <p class="mb-0"><a asp-action="Menu">← @L["Change the items"]</a></p>
+        </section>
+
+        @* ---- FR28: voucher ---- *@
+        <section class="sb-card mt-3">
+            <h2 class="h6">@L["Voucher"]</h2>
+            <form method="post" asp-action="Checkout" class="d-flex flex-wrap gap-2 align-items-end">
+                <input type="hidden" name="paymentMethod" value="@Model.Selected" />
+                <div>
+                    <label class="form-label" for="voucherCode">@L["Voucher code"]</label>
+                    <input class="form-control" id="voucherCode" name="voucherCode" value="@Model.VoucherCode"
+                           maxlength="30" placeholder="SAIGON10" style="text-transform:uppercase" />
+                </div>
+                <button class="btn sb-btn-ghost">@L["Apply"]</button>
+            </form>
+
+            @if (q.VoucherIgnoredReason is { } reason)
+            {
+                @* BR9: a code that does not resolve is ignored rather than refused, so the order can
+                   still be placed. The reason is shown so the customer is not left guessing. *@
+                <div class="sb-alert warn mt-3 mb-0">@L[reason] @L["The order can still be placed without it."]</div>
+            }
+            else if (b.VoucherDiscount > 0)
+            {
+                <div class="sb-alert ok mt-3 mb-0">@L["Voucher {0} took {1} off.", q.VoucherCode ?? "", OrderDisplay.Vnd(b.VoucherDiscount)]</div>
+            }
+            else if (!string.IsNullOrEmpty(q.VoucherCode))
+            {
+                <div class="sb-alert warn mt-3 mb-0">@L["This voucher gives no discount on this order: the items are below its minimum."]</div>
+            }
+        </section>
+
+        @* ---- FR33, FR34: payment ---- *@
+        <form method="post" asp-action="Place" class="sb-card mt-3">
+            <input type="hidden" name="voucherCode" value="@Model.VoucherCode" />
+            <h2 class="h6">@L["How you pay"]</h2>
+            <p class="small text-muted">@L["Only the methods your customer type may use are listed."]</p>
+
+            @foreach (var method in q.AllowedPaymentMethods)
+            {
+                var on = method == Model.Selected;
+                var overCashLimit = method == PaymentMethod.CashOnDelivery && b.RoundedTotal > cashLimit;
+                <label class="sb-check d-flex w-100 mb-2 @(on ? "on" : "")" style="border-radius:12px">
+                    <input type="radio" name="paymentMethod" value="@method" checked="@on" disabled="@overCashLimit" />
+                    <span>
+                        <b>@L[OrderDisplay.PaymentLabel(method)]</b>
+                        <small class="d-block text-muted">
+                            @L[OrderDisplay.PaymentHint(method)]
+                            @if (overCashLimit)
+                            {
+                                <span>· @L["Not available: this order is over the {0} cash limit.", OrderDisplay.Vnd(cashLimit)]</span>
+                            }
+                        </small>
+                    </span>
+                </label>
+            }
+
+            @if (q.AllowedPaymentMethods.Count == 0)
+            {
+                <div class="sb-alert bad">@L["No payment method is available for your customer type."]</div>
+            }
+
+            <button class="btn sb-btn w-100 mt-2" disabled="@(q.AllowedPaymentMethods.Count == 0)">
+                @L["Place the order"] · @OrderDisplay.Vnd(b.RoundedTotal)
+            </button>
+            <p class="small text-muted mt-2 mb-0">@L["You can still cancel until the kitchen starts cooking. An online payment is then refunded in full."]</p>
+        </form>
+    </div>
+
+    @* ---- FR25-FR32: the nine steps, in the order the engine applies them ---- *@
+    <div class="col-lg-5">
+        <aside class="sb-card sb-sticky">
+            <h2 class="h6">@L["How this price is built"]</h2>
+            <ul class="sb-break">
+                <li>
+                    <span><span class="sb-step">@(++step)</span>@L["Items subtotal"]</span>
+                    <b>@OrderDisplay.Vnd(b.Subtotal)</b>
+                </li>
+                <li class="@(b.QuietDiscount == 0 ? "zero" : "")">
+                    <span>
+                        <span class="sb-step">@(++step)</span>@L["Quiet Kitchen discount"]
+                        <small>@(q.QuietDiscountApplies
+                                   ? L["The kitchen is Quiet: 10% off the food."].Value
+                                   : L["The kitchen is not Quiet, so no discount."].Value)</small>
+                    </span>
+                    <b>@OrderDisplay.Minus(b.QuietDiscount)</b>
+                </li>
+                <li class="@(b.VoucherDiscount == 0 ? "zero" : "")">
+                    <span>
+                        <span class="sb-step">@(++step)</span>@L["Voucher discount"]
+                        <small>@(string.IsNullOrEmpty(q.VoucherCode) ? L["No voucher applied."].Value : q.VoucherCode)</small>
+                    </span>
+                    <b>@OrderDisplay.Minus(b.VoucherDiscount)</b>
+                </li>
+                <li class="sub">
+                    <span><span class="sb-step">@(++step)</span>@L["Food total"]</span>
+                    <b>@OrderDisplay.Vnd(b.FoodTotal)</b>
+                </li>
+                <li class="@(b.DeliveryFee == 0 ? "zero" : "")">
+                    <span>
+                        <span class="sb-step">@(++step)</span>@L["Delivery fee"]
+                        <small>@(freeDelivery
+                                   ? L["Waived: the items subtotal reached {0}.", OrderDisplay.Vnd(freeFrom)].Value
+                                   : L["{0} km from the kitchen.", q.DistanceKm.ToString("0.00")].Value)</small>
+                    </span>
+                    <b>@OrderDisplay.Plus(b.DeliveryFee)</b>
+                </li>
+                <li class="@(b.RushSurcharge == 0 ? "zero" : "")">
+                    <span>
+                        <span class="sb-step">@(++step)</span>@L["Rush-hour surcharge"]
+                        <small>@(b.RushSurcharge > 0
+                                   ? L["Lunch or dinner rush: 20% of the delivery fee."].Value
+                                   : freeDelivery
+                                       ? L["Waived with the delivery fee."].Value
+                                       : L["Outside the rush windows."].Value)</small>
+                    </span>
+                    <b>@OrderDisplay.Plus(b.RushSurcharge)</b>
+                </li>
+                <li class="@(b.RainSurcharge == 0 ? "zero" : "")">
+                    <span>
+                        <span class="sb-step">@(++step)</span>@L["Heavy-rain surcharge"]
+                        <small>@(q.IsHeavyRain ? L["Heavy rain is on."].Value : L["No heavy rain."].Value)</small>
+                    </span>
+                    <b>@OrderDisplay.Plus(b.RainSurcharge)</b>
+                </li>
+                <li class="sub">
+                    <span><span class="sb-step">@(++step)</span>@L["Total before rounding"]</span>
+                    <b>@OrderDisplay.Vnd(b.RawTotal)</b>
+                </li>
+                <li class="total">
+                    <span><span class="sb-step">@(++step)</span>@L["You pay"]</span>
+                    <b>@OrderDisplay.Vnd(b.RoundedTotal)</b>
+                </li>
+            </ul>
+            <div class="sb-note">i&nbsp; @L["The total is rounded up to the nearest 1,000 ₫, because Vietnamese cash has no smaller note."]</div>
+        </aside>
+    </div>
+</div>

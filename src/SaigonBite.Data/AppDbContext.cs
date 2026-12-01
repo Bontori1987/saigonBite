@@ -158,7 +158,15 @@ public class AppDbContext : DbContext
             e.Property(v => v.Value).HasPrecision(18, 2);
             e.Property(v => v.MaxDiscount).HasPrecision(18, 2);
             e.Property(v => v.MinSubtotal).HasPrecision(18, 2);
-            e.HasIndex(v => v.Code).IsUnique();
+
+            // FR19: unique while the voucher exists. Filtered on IsDeleted so a code becomes free
+            // again after a delete — the admin who mistyped "SAIGN10" can delete it and type it
+            // properly. Orders reference the old row by Id, never by code, so nothing is ambiguous.
+            e.HasIndex(v => v.Code).IsUnique().HasFilter("[IsDeleted] = 0");
+
+            // FR19 delete. Note the filter is on IsDeleted and never on IsActive: an inactive
+            // voucher must stay visible so FR20 can tell the customer it is no longer active.
+            e.HasQueryFilter(v => !v.IsDeleted);
         });
 
         // ---------- ORDERS and children (UC1, UC6)
@@ -196,6 +204,13 @@ public class AppDbContext : DbContext
                                        "RushSurcharge", "RainSurcharge", "RawTotal" })
                 e.Property(p).HasPrecision(18, 4);
             e.Property(s => s.RoundedTotal).HasPrecision(18, 2);   // the stored, rounded amount (NFR6a)
+
+            // BR17: the voucher's terms at placement. Same precision as VOUCHER so a re-price
+            // reproduces the original figure exactly rather than something rounded on the way in.
+            e.Property(s => s.VoucherType).HasConversion<string>().HasMaxLength(7).IsUnicode(false);
+            e.Property(s => s.VoucherValue).HasPrecision(18, 2);
+            e.Property(s => s.VoucherMaxDiscount).HasPrecision(18, 2);
+            e.Property(s => s.VoucherMinSubtotal).HasPrecision(18, 2);
         });
         mb.Entity<Payment>(e =>
         {

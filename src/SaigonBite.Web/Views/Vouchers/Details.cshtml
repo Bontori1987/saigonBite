@@ -1,0 +1,86 @@
+@* UC4 FR19 - one voucher, what it does and what it has already done. 523C0021 *@
+@using SaigonBite.Business.Vouchers
+@using DataEntities = SaigonBite.Data.Entities
+@model VoucherDetailViewModel
+@{
+    var v = Model.Voucher;
+    ViewData["Title"] = v.Code;
+}
+<p class="sb-eyebrow">UC4 · @L["Admin"] · @L["Voucher detail"]</p>
+<div class="d-flex flex-wrap align-items-center gap-2">
+    <h1 class="sb-h1 mb-0 sb-code">@v.Code</h1>
+    <partial name="_State" model="v.State" />
+    @if (!v.IsDeleted)
+    {
+        <div class="ms-auto d-flex gap-2">
+            <a class="btn sb-btn" asp-action="Edit" asp-route-id="@v.Id">@L["Edit"]</a>
+            <a class="btn sb-btn-ghost" asp-action="Delete" asp-route-id="@v.Id">@L["Delete"]</a>
+        </div>
+    }
+</div>
+<p class="sb-lead">
+    @if (v.Type == DataEntities.VoucherType.Percent)
+    {
+        @L["{0}% off the food, up to {1}.", v.Value.ToString("0.##"), OrderDisplay.Vnd(v.MaxDiscount ?? 0)]
+    }
+    else
+    {
+        @L["{0} off the food.", OrderDisplay.Vnd(v.Value)]
+    }
+    @(v.MinSubtotal > 0 ? L["Orders of {0} or more.", OrderDisplay.Vnd(v.MinSubtotal)].Value : L["No minimum order."].Value)
+</p>
+
+@if (v.IsDeleted)
+{
+    <div class="sb-alert warn">@L["This voucher was deleted on {0}. Customers can no longer apply it, and the code is free to use again.", v.DeletedAt?.ToString("dd/MM/yyyy HH:mm") ?? "-"]</div>
+}
+else if (v.State == VoucherState.Paused)
+{
+    <div class="sb-alert warn">@L["This voucher is switched off. A customer who types the code is told it is no longer active."]</div>
+}
+else if (v.State == VoucherState.Expired)
+{
+    <div class="sb-alert warn">@L["This voucher's window closed on {0}.", v.ValidTo.ToString("dd/MM/yyyy")]</div>
+}
+else if (v.State == VoucherState.Scheduled)
+{
+    <div class="sb-alert warn">@L["This voucher does not start until {0}.", v.ValidFrom.ToString("dd/MM/yyyy")]</div>
+}
+
+<div class="row g-3">
+    <div class="col-md-6">
+        <section class="sb-card h-100">
+            <h2 class="h6">@L["Terms"]</h2>
+            <ul class="sb-statlist">
+                <li><span>@L["Discount type"]</span><b>@(v.Type == DataEntities.VoucherType.Percent ? L["Percentage of the food"] : L["Fixed amount"])</b></li>
+                <li><span>@L["Value"]</span><b>@(v.Type == DataEntities.VoucherType.Percent ? v.Value.ToString("0.##") + "%" : OrderDisplay.Vnd(v.Value))</b></li>
+                @if (v.Type == DataEntities.VoucherType.Percent)
+                {
+                    <li><span>@L["Maximum discount"]</span><b>@OrderDisplay.Vnd(v.MaxDiscount ?? 0)</b></li>
+                }
+                <li><span>@L["Minimum order value"]</span><b>@(v.MinSubtotal > 0 ? OrderDisplay.Vnd(v.MinSubtotal) : L["none"].Value)</b></li>
+                <li><span>@L["Valid"]</span><b>@v.ValidFrom.ToString("dd/MM/yyyy") – @v.ValidTo.ToString("dd/MM/yyyy")</b></li>
+                <li><span>@L["Switched on"]</span><b>@(v.IsActive ? L["Yes"] : L["No"])</b></li>
+            </ul>
+        </section>
+    </div>
+    <div class="col-md-6">
+        <section class="sb-card h-100">
+            <h2 class="h6">@L["Use so far"]</h2>
+            <ul class="sb-statlist">
+                <li><span>@L["Orders that used it"]</span><b>@v.TimesUsed</b></li>
+                <li><span>@L["Discount given"]</span><b>@OrderDisplay.Vnd(v.TotalDiscountGiven)</b></li>
+            </ul>
+            <div class="sb-note">
+                i&nbsp; @L["These figures are read from each order's price snapshot, so they report what was actually charged. Editing the terms above changes nothing for orders already placed."]
+            </div>
+        </section>
+    </div>
+    <div class="col-12">
+        <section class="sb-card">
+            <h2 class="h6">@L["Change history (audit log)"]</h2>
+            <partial name="_AuditTable" model="Model.History" />
+        </section>
+    </div>
+</div>
+<p class="mt-3"><a asp-action="Index">← @L["Back to vouchers"]</a></p>

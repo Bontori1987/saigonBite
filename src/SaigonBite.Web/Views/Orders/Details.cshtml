@@ -1,0 +1,161 @@
+@* UC1 FR37, FR39 - track one order, read its stored price back, cancel it. 523C0021 *@
+@using SaigonBite.Business.Orders
+@using SaigonBite.Domain.Orders
+@model OrderDetailView
+@{
+    ViewData["Title"] = Model.Code;
+    var b = Model.Breakdown;
+    // The lifecycle as the customer sees it; Cancelled and Failed are shown separately, because they
+    // leave the line rather than sit on it.
+    var track = new[]
+    {
+        OrderStatus.Placed, OrderStatus.Confirmed, OrderStatus.Preparing,
+        OrderStatus.Ready, OrderStatus.OutForDelivery, OrderStatus.Delivered
+    };
+    var ended = Model.Status is OrderStatus.Cancelled or OrderStatus.Failed;
+    var reached = ended ? -1 : Array.IndexOf(track, Model.Status);
+}
+<p class="sb-eyebrow">UC1 · @L["Customer"] · @L["Order detail"]</p>
+<div class="d-flex flex-wrap align-items-center gap-2">
+    <h1 class="sb-h1 mb-0">@Model.Code</h1>
+    <span class="sb-badge @OrderDisplay.StatusCss(Model.Status)">@L[OrderDisplay.StatusLabel(Model.Status)]</span>
+    <div class="ms-auto d-flex gap-2">
+        @if (Model.CanEdit)
+        {
+            <a class="btn sb-btn-ghost" asp-action="Edit" asp-route-id="@Model.Id">@L["Change items"]</a>
+        }
+    </div>
+</div>
+<p class="sb-lead">
+    @L["Placed {0} · from {1} · delivered to {2}", Model.PlacedAt.ToString("dd/MM/yyyy HH:mm"), Model.HubName, Model.DeliveryAddress]
+</p>
+
+@if (Model.Status == OrderStatus.Cancelled)
+{
+    <div class="sb-alert warn">
+        @L["This order was cancelled."]
+        @if (!string.IsNullOrWhiteSpace(Model.CancelReason))
+        {
+            <span>@L["Reason: {0}", Model.CancelReason]</span>
+        }
+    </div>
+}
+
+<div class="row g-3">
+    @* ---- FR37: where the order is now ---- *@
+    <div class="col-md-6">
+        <section class="sb-card h-100">
+            <h2 class="h6">@L["Where your order is"]</h2>
+            @if (!ended)
+            {
+                <div class="d-flex flex-wrap gap-1 mb-3">
+                    @for (var i = 0; i < track.Length; i++)
+                    {
+                        <span class="sb-pill @(i <= reached ? "on" : "")" style="font-size:.78rem">@L[OrderDisplay.StatusLabel(track[i])]</span>
+                    }
+                </div>
+            }
+
+            @* FR47: the timeline is read from the stored history, so it shows who moved the order
+               and when, not a guess from the current status. *@
+            <ul class="sb-time">
+                @foreach (var entry in Model.Timeline)
+                {
+                    var isLast = entry == Model.Timeline[^1];
+                    <li class="@(isLast ? "now" : "")">
+                        <b>@L[OrderDisplay.StatusLabel(entry.To)]</b>
+                        <small>
+                            @entry.At.ToString("dd/MM/yyyy HH:mm")
+                            @if (!string.IsNullOrWhiteSpace(entry.Actor))
+                            {
+                                <span>· @entry.Actor</span>
+                            }
+                        </small>
+                        @if (!string.IsNullOrWhiteSpace(entry.Reason))
+                        {
+                            <small>@entry.Reason</small>
+                        }
+                    </li>
+                }
+            </ul>
+
+            @* ---- FR39: cancel ---- *@
+            @if (Model.CanCancel)
+            {
+                <form method="post" asp-action="Cancel" asp-route-id="@Model.Id" class="mt-3">
+                    <label class="form-label" for="reason">@L["Cancel this order"]</label>
+                    <input class="form-control mb-2" id="reason" name="reason" maxlength="200"
+                           placeholder="@L["Why are you cancelling? (optional)"]" />
+                    <button class="btn sb-btn-danger">@L["Cancel the order"]</button>
+                    <p class="small text-muted mt-2 mb-0">@L["Anything already paid online is refunded in full. A cash order has nothing to refund."]</p>
+                </form>
+            }
+            else if (!ended)
+            {
+                <div class="sb-note">i&nbsp; @L["This order can no longer be cancelled: the kitchen has already started on it."]</div>
+            }
+        </section>
+    </div>
+
+    @* ---- FR36: the price as it was stored ---- *@
+    <div class="col-md-6">
+        <section class="sb-card h-100">
+            <h2 class="h6">@L["What you were charged"]</h2>
+            <ul class="sb-break">
+                <li><span>@L["Items subtotal"]</span><b>@OrderDisplay.Vnd(b.Subtotal)</b></li>
+                <li class="@(b.QuietDiscount == 0 ? "zero" : "")"><span>@L["Quiet Kitchen discount"]</span><b>@OrderDisplay.Minus(b.QuietDiscount)</b></li>
+                <li class="@(b.VoucherDiscount == 0 ? "zero" : "")">
+                    <span>@L["Voucher discount"]<small>@(Model.VoucherCode ?? L["No voucher applied."].Value)</small></span>
+                    <b>@OrderDisplay.Minus(b.VoucherDiscount)</b>
+                </li>
+                <li class="sub"><span>@L["Food total"]</span><b>@OrderDisplay.Vnd(b.FoodTotal)</b></li>
+                <li class="@(b.DeliveryFee == 0 ? "zero" : "")">
+                    <span>@L["Delivery fee"]<small>@L["{0} km from the kitchen.", Model.DistanceKm.ToString("0.00")]</small></span>
+                    <b>@OrderDisplay.Plus(b.DeliveryFee)</b>
+                </li>
+                <li class="@(b.RushSurcharge == 0 ? "zero" : "")"><span>@L["Rush-hour surcharge"]</span><b>@OrderDisplay.Plus(b.RushSurcharge)</b></li>
+                <li class="@(b.RainSurcharge == 0 ? "zero" : "")">
+                    <span>@L["Heavy-rain surcharge"]<small>@(Model.IsHeavyRain ? L["It was raining heavily."].Value : L["No heavy rain."].Value)</small></span>
+                    <b>@OrderDisplay.Plus(b.RainSurcharge)</b>
+                </li>
+                <li class="sub"><span>@L["Total before rounding"]</span><b>@OrderDisplay.Vnd(b.RawTotal)</b></li>
+                <li class="total"><span>@L["Total"]</span><b>@OrderDisplay.Vnd(b.RoundedTotal)</b></li>
+            </ul>
+            <p class="small text-muted mt-2 mb-0">
+                @L["Paid by {0}.", L[OrderDisplay.PaymentLabel(Model.PaymentMethod)].Value]
+                @if (Model.PaymentMethod == SaigonBite.Domain.Pricing.PaymentMethod.CashOnDelivery)
+                {
+                    <span>@(Model.IsCashCollected ? L["The cash was collected."].Value : L["The cash has not been collected yet."].Value)</span>
+                }
+            </p>
+            <div class="sb-note">i&nbsp; @L["These are the figures stored when the order was placed. They are read back, never recalculated, so the price cannot drift."]</div>
+        </section>
+    </div>
+
+    @* ---- The dishes ---- *@
+    <div class="col-12">
+        <section class="sb-card">
+            <h2 class="h6">@L["Dishes"]</h2>
+            <div class="table-responsive">
+                <table class="table sb-table sb-cards-sm align-middle">
+                    <thead>
+                    <tr><th>@L["Dish"]</th><th class="text-end">@L["Unit price"]</th><th class="text-center">@L["Qty"]</th><th class="text-end">@L["Line total"]</th></tr>
+                    </thead>
+                    <tbody>
+                    @foreach (var line in Model.Lines)
+                    {
+                        <tr>
+                            <td data-label="@L["Dish"]">@line.Name</td>
+                            <td data-label="@L["Unit price"]" class="text-end">@OrderDisplay.Vnd(line.UnitPrice)</td>
+                            <td data-label="@L["Qty"]" class="text-center">@line.Quantity</td>
+                            <td data-label="@L["Line total"]" class="text-end fw-semibold">@OrderDisplay.Vnd(line.LineTotal)</td>
+                        </tr>
+                    }
+                    </tbody>
+                </table>
+            </div>
+            <p class="small text-muted mt-2 mb-0">@L["A dish taken off the menu since you ordered still appears here at the price you paid."]</p>
+        </section>
+    </div>
+</div>
+<p class="mt-3"><a asp-action="Index">← @L["Back to my orders"]</a></p>
