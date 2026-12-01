@@ -88,7 +88,7 @@
                     <li><span>@L["Current total"]</span><b>@OrderDisplay.Vnd(Model.Order.Breakdown.RoundedTotal)</b></li>
                 </ul>
                 <div class="sb-note">
-                    i&nbsp; @L["Set a quantity to 0 to drop a dish. The minimum order value and the 1-to-20 limit per dish still apply, so a change that breaks them is refused and nothing is saved."]
+                    <b>@L["Note:"]</b> @L["Set a quantity to 0 to drop a dish. The minimum order value and the 1-to-20 limit per dish still apply, so a change that breaks them is refused and nothing is saved."]
                 </div>
                 <button class="btn sb-btn w-100 mt-3">@L["Save the new items"]</button>
                 <a class="btn sb-btn-ghost w-100 mt-2" asp-action="Details" asp-route-id="@Model.Order.Id">@L["Cancel"]</a>

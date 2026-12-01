@@ -92,7 +92,7 @@
             }
             else if (!ended)
             {
-                <div class="sb-note">i&nbsp; @L["This order can no longer be cancelled: the kitchen has already started on it."]</div>
+                <div class="sb-note"><b>@L["Note:"]</b> @L["This order can no longer be cancelled: the kitchen has already started on it."]</div>
             }
         </section>
     </div>
@@ -128,7 +128,7 @@
                     <span>@(Model.IsCashCollected ? L["The cash was collected."].Value : L["The cash has not been collected yet."].Value)</span>
                 }
             </p>
-            <div class="sb-note">i&nbsp; @L["These are the figures stored when the order was placed. They are read back, never recalculated, so the price cannot drift."]</div>
+            <div class="sb-note"><b>@L["Note:"]</b> @L["These are the figures stored when the order was placed. They are read back, never recalculated, so the price cannot drift."]</div>
         </section>
     </div>
 

@@ -287,4 +287,5 @@
   <data name="{0}% off the food, up to {1}." xml:space="preserve"><value>Giảm {0}% tiền món, tối đa {1}.</value></data>
   <data name="Switch role" xml:space="preserve"><value>Đổi vai</value></data>
   <data name="Demo accounts · Development only" xml:space="preserve"><value>Tài khoản demo · chỉ dùng khi phát triển</value></data>
+  <data name="Note:" xml:space="preserve"><value>Ghi chú:</value></data>
 </root>
