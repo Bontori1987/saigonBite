@@ -30,6 +30,11 @@
             {
                 <li>
                     <form method="post" action="/dev/switch" class="d-grid">
+                        @* Explicit, and required. FormTagHelper only injects the anti-forgery token
+                           for a form that builds its URL with asp-action / asp-controller; a form
+                           with a hand-written action attribute is left alone, so without this line
+                           every switch was rejected with 400 by AutoValidateAntiforgeryToken. *@
+                        @Html.AntiForgeryToken()
                         <input type="hidden" name="userId" value="@a.Id" />
                         <input type="hidden" name="returnUrl" value="@here" />
                         <button class="dropdown-item @(a.Id == meId ? "active" : "")" type="submit">
