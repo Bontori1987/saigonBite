@@ -26,14 +26,18 @@
     </form>
 </section>
 
+@* col-sm-6 and nothing narrower: two tiles at 50/50 fill the row and line up with the filter card
+   above and the tables below. R2 uses col-xl-3 because it has four tiles - copying that here left
+   both tiles at 25% and the right half of the row empty. They stack only below 576px, where
+   1.9rem figures like 21,450,000 d would otherwise wrap badly side by side. *@
 <div class="row g-3 mt-1">
-    <div class="col-sm-6 col-xl-3">
+    <div class="col-sm-6">
         <div class="sb-card sb-kpi">
             <small>@L["Report.Total"]</small>
             <b>@Model.Report.TotalRevenue.ToString("N0", vnd) ₫</b>
         </div>
     </div>
-    <div class="col-sm-6 col-xl-3">
+    <div class="col-sm-6">
         <div class="sb-card sb-kpi">
             <small>@L["Report.Orders"]</small>
             <b>@Model.Report.OrderCount.ToString("N0")</b>
