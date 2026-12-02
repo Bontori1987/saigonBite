@@ -9,7 +9,9 @@
         <div class="col-12 col-md-3">
             <input class="form-control sb-search" name="q" value="@Model.Q" placeholder="@L["Common.Search"]" />
         </div>
-        <div class="col-6 col-md-3">
+        @* 3 + 2 + 2 + 2 = 9 columns of filters, leaving three for the two auto-width buttons so
+           they stay on the same line at md and above instead of dropping below the filters. *@
+        <div class="col-6 col-md-2">
             <select class="form-select" name="brandId" asp-items="Model.Brands">
                 <option value="">@L["Menu.AllBrands"]</option>
             </select>
@@ -24,10 +26,15 @@
                 <option value="false" selected="@(Model.Available == false)">@L["Menu.Unavailable"]</option>
             </select>
         </div>
-        <div class="col-6 col-md-1">
+        @* col-md-auto, not col-md-1: one column is 8.3% of the card, about 58px, while "New item"
+           needs roughly 90px with the button's padding. With w-100 and text-nowrap the label simply
+           overflowed and was clipped. An auto column takes the width of its own content, so the
+           label decides the size and a longer translation cannot cut itself off. On xs they stay
+           col-6, side by side and full width. *@
+        <div class="col-6 col-md-auto">
             <button class="btn sb-btn-ghost w-100">@L["Common.Filter"]</button>
         </div>
-        <div class="col-6 col-md-1">
+        <div class="col-6 col-md-auto">
             <a class="btn sb-btn w-100 text-nowrap" asp-action="Create">@L["Menu.New"]</a>
         </div>
     </form>
