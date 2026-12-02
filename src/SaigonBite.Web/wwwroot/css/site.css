@@ -232,7 +232,13 @@ body:has(.sb-cartbar) .sb-foot { padding-bottom: 88px; }
 .sb-pager-form { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-left: auto; }
 .sb-pager-size { display: inline-flex; align-items: center; gap: 6px; margin: 0;
                  color: var(--muted); font-size: .85rem; white-space: nowrap; }
-.sb-pager-size select { width: auto; }
+/* width:auto shrinks the box to its content, which is what exposed a clash with the shared rule
+   ".form-control, .form-select { padding: 8px 12px }" higher up this file: that overrides the
+   padding-right Bootstrap reserves for the chevron it draws as a background image, so the number
+   ran underneath the arrow. The other selects in the app hide it only because they are full-width
+   and their text sits far to the left. Restored here, together with the compact height that the
+   same shared rule takes away from .form-select-sm. */
+.sb-pager-size select { width: auto; padding: 4px 30px 4px 10px; background-position: right 9px center; }
 .sb-pager-page { color: var(--muted); font-size: .85rem; white-space: nowrap; }
 .sb-pager button[disabled] { opacity: .45; }
 @media (max-width: 575px) { .sb-pager-form { margin-left: 0; } }
