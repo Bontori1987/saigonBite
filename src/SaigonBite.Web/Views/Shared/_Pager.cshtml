@@ -1,0 +1,58 @@
+@* One pager for every paged Admin list: rows per page, where you are, and the two arrows.
+   Bottom-right of the card, as asked. 523C0021 *@
+@using SaigonBite.Business.Common
+@model PageInfo
+@{
+    // Every filter already on the URL is carried along, generically. The alternative - naming each
+    // screen's filters here - would mean this partial had to change every time a list gained a
+    // filter, and a forgotten one silently resets the search when the reader turns the page.
+    var carried = Context.Request.Query
+        .Where(kv => kv.Key is not ("page" or "pageSize"))
+        .SelectMany(kv => kv.Value.Where(v => !string.IsNullOrEmpty(v)).Select(v => (kv.Key, Value: v!)))
+        .ToList();
+
+    // Clamped the same way the service clamps, so a hand-typed ?page=99 shows the last page as
+    // current rather than highlighting a page that does not exist.
+    var page = Math.Min(Math.Max(Model.Page, 1), Model.TotalPages);
+}
+<div class="sb-pager">
+    <span class="sb-pager-count">
+        @if (Model.TotalCount == 0)
+        {
+            @L["No rows"]
+        }
+        else
+        {
+            @L["{0}-{1} of {2}", Model.FirstRow, Model.LastRow, Model.TotalCount]
+        }
+    </span>
+
+    <form method="get" class="sb-pager-form">
+        @foreach (var (key, value) in carried)
+        {
+            <input type="hidden" name="@key" value="@value" />
+        }
+
+        @* Changing the size goes back to page 1: staying on page 7 of a 20-per-page list makes no
+           sense once the list is 5 per page. The submit is left to onchange so there is no extra
+           Apply button to hunt for. *@
+        <label class="sb-pager-size">
+            <span>@L["Per page"]</span>
+            <select class="form-select form-select-sm" name="pageSize" onchange="this.form.submit()">
+                @foreach (var size in PageInfo.AllowedSizes)
+                {
+                    <option value="@size" selected="@(size == Model.PageSize)">@size</option>
+                }
+            </select>
+        </label>
+
+        <span class="sb-pager-page">@L["Page {0} of {1}", page, Model.TotalPages]</span>
+
+        @* Submit buttons rather than links: the hidden inputs above are what keep the filters, and
+           a link would have to rebuild the whole query string by hand. *@
+        <button class="btn btn-sm sb-btn-ghost" name="page" value="@(page - 1)"
+                disabled="@(!Model.HasPrevious)" aria-label="@L["Previous"]">‹ @L["Previous"]</button>
+        <button class="btn btn-sm sb-btn-ghost" name="page" value="@(page + 1)"
+                disabled="@(!Model.HasNext)" aria-label="@L["Next"]">@L["Next"] ›</button>
+    </form>
+</div>

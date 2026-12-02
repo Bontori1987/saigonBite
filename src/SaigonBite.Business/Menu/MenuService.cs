@@ -31,7 +31,13 @@ public sealed record OptionItem(int Id, string Name);
 
 public interface IMenuService
 {
-    Task<IReadOnlyList<MenuItemRow>> SearchAsync(string? q, int? brandId, string? category, bool? available);
+    /// <summary>
+    /// FR14: the Admin menu list, one page at a time. The hub seed alone puts 300 rows in this
+    /// table, so the page is cut in SQL rather than in the view - otherwise every visit would read
+    /// the whole table to show ten rows (NFR1).
+    /// </summary>
+    Task<PagedList<MenuItemRow>> SearchAsync(string? q, int? brandId, string? category, bool? available,
+                                             int page, int pageSize);
     Task<MenuItemRow?> GetAsync(int id);
     Task<ServiceResult> SaveAsync(MenuItemInput input, Actor actor);
     Task<ServiceResult> SoftDeleteAsync(int id, Actor actor);
@@ -56,7 +62,8 @@ public sealed class MenuService : IMenuService
 
     private static MenuItemRow Row(MenuItem i) => new(i.Id, i.BrandId, i.Brand!.Name, i.Category, i.NameEn, i.NameVi, i.Price, i.IsAvailable);
 
-    public async Task<IReadOnlyList<MenuItemRow>> SearchAsync(string? q, int? brandId, string? category, bool? available)
+    public async Task<PagedList<MenuItemRow>> SearchAsync(string? q, int? brandId, string? category, bool? available,
+                                                          int page, int pageSize)
     {
         // The DbContext filters out soft-deleted items and brands (FR15, FR17).
         var query = _db.MenuItems.AsNoTracking().Include(i => i.Brand).AsQueryable();
@@ -64,8 +71,26 @@ public sealed class MenuService : IMenuService
         if (brandId is not null) query = query.Where(i => i.BrandId == brandId);
         if (!string.IsNullOrWhiteSpace(category)) query = query.Where(i => i.Category == category);
         if (available is not null) query = query.Where(i => i.IsAvailable == available);
-        var items = await query.OrderBy(i => i.Brand!.Name).ThenBy(i => i.Category).ThenBy(i => i.NameEn).ToListAsync();
-        return items.Select(Row).ToList();
+
+        // Counted after the filters and before the page, so "57 rows" means 57 matches, not 300 items.
+        var total = await query.CountAsync();
+
+        // Clamped here as well as in the controller: a service must not trust its caller to have
+        // sanitised the page size, or a direct call could ask for every row.
+        pageSize = PageInfo.CleanSize(pageSize);
+        page = PageInfo.CleanPage(page);
+
+        // A page past the end is pulled back to the last real page, so deleting the only row on
+        // page 4 does not leave the Admin staring at an empty table with no way back.
+        var info = new PageInfo(page, pageSize, total);
+        if (page > info.TotalPages) info = info with { Page = info.TotalPages };
+
+        var items = await query
+            .OrderBy(i => i.Brand!.Name).ThenBy(i => i.Category).ThenBy(i => i.NameEn)
+            .Skip((info.Page - 1) * info.PageSize).Take(info.PageSize)
+            .ToListAsync();
+
+        return new PagedList<MenuItemRow>(items.Select(Row).ToList(), info);
     }
 
     public async Task<MenuItemRow?> GetAsync(int id)

@@ -1,6 +1,7 @@
 using System.ComponentModel.DataAnnotations;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using SaigonBite.Business.Accounts;
+using SaigonBite.Business.Common;
 using SaigonBite.Business.Deliveries;
 using SaigonBite.Business.Menu;
 using SaigonBite.Data.Entities;
@@ -12,6 +13,10 @@ namespace SaigonBite.Web.ViewModels;
 public sealed class MenuItemListVm
 {
     public IReadOnlyList<MenuItemRow> Items { get; set; } = Array.Empty<MenuItemRow>();
+
+    /// <summary>Where this page sits in the whole filtered list; feeds the _Pager partial.</summary>
+    public PageInfo Page { get; set; } = new(1, PageInfo.DefaultSize, 0);
+
     public string? Q { get; set; }
     public int? BrandId { get; set; }
     public string? Category { get; set; }
@@ -100,6 +105,7 @@ public sealed class VerifyVm
 public sealed class UserListVm
 {
     public IReadOnlyList<UserRow> Users { get; set; } = Array.Empty<UserRow>();
+    public PageInfo Page { get; set; } = new(1, PageInfo.DefaultSize, 0);
     public string? Q { get; set; }
 }
 
@@ -116,7 +122,8 @@ public sealed class CreateStaffVm
 // UC6 Deliveries
 public sealed record ShipperBoardVm(IReadOnlyList<DeliveryRow> Ready, DeliveryRow? Active);
 
-public sealed record AdminDeliveriesVm(IReadOnlyList<DeliveryRow> Rows, IReadOnlyList<ShipperOption> Shippers, int? HubId, int? ShipperId, OrderStatus? Status);
+public sealed record AdminDeliveriesVm(IReadOnlyList<DeliveryRow> Rows, PageInfo Page,
+                                       IReadOnlyList<ShipperOption> Shippers, int? HubId, int? ShipperId, OrderStatus? Status);
 
 // R1 Revenue
 public sealed record RevenueVm(DateOnly From, DateOnly To, RevenueReport Report);

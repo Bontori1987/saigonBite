@@ -26,7 +26,11 @@ public sealed class UsersController : Controller
     }
 
     [HttpGet("")]
-    public async Task<IActionResult> Index(string? q) => View(new UserListVm { Users = await _accounts.ListAsync(q), Q = q });
+    public async Task<IActionResult> Index(string? q, int? page, int? pageSize)
+    {
+        var result = await _accounts.ListAsync(q, PageInfo.CleanPage(page), PageInfo.CleanSize(pageSize));
+        return View(new UserListVm { Users = result.Items, Page = result.Info, Q = q });
+    }
 
     [HttpGet("create")]
     public async Task<IActionResult> Create() => View(await Fill(new CreateStaffVm()));

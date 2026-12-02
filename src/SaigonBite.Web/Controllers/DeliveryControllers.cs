@@ -119,8 +119,13 @@ public sealed class AdminDeliveriesController : Controller
     }
 
     [HttpGet("")]
-    public async Task<IActionResult> Index(int? hubId, int? shipperId, OrderStatus? status) =>
-        View(new AdminDeliveriesVm(await _deliveries.HistoryAsync(hubId, shipperId, status), await _deliveries.ShippersAsync(), hubId, shipperId, status));
+    public async Task<IActionResult> Index(int? hubId, int? shipperId, OrderStatus? status, int? page, int? pageSize)
+    {
+        var result = await _deliveries.HistoryAsync(hubId, shipperId, status,
+                                                    PageInfo.CleanPage(page), PageInfo.CleanSize(pageSize));
+        return View(new AdminDeliveriesVm(result.Items, result.Info, await _deliveries.ShippersAsync(),
+                                          hubId, shipperId, status));
+    }
 
     [HttpPost("assign")]
     public async Task<IActionResult> Assign(int orderId, int shipperId) => Done(await _deliveries.AssignAsync(orderId, shipperId));

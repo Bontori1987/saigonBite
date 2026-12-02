@@ -43,7 +43,7 @@ public interface IDeliveryService
     Task<IReadOnlyList<DeliveryRow>> ReadyBoardAsync();
     Task<DeliveryRow?> ActiveForShipperAsync(int shipperId);
     Task<DeliveryRow?> GetAsync(int orderId);
-    Task<IReadOnlyList<DeliveryRow>> HistoryAsync(int? hubId, int? shipperId, OrderStatus? status);
+    Task<PagedList<DeliveryRow>> HistoryAsync(int? hubId, int? shipperId, OrderStatus? status, int page, int pageSize);
     Task<ServiceResult> ClaimAsync(int orderId, int shipperId);                      // FR43: first claim wins
     Task<ServiceResult> AssignAsync(int orderId, int shipperId);                     // FR43: Admin assign / reassign while Ready
     Task<ServiceResult> PickUpAsync(int orderId, int shipperId);                     // Ready -> OutForDelivery
@@ -154,13 +154,34 @@ public sealed class DeliveryService : IDeliveryService
 
     public async Task<DeliveryRow?> GetAsync(int orderId) => (await Map(_db.Orders.Where(o => o.Id == orderId))).FirstOrDefault();
 
-    public async Task<IReadOnlyList<DeliveryRow>> HistoryAsync(int? hubId, int? shipperId, OrderStatus? status)   // FR48
+    /// <summary>
+    /// FR48: delivery history, one page at a time.
+    ///
+    /// This is the list that most needed paging. It reads ORDERS, which the demo seed alone fills
+    /// with about a thousand rows and which only grows; the old Take(200) kept the page from being
+    /// endless but also meant the Admin could never reach order 201. Counting and cutting in SQL
+    /// replaces both problems with a page number.
+    /// </summary>
+    public async Task<PagedList<DeliveryRow>> HistoryAsync(int? hubId, int? shipperId, OrderStatus? status,
+                                                           int page, int pageSize)
     {
         var q = _db.Orders.AsQueryable();
         if (hubId is not null) q = q.Where(o => o.HubId == hubId);
         if (shipperId is not null) q = q.Where(o => o.ShipperId == shipperId);
         if (status is not null) q = q.Where(o => o.Status == status);
-        return await Map(q.OrderByDescending(o => o.PlacedAt).Take(200));
+
+        var total = await q.CountAsync();
+
+        pageSize = PageInfo.CleanSize(pageSize);
+        page = PageInfo.CleanPage(page);
+        var info = new PageInfo(page, pageSize, total);
+        if (page > info.TotalPages) info = info with { Page = info.TotalPages };
+
+        var rows = await Map(q.OrderByDescending(o => o.PlacedAt)
+                              .Skip((info.Page - 1) * info.PageSize)
+                              .Take(info.PageSize));
+
+        return new PagedList<DeliveryRow>(rows, info);
     }
 
     public async Task<IReadOnlyList<ShipperOption>> ShippersAsync() =>

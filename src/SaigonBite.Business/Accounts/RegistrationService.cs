@@ -37,7 +37,7 @@ public interface IRegistrationService
     /// <summary>Issues a fresh code for an account that registered but has not verified yet; null when the password does not match.</summary>
     Task<IssuedCode?> ResendIfPendingAsync(string identifier, string password);
 
-    Task<IReadOnlyList<UserRow>> ListAsync(string? search);
+    Task<PagedList<UserRow>> ListAsync(string? search, int page, int pageSize);
     Task<ServiceResult> CreateStaffAsync(string fullName, string email, UserRole role, int? hubId, string password, Actor actor);
     Task<ServiceResult> SetActiveAsync(int userId, bool active, Actor actor);
     Task<IReadOnlyList<(int Id, string Name)>> HubOptionsAsync();
@@ -183,7 +183,18 @@ public sealed class RegistrationService : IRegistrationService
         Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes($"{userId}:{code}")));
 
     // ------------------------------------------------------------------ account management by the Admin (FR6)
-    public async Task<IReadOnlyList<UserRow>> ListAsync(string? search)
+    /// <summary>
+    /// FR6: the account list, one page at a time.
+    ///
+    /// The page is cut in memory here, not in SQL, and that is deliberate rather than an oversight.
+    /// Identifier is a computed column - a Local Customer's phone or anyone else's email - so the
+    /// search has to run after the rows are materialised, and a SQL LIKE would match by the
+    /// database collation instead of OrdinalIgnoreCase, quietly changing which accounts are found.
+    /// The read is already bounded by the Take(300) below, so it cannot grow without limit. If the
+    /// table ever outgrows that, the fix is to store the identifier as a real column and move both
+    /// the search and the page into SQL, the way SearchAsync in MenuService does.
+    /// </summary>
+    public async Task<PagedList<UserRow>> ListAsync(string? search, int page, int pageSize)
     {
         var rows = await _db.Users.AsNoTracking()
             .OrderBy(u => u.Role).ThenBy(u => u.FullName)
@@ -199,7 +210,16 @@ public sealed class RegistrationService : IRegistrationService
             var s = search.Trim();
             list = list.Where(u => u.Name.Contains(s, StringComparison.OrdinalIgnoreCase) || u.Identifier.Contains(s, StringComparison.OrdinalIgnoreCase));
         }
-        return list.Take(300).ToList();
+
+        var matched = list.Take(300).ToList();
+
+        pageSize = PageInfo.CleanSize(pageSize);
+        page = PageInfo.CleanPage(page);
+        var info = new PageInfo(page, pageSize, matched.Count);
+        if (page > info.TotalPages) info = info with { Page = info.TotalPages };
+
+        return new PagedList<UserRow>(
+            matched.Skip((info.Page - 1) * info.PageSize).Take(info.PageSize).ToList(), info);
     }
 
     public async Task<IReadOnlyList<(int Id, string Name)>> HubOptionsAsync() =>

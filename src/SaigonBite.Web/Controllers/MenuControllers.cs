@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.Extensions.Localization;
+using SaigonBite.Business.Common;
 using SaigonBite.Business.Menu;
 using SaigonBite.Web.Infrastructure;
 using SaigonBite.Web.ViewModels;
@@ -27,14 +28,24 @@ public sealed class MenuItemsController : Controller
     private async Task<List<SelectListItem>> BrandItems() =>
         (await _brands.BrandOptionsAsync()).Select(b => new SelectListItem(b.Name, b.Id.ToString())).ToList();
 
+    /// <summary>
+    /// FR14. page and pageSize are nullable so an old link without them still works: the service
+    /// falls back to page 1 and PageInfo.DefaultSize.
+    /// </summary>
     [HttpGet("")]
-    public async Task<IActionResult> Index(string? q, int? brandId, string? category, bool? available) =>
-        View(new MenuItemListVm
+    public async Task<IActionResult> Index(string? q, int? brandId, string? category, bool? available,
+                                           int? page, int? pageSize)
+    {
+        var result = await _menu.SearchAsync(q, brandId, category, available,
+                                             PageInfo.CleanPage(page), PageInfo.CleanSize(pageSize));
+        return View(new MenuItemListVm
         {
-            Items = await _menu.SearchAsync(q, brandId, category, available),
+            Items = result.Items,
+            Page = result.Info,
             Q = q, BrandId = brandId, Category = category, Available = available,
             Brands = await BrandItems()
         });
+    }
 
     [HttpGet("create")]
     public async Task<IActionResult> Create() => View("Edit", new MenuItemFormVm { Brands = await BrandItems() });
