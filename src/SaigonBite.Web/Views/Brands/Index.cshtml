@@ -1,48 +1,89 @@
+@* UC3 - brands, with the create/edit form beside the list. Restyled onto the design system. *@
 @model SaigonBite.Web.ViewModels.BrandListVm
 @{ ViewData["Title"] = L["Brand.Title"].Value; }
-<h1 class="h3 mb-3">@L["Brand.Title"]</h1>
-<div class="row g-4">
-  <div class="col-12 col-lg-7">
-    <div class="table-responsive"><table class="table align-middle">
-      <thead><tr><th>@L["Brand.Name"]</th><th>@L["Brand.Hubs"]</th><th>@L["Brand.Items"]</th><th></th></tr></thead>
-      <tbody>
-      @foreach (var b in Model.Brands)
-      {
-        <tr>
-          <td><strong>@b.Name</strong><div class="small text-muted">@b.Description</div></td>
-          <td>@b.HubCount</td><td>@b.ItemCount</td>
-          <td class="text-end text-nowrap">
-            <a class="btn btn-sm btn-outline-secondary" asp-action="Edit" asp-route-id="@b.Id">@L["Common.Edit"]</a>
-            <form method="post" asp-action="Delete" class="d-inline"><input type="hidden" name="id" value="@b.Id" />
-              <button class="btn btn-sm btn-outline-danger">@L["Common.Delete"]</button></form>
-          </td>
-        </tr>
-      }
-      </tbody></table></div>
-  </div>
-  <div class="col-12 col-lg-5">
-    <div class="card"><div class="card-body">
-      <h2 class="h5">@(Model.Form.Id == 0 ? L["Brand.New"] : L["Brand.Edit"])</h2>
-      <form method="post" asp-action="Save">
-        <input type="hidden" name="Id" value="@Model.Form.Id" />
-        <div class="mb-3"><label class="form-label" for="Name">@L["Brand.Name"]</label>
-          <input class="form-control" id="Name" name="Name" value="@Model.Form.Name" />
-          <span class="text-danger small">@Html.ValidationMessage("Name")</span></div>
-        <div class="mb-3"><label class="form-label" for="Description">@L["Item.Description"]</label>
-          <input class="form-control" id="Description" name="Description" value="@Model.Form.Description" /></div>
-        <div class="mb-3"><div class="form-label">@L["Brand.HubsOperating"]</div>
-          @foreach (var h in Model.Form.AllHubs)
-          {
-            <div class="form-check">
-              <input class="form-check-input" type="checkbox" name="HubIds" value="@h.Value" id="hub@(h.Value)"
-                     checked="@Model.Form.HubIds.Contains(int.Parse(h.Value))" />
-              <label class="form-check-label" for="hub@(h.Value)">@h.Text</label>
-            </div>
-          }
-          <div class="form-text">@L["Brand.UnlinkNote"]</div></div>
-        <button class="btn btn-primary">@L["Common.Save"]</button>
-        <a class="btn btn-outline-secondary" asp-action="Index">@L["Common.Cancel"]</a>
-      </form>
-    </div></div>
-  </div>
+<p class="sb-eyebrow">UC3 · @L["Admin"]</p>
+<h1 class="sb-h1">@L["Brand.Title"]</h1>
+
+<div class="row g-3">
+    <div class="col-12 col-lg-7">
+        <section class="sb-card h-100">
+            @if (!Model.Brands.Any())
+            {
+                <p class="sb-empty">@L["Menu.Empty"]</p>
+            }
+            else
+            {
+                <div class="table-responsive">
+                    <table class="table sb-table sb-cards-sm align-middle">
+                        <thead>
+                        <tr>
+                            <th>@L["Brand.Name"]</th>
+                            <th>@L["Brand.Hubs"]</th>
+                            <th>@L["Brand.Items"]</th>
+                            <th></th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        @foreach (var b in Model.Brands)
+                        {
+                            <tr>
+                                <td data-label="@L["Brand.Name"]">
+                                    <b>@b.Name</b>
+                                    <small class="d-block text-muted">@b.Description</small>
+                                </td>
+                                <td data-label="@L["Brand.Hubs"]">@b.HubCount</td>
+                                <td data-label="@L["Brand.Items"]">@b.ItemCount</td>
+                                <td class="text-end text-nowrap">
+                                    <a class="btn btn-sm sb-btn-ghost" asp-action="Edit" asp-route-id="@b.Id">@L["Common.Edit"]</a>
+                                    <form method="post" asp-action="Delete" class="d-inline">
+                                        <input type="hidden" name="id" value="@b.Id" />
+                                        <button class="btn btn-sm sb-btn-ghost">@L["Common.Delete"]</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        </section>
+    </div>
+
+    <div class="col-12 col-lg-5">
+        <section class="sb-card h-100">
+            <h2 class="h6">@(Model.Form.Id == 0 ? L["Brand.New"] : L["Brand.Edit"])</h2>
+            <form method="post" asp-action="Save">
+                <input type="hidden" name="Id" value="@Model.Form.Id" />
+
+                <div class="mb-3">
+                    <label class="form-label" for="Name">@L["Brand.Name"]</label>
+                    <input class="form-control" id="Name" name="Name" value="@Model.Form.Name" />
+                    <span class="sb-field-error">@Html.ValidationMessage("Name")</span>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label" for="Description">@L["Item.Description"]</label>
+                    <input class="form-control" id="Description" name="Description" value="@Model.Form.Description" />
+                </div>
+
+                <div class="mb-3">
+                    <div class="form-label">@L["Brand.HubsOperating"]</div>
+                    @foreach (var h in Model.Form.AllHubs)
+                    {
+                        <label class="sb-check d-flex w-100 mb-1" style="border-radius:10px">
+                            <input type="checkbox" name="HubIds" value="@h.Value"
+                                   checked="@Model.Form.HubIds.Contains(int.Parse(h.Value))" />
+                            <span>@h.Text</span>
+                        </label>
+                    }
+                    <div class="sb-note"><b>@L["Note:"]</b> @L["Brand.UnlinkNote"]</div>
+                </div>
+
+                <div class="d-flex gap-2">
+                    <button class="btn sb-btn">@L["Common.Save"]</button>
+                    <a class="btn sb-btn-ghost" asp-action="Index">@L["Common.Cancel"]</a>
+                </div>
+            </form>
+        </section>
+    </div>
 </div>

@@ -1,61 +1,85 @@
+@* UC3 - the menu-item list with its filters. Restyled onto the design system. *@
 @model SaigonBite.Web.ViewModels.MenuItemListVm
 @{ ViewData["Title"] = L["Menu.Title"].Value; }
-<div class="d-flex justify-content-between align-items-center mb-3">
-  <h1 class="h3 mb-0">@L["Menu.Title"]</h1>
-  <a class="btn btn-primary" asp-action="Create">@L["Menu.New"]</a>
-</div>
+<p class="sb-eyebrow">UC3 · @L["Admin"]</p>
+<h1 class="sb-h1">@L["Menu.Title"]</h1>
 
-<form method="get" class="row g-2 mb-3">
-  <div class="col-12 col-md-3"><input class="form-control" name="q" value="@Model.Q" placeholder="@L["Common.Search"]" /></div>
-  <div class="col-6 col-md-3">
-    <select class="form-select" name="brandId" asp-items="Model.Brands"><option value="">@L["Menu.AllBrands"]</option></select>
-  </div>
-  <div class="col-6 col-md-2"><input class="form-control" name="category" value="@Model.Category" placeholder="@L["Item.Category"]" /></div>
-  <div class="col-6 col-md-2">
-    <select class="form-select" name="available">
-      <option value="">@L["Menu.AnyStatus"]</option>
-      <option value="true" selected="@(Model.Available == true)">@L["Menu.Available"]</option>
-      <option value="false" selected="@(Model.Available == false)">@L["Menu.Unavailable"]</option>
-    </select>
-  </div>
-  <div class="col-6 col-md-2"><button class="btn btn-outline-secondary w-100">@L["Common.Filter"]</button></div>
-</form>
+<section class="sb-card">
+    <form method="get" class="row g-2 mb-3">
+        <div class="col-12 col-md-3">
+            <input class="form-control sb-search" name="q" value="@Model.Q" placeholder="@L["Common.Search"]" />
+        </div>
+        <div class="col-6 col-md-3">
+            <select class="form-select" name="brandId" asp-items="Model.Brands">
+                <option value="">@L["Menu.AllBrands"]</option>
+            </select>
+        </div>
+        <div class="col-6 col-md-2">
+            <input class="form-control" name="category" value="@Model.Category" placeholder="@L["Item.Category"]" />
+        </div>
+        <div class="col-6 col-md-2">
+            <select class="form-select" name="available">
+                <option value="">@L["Menu.AnyStatus"]</option>
+                <option value="true" selected="@(Model.Available == true)">@L["Menu.Available"]</option>
+                <option value="false" selected="@(Model.Available == false)">@L["Menu.Unavailable"]</option>
+            </select>
+        </div>
+        <div class="col-6 col-md-1">
+            <button class="btn sb-btn-ghost w-100">@L["Common.Filter"]</button>
+        </div>
+        <div class="col-6 col-md-1">
+            <a class="btn sb-btn w-100 text-nowrap" asp-action="Create">@L["Menu.New"]</a>
+        </div>
+    </form>
 
-@if (!Model.Items.Any())
-{
-  <div class="alert alert-light border">@L["Menu.Empty"]</div>
-}
-else
-{
-<div class="table-responsive">
-<table class="table align-middle">
-  <thead><tr>
-    <th>@L["Item.Name"]</th><th>@L["Item.Brand"]</th><th>@L["Item.Category"]</th>
-    <th class="text-end">@L["Item.Price"]</th><th>@L["Item.Status"]</th><th></th></tr></thead>
-  <tbody>
-  @foreach (var i in Model.Items)
-  {
-    <tr>
-      <td><strong>@i.NameEn</strong><div class="small text-muted">@i.NameVi</div></td>
-      <td>@i.BrandName</td>
-      <td>@i.Category</td>
-      <td class="text-end">@i.Price.ToString("N0")</td>
-      <td>
-        <form method="post" asp-action="Toggle" class="d-inline">
-          <input type="hidden" name="id" value="@i.Id" />
-          <input type="hidden" name="available" value="@((!i.IsAvailable).ToString().ToLower())" />
-          <button class="badge border-0 @(i.IsAvailable ? "text-bg-success" : "text-bg-secondary")">
-            @(i.IsAvailable ? L["Menu.Available"] : L["Menu.Unavailable"])
-          </button>
-        </form>
-      </td>
-      <td class="text-end text-nowrap">
-        <a class="btn btn-sm btn-outline-secondary" asp-action="Edit" asp-route-id="@i.Id">@L["Common.Edit"]</a>
-        <a class="btn btn-sm btn-outline-danger" asp-action="Delete" asp-route-id="@i.Id">@L["Common.Delete"]</a>
-      </td>
-    </tr>
-  }
-  </tbody>
-</table>
-</div>
-}
+    @if (!Model.Items.Any())
+    {
+        <p class="sb-empty">@L["Menu.Empty"]</p>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table sb-table sb-cards-sm align-middle">
+                <thead>
+                <tr>
+                    <th>@L["Item.Name"]</th>
+                    <th>@L["Item.Brand"]</th>
+                    <th>@L["Item.Category"]</th>
+                    <th class="text-end">@L["Item.Price"]</th>
+                    <th>@L["Item.Status"]</th>
+                    <th></th>
+                </tr>
+                </thead>
+                <tbody>
+                @foreach (var i in Model.Items)
+                {
+                    <tr>
+                        <td data-label="@L["Item.Name"]">
+                            <b>@i.NameEn</b>
+                            <small class="d-block text-muted">@i.NameVi</small>
+                        </td>
+                        <td data-label="@L["Item.Brand"]">@i.BrandName</td>
+                        <td data-label="@L["Item.Category"]">@i.Category</td>
+                        <td data-label="@L["Item.Price"]" class="text-end">@OrderDisplay.Vnd(i.Price)</td>
+                        <td data-label="@L["Item.Status"]">
+                            @* The badge is the button: one click flips availability. Kept that way,
+                               only restyled - sb-badge carries the same two tones the list used. *@
+                            <form method="post" asp-action="Toggle">
+                                <input type="hidden" name="id" value="@i.Id" />
+                                <input type="hidden" name="available" value="@((!i.IsAvailable).ToString().ToLower())" />
+                                <button class="sb-badge @(i.IsAvailable ? "quiet" : "off")" style="border:0;cursor:pointer">
+                                    @(i.IsAvailable ? L["Menu.Available"] : L["Menu.Unavailable"])
+                                </button>
+                            </form>
+                        </td>
+                        <td class="text-end text-nowrap">
+                            <a class="btn btn-sm sb-btn-ghost" asp-action="Edit" asp-route-id="@i.Id">@L["Common.Edit"]</a>
+                            <a class="btn btn-sm sb-btn-ghost" asp-action="Delete" asp-route-id="@i.Id">@L["Common.Delete"]</a>
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    }
+</section>

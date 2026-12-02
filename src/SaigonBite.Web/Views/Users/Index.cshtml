@@ -1,24 +1,59 @@
+@* UC5 - the account list, with activate / deactivate. Restyled onto the design system. *@
 @model SaigonBite.Web.ViewModels.UserListVm
 @{ ViewData["Title"] = L["Users.Title"].Value; }
-<div class="d-flex justify-content-between align-items-center mb-3">
-  <h1 class="h3 mb-0">@L["Users.Title"]</h1>
-  <a class="btn btn-primary" asp-action="Create">@L["Users.New"]</a>
-</div>
-<form method="get" class="mb-3" style="max-width:360px"><input class="form-control" name="q" value="@Model.Q" placeholder="@L["Common.Search"]" /></form>
-<div class="table-responsive"><table class="table align-middle">
-  <thead><tr><th>@L["Account.FullName"]</th><th>@L["Users.Role"]</th><th>@L["Account.Identifier"]</th><th>@L["Users.Hub"]</th><th>@L["Item.Status"]</th><th></th></tr></thead>
-  <tbody>
-  @foreach (var u in Model.Users)
-  {
-    <tr class="@(u.IsActive ? "" : "text-muted")">
-      <td><strong>@u.Name</strong></td><td>@u.Role</td><td>@u.Identifier</td><td>@u.HubName</td>
-      <td><span class="badge @(u.IsActive ? "text-bg-success" : "text-bg-secondary")">@(u.IsActive ? L["Users.Active"] : L["Users.Deactivated"])</span></td>
-      <td class="text-end">
-        <form method="post" asp-action="SetActive" class="d-inline">
-          <input type="hidden" name="id" value="@u.Id" /><input type="hidden" name="active" value="@((!u.IsActive).ToString().ToLower())" />
-          <button class="btn btn-sm @(u.IsActive ? "btn-outline-danger" : "btn-outline-secondary")">@(u.IsActive ? L["Users.Deactivate"] : L["Users.Reactivate"])</button>
-        </form>
-      </td>
-    </tr>
-  }
-  </tbody></table></div>
+<p class="sb-eyebrow">UC5 · @L["Admin"]</p>
+<h1 class="sb-h1">@L["Users.Title"]</h1>
+
+<section class="sb-card">
+    <form method="get" class="d-flex flex-wrap gap-2 align-items-center mb-3">
+        <input class="form-control sb-search" name="q" value="@Model.Q" placeholder="@L["Common.Search"]" />
+        <a class="btn sb-btn ms-auto text-nowrap" asp-action="Create">@L["Users.New"]</a>
+    </form>
+
+    @if (!Model.Users.Any())
+    {
+        <p class="sb-empty">@L["Menu.Empty"]</p>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table sb-table sb-cards-sm align-middle">
+                <thead>
+                <tr>
+                    <th>@L["Account.FullName"]</th>
+                    <th>@L["Users.Role"]</th>
+                    <th>@L["Account.Identifier"]</th>
+                    <th>@L["Users.Hub"]</th>
+                    <th>@L["Item.Status"]</th>
+                    <th></th>
+                </tr>
+                </thead>
+                <tbody>
+                @foreach (var u in Model.Users)
+                {
+                    <tr class="@(u.IsActive ? "" : "muted")">
+                        <td data-label="@L["Account.FullName"]"><b>@u.Name</b></td>
+                        <td data-label="@L["Users.Role"]">@L[u.Role.ToString()]</td>
+                        <td data-label="@L["Account.Identifier"]">@u.Identifier</td>
+                        <td data-label="@L["Users.Hub"]">@u.HubName</td>
+                        <td data-label="@L["Item.Status"]">
+                            <span class="sb-badge @(u.IsActive ? "quiet" : "off")">
+                                @(u.IsActive ? L["Users.Active"] : L["Users.Deactivated"])
+                            </span>
+                        </td>
+                        <td class="text-end">
+                            <form method="post" asp-action="SetActive">
+                                <input type="hidden" name="id" value="@u.Id" />
+                                <input type="hidden" name="active" value="@((!u.IsActive).ToString().ToLower())" />
+                                <button class="btn btn-sm @(u.IsActive ? "sb-btn-danger" : "sb-btn-ghost")">
+                                    @(u.IsActive ? L["Users.Deactivate"] : L["Users.Reactivate"])
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    }
+</section>

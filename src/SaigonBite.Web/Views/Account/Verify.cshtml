@@ -1,16 +1,33 @@
+@* UC5 - enter the one-time code. Restyled onto the design system, matching Login and Register. *@
 @model SaigonBite.Web.ViewModels.VerifyVm
 @{ ViewData["Title"] = L["Account.Verify"].Value; }
-<div class="mx-auto" style="max-width:420px">
-<h1 class="h3 mb-3">@L["Account.Verify"]</h1>
-@if (!string.IsNullOrEmpty(Model.DemoCode))
-{
-  <div class="alert alert-warning">@L["Account.DemoCode"]: <strong>@Model.DemoCode</strong></div>
-}
-<form method="post" asp-action="Verify">
-  <input type="hidden" asp-for="UserId" />
-  <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2"></div>
-  <div class="mb-3"><label class="form-label" asp-for="Code">@L["Account.Code"]</label>
-    <input class="form-control" asp-for="Code" inputmode="numeric" maxlength="6" autocomplete="one-time-code" />
-    <div class="form-text">@L["Account.CodeHelp"]</div></div>
-  <button class="btn btn-primary w-100">@L["Account.Verify"]</button>
-</form></div>
+<div class="row justify-content-center">
+    <div class="col-md-7 col-lg-5">
+        <div class="sb-card p-4 mt-4">
+            <p class="sb-eyebrow">SaigonBite · UC5</p>
+            <h1 class="sb-h1">@L["Account.Verify"]</h1>
+
+            @if (!string.IsNullOrEmpty(Model.DemoCode))
+            {
+                @* There is no SMS or mail gateway in this project, so the code is shown on screen.
+                   Deliberately an amber warning, not a neutral note: it must look like a stand-in. *@
+                <div class="sb-alert warn">@L["Account.DemoCode"]: <b class="sb-code">@Model.DemoCode</b></div>
+            }
+
+            <form method="post" asp-action="Verify">
+                <input type="hidden" asp-for="UserId" />
+                <div asp-validation-summary="ModelOnly" class="sb-alert bad"></div>
+
+                <div class="mb-3">
+                    <label class="form-label" asp-for="Code">@L["Account.Code"]</label>
+                    <input class="form-control sb-code" asp-for="Code" inputmode="numeric" maxlength="6"
+                           autocomplete="one-time-code" autofocus />
+                    <span class="sb-field-error">@Html.ValidationMessageFor(m => m.Code)</span>
+                    <div class="form-text">@L["Account.CodeHelp"]</div>
+                </div>
+
+                <button class="btn sb-btn w-100">@L["Account.Verify"]</button>
+            </form>
+        </div>
+    </div>
+</div>

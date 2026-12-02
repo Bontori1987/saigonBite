@@ -1,13 +1,22 @@
+@* UC3 - confirm a menu-item delete. Restyled onto the design system, matching Vouchers/Delete. *@
 @model SaigonBite.Business.Menu.MenuItemRow
 @{ ViewData["Title"] = L["Menu.Delete"].Value; }
-<h1 class="h3 mb-3">@L["Menu.Delete"]</h1>
-<div class="card" style="max-width:560px"><div class="card-body">
-  <h2 class="h5">@Model.NameEn</h2>
-  <p class="text-muted mb-2">@Model.BrandName · @Model.Category · @Model.Price.ToString("N0")</p>
-  <div class="alert alert-warning">@L["Menu.DeleteNote"]</div>
-  <form method="post" asp-action="DeleteConfirmed">
-    <input type="hidden" name="id" value="@Model.Id" />
-    <button class="btn btn-danger">@L["Common.Delete"]</button>
-    <a class="btn btn-outline-secondary" asp-action="Index">@L["Menu.Keep"]</a>
-  </form>
-</div></div>
+<p class="sb-eyebrow">UC3 · @L["Admin"]</p>
+<h1 class="sb-h1">@L["Menu.Delete"]</h1>
+
+<section class="sb-card" style="max-width:620px">
+    <ul class="sb-statlist mb-3">
+        <li><span>@L["Item.Name"]</span><b>@Model.NameEn</b></li>
+        <li><span>@L["Item.Brand"]</span><b>@Model.BrandName</b></li>
+        <li><span>@L["Item.Category"]</span><b>@Model.Category</b></li>
+        <li><span>@L["Item.Price"]</span><b>@OrderDisplay.Vnd(Model.Price)</b></li>
+    </ul>
+
+    <div class="sb-alert warn">@L["Menu.DeleteNote"]</div>
+
+    <form method="post" asp-action="DeleteConfirmed" class="d-flex gap-2 mt-3">
+        <input type="hidden" name="id" value="@Model.Id" />
+        <button class="btn sb-btn-danger">@L["Common.Delete"]</button>
+        <a class="btn sb-btn-ghost" asp-action="Index">@L["Menu.Keep"]</a>
+    </form>
+</section>

@@ -1,44 +1,82 @@
+@* UC6 FR40, FR41 - the kitchen queue for one hub. Restyled onto the design system. *@
 @using SaigonBite.Business.Deliveries
 @using SaigonBite.Data.Entities
 @model IReadOnlyList<DeliveryRow>
 @{ ViewData["Title"] = L["Kitchen.Title"].Value; }
-<h1 class="h3 mb-3">@L["Kitchen.Title"]</h1>
-@if (TempData["Error"] is string err) { <div class="alert alert-danger">@err</div> }
-@if (!Model.Any()) { <div class="alert alert-light border">@L["Kitchen.Empty"]</div> }
-else
-{
-<div class="table-responsive"><table class="table align-middle">
-  <thead><tr><th>@L["Delivery.Order"]</th><th>@L["Delivery.Placed"]</th><th class="text-end">@L["Delivery.Total"]</th><th>@L["Item.Status"]</th><th></th></tr></thead>
-  <tbody>
-  @foreach (var o in Model)
-  {
-    <tr>
-      <td><strong>@o.Code</strong></td>
-      <td>@o.PlacedAt.ToString("dd/MM HH:mm")</td>
-      <td class="text-end">@o.Total.ToString("N0")</td>
-      <td><span class="badge text-bg-secondary">@L["Order." + o.Status]</span></td>
-      <td class="text-end">
-        @if (o.Status == OrderStatus.Placed)
-        {
-          <form method="post" asp-action="Advance" class="d-inline"><input type="hidden" name="orderId" value="@o.OrderId" /><input type="hidden" name="to" value="Confirmed" />
-            <button class="btn btn-sm btn-primary">@L["Kitchen.Confirm"]</button></form>
-          <form method="post" asp-action="Reject" class="d-inline-flex gap-1"><input type="hidden" name="orderId" value="@o.OrderId" />
-            <input class="form-control form-control-sm" name="reason" placeholder="@L["Delivery.Reason"]" required style="width:160px" />
-            <button class="btn btn-sm btn-outline-danger">@L["Kitchen.Reject"]</button></form>
-        }
-        else if (o.Status == OrderStatus.Confirmed)
-        {
-          <form method="post" asp-action="Advance"><input type="hidden" name="orderId" value="@o.OrderId" /><input type="hidden" name="to" value="Preparing" />
-            <button class="btn btn-sm btn-outline-primary">@L["Kitchen.Start"]</button></form>
-        }
-        else if (o.Status == OrderStatus.Preparing)
-        {
-          <form method="post" asp-action="Advance"><input type="hidden" name="orderId" value="@o.OrderId" /><input type="hidden" name="to" value="Ready" />
-            <button class="btn btn-sm btn-outline-primary">@L["Kitchen.Ready"]</button></form>
-        }
-        else { <span class="text-muted small">@L["Kitchen.WaitingShipper"]</span> }
-      </td>
-    </tr>
-  }
-  </tbody></table></div>
-}
+@* TempData["Error"] is not printed here: _Flash in _Layout already shows it, and printing it
+   again showed every refusal twice. *@
+<p class="sb-eyebrow">UC6 · @L["KitchenStaff"]</p>
+<h1 class="sb-h1">@L["Kitchen.Title"]</h1>
+
+<section class="sb-card">
+    @if (!Model.Any())
+    {
+        <p class="sb-empty">@L["Kitchen.Empty"]</p>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table sb-table sb-cards-sm align-middle">
+                <thead>
+                <tr>
+                    <th>@L["Delivery.Order"]</th>
+                    <th>@L["Delivery.Placed"]</th>
+                    <th class="text-end">@L["Delivery.Total"]</th>
+                    <th>@L["Item.Status"]</th>
+                    <th></th>
+                </tr>
+                </thead>
+                <tbody>
+                @foreach (var o in Model)
+                {
+                    <tr>
+                        <td data-label="@L["Delivery.Order"]"><b>@o.Code</b></td>
+                        <td data-label="@L["Delivery.Placed"]">@o.PlacedAt.ToString("dd/MM HH:mm")</td>
+                        <td data-label="@L["Delivery.Total"]" class="text-end">@OrderDisplay.Vnd(o.Total)</td>
+                        <td data-label="@L["Item.Status"]"><span class="sb-badge">@L["Order." + o.Status]</span></td>
+                        <td class="text-end">
+                            @if (o.Status == OrderStatus.Placed)
+                            {
+                                <div class="d-flex flex-wrap gap-2 justify-content-end">
+                                    <form method="post" asp-action="Advance">
+                                        <input type="hidden" name="orderId" value="@o.OrderId" />
+                                        <input type="hidden" name="to" value="Confirmed" />
+                                        <button class="btn btn-sm sb-btn">@L["Kitchen.Confirm"]</button>
+                                    </form>
+                                    @* FR41: a rejection needs a reason, so the box and the button travel together. *@
+                                    <form method="post" asp-action="Reject" class="d-flex gap-1">
+                                        <input type="hidden" name="orderId" value="@o.OrderId" />
+                                        <input class="form-control form-control-sm" name="reason"
+                                               placeholder="@L["Delivery.Reason"]" required style="width:160px" />
+                                        <button class="btn btn-sm sb-btn-danger">@L["Kitchen.Reject"]</button>
+                                    </form>
+                                </div>
+                            }
+                            else if (o.Status == OrderStatus.Confirmed)
+                            {
+                                <form method="post" asp-action="Advance">
+                                    <input type="hidden" name="orderId" value="@o.OrderId" />
+                                    <input type="hidden" name="to" value="Preparing" />
+                                    <button class="btn btn-sm sb-btn-ghost">@L["Kitchen.Start"]</button>
+                                </form>
+                            }
+                            else if (o.Status == OrderStatus.Preparing)
+                            {
+                                <form method="post" asp-action="Advance">
+                                    <input type="hidden" name="orderId" value="@o.OrderId" />
+                                    <input type="hidden" name="to" value="Ready" />
+                                    <button class="btn btn-sm sb-btn-ghost">@L["Kitchen.Ready"]</button>
+                                </form>
+                            }
+                            else
+                            {
+                                <span class="text-muted small">@L["Kitchen.WaitingShipper"]</span>
+                            }
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    }
+</section>
