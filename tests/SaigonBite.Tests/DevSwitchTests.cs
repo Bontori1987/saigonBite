@@ -49,7 +49,11 @@ public class DevSwitchTests : IClassFixture<SecurityTests.App>
         // And nothing succeeded: no redirect, no cookie, no sign-in. This is the stronger claim of
         // the two, and it is what a future guard answering from inside the pipeline would fail.
         Assert.True((int)dev.StatusCode >= 400, $"expected a refusal, got {(int)dev.StatusCode}");
-        Assert.False(dev.Headers.Contains("Set-Cookie"), "a refused switch must not set a cookie");
+        // Since POST-404 was fixed the refusal page is rendered, and its language form carries an
+        // anti-forgery token, so a refused request may now set the anti-forgery cookie. That cookie
+        // signs nobody in. What must never appear is the authentication cookie.
+        var cookies = dev.Headers.TryGetValues("Set-Cookie", out var values) ? values : [];
+        Assert.DoesNotContain(cookies, c => c.StartsWith(".AspNetCore.Cookies", StringComparison.Ordinal));
     }
 
     [Fact(DisplayName = "TC-DEV-02: a GET on the switcher is 404 as well, so the route cannot be probed by hand")]
@@ -92,5 +96,31 @@ public class DevSwitchTests : IClassFixture<SecurityTests.App>
         foreach (var ctor in typeof(DevController).GetConstructors())
             Assert.DoesNotContain(ctor.GetParameters(),
                 p => p.ParameterType.Namespace?.StartsWith("SaigonBite.Data") == true);
+    }
+
+    private static readonly HttpStatusCode[] NoEndpoint =
+        [HttpStatusCode.NotFound, HttpStatusCode.MethodNotAllowed];
+
+    [Fact(DisplayName = "TC-DEV-06: a POST to a route that does not exist is refused by routing, not by anti-forgery (regression)")]
+    public async Task A_post_to_a_missing_route_is_not_a_token_error()
+    {
+        foreach (var client in new[] { _app.Client(null), _app.Client("Admin") })
+        {
+            var response = await client.PostAsync("/definitely-not-a-route",
+                new FormUrlEncodedContent(new Dictionary<string, string>()));
+
+            Assert.NotEqual(HttpStatusCode.BadRequest, response.StatusCode);
+            Assert.Contains(response.StatusCode, NoEndpoint);
+        }
+    }
+
+    [Fact(DisplayName = "TC-DEV-07: the status page still renders when it arrives as a POST (regression)")]
+    public async Task The_status_page_survives_a_post()
+    {
+        var response = await _app.Client(null).PostAsync("/status/404",
+            new FormUrlEncodedContent(new Dictionary<string, string>()));
+
+        // 200 because this is a direct request for the page itself, not an error being handled.
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
     }
 }
