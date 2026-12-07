@@ -13,7 +13,21 @@ would take to fix. One entry per defect. Add new ones at the top.
 | **Where** | `src/SaigonBite.Web/Program.cs` + `src/SaigonBite.Web/Controllers/HomeController.cs` |
 | **Owner** | Shared skeleton — M2 (Đức, 523C0007) as tech lead |
 | **Severity** | Low for the demo, but it misreports every failed POST in the application |
-| **Status** | **Not fixed.** Fix was written, verified, then deliberately reverted — see *Why it is not fixed* |
+| **Status** | **Fixed** on `chore/fixes` (07 Dec 2026, M2) — see *Resolution* below. The sections after it are the original report, kept as history |
+
+### Resolution
+
+Applied on 07 Dec 2026 by M2 (Đức, 523C0007), owner of `HomeController.cs`, now that the shared
+skeleton is no longer in the middle of a pull request. `[IgnoreAntiforgeryToken]` was added to
+`HomeController.Status` and `HomeController.Error`, exactly as proposed below.
+
+- `TC-DEV-06` and `TC-DEV-07` were pasted back into `DevSwitchTests.cs` and pass.
+- One side effect was found that the first verification did not mention: the refusal page now renders,
+  and its language form carries an anti-forgery token, so a refused request can set the anti-forgery
+  cookie. `TC-DEV-01` used to assert that no `Set-Cookie` header exists at all and failed on that.
+  It now asserts that the authentication cookie is never set, which is the claim it was written to make.
+
+---
 
 ### What happens
 
