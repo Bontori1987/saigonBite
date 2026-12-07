@@ -40,9 +40,9 @@ public sealed class HomeController : Controller
         return Url.IsLocalUrl(returnUrl) ? LocalRedirect(returnUrl!) : RedirectToAction(nameof(Index));
     }
 
-    [Route("status/{code:int}"), AllowAnonymous]
+    [Route("status/{code:int}"), AllowAnonymous, IgnoreAntiforgeryToken]
     public IActionResult Status(int code) => View(code);
 
-    [Route("error"), AllowAnonymous]
+    [Route("error"), AllowAnonymous, IgnoreAntiforgeryToken]
     public IActionResult Error() => View("Status", 500);
 }
