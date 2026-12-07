@@ -255,8 +255,9 @@ public sealed class BrandService : IBrandService
 
     public async Task<ServiceResult> SoftDeleteAsync(int id, Actor actor)
     {
-        var brand = await _db.Brands.FirstOrDefaultAsync(b => b.Id == id);
+        var brand = await _db.Brands.Include(b => b.HubBrands).FirstOrDefaultAsync(b => b.Id == id);
         if (brand is null) return ServiceResult.Fail("Id", "Err.NotFound");
+        brand.HubBrands.Clear();           // a deleted brand stops being offered and listed by every hub (BR12)
         brand.IsDeleted = true;            // FR17
         brand.DeletedAt = _clock.Now;
         _audit.Record(actor, nameof(Brand), id.ToString(), "Delete", new { IsDeleted = false }, new { IsDeleted = true });
