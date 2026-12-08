@@ -1,4 +1,4 @@
-// ---------------------------------------------------------------------------
+﻿// ---------------------------------------------------------------------------
 // Version  : 2.0  (29 Nov 2026, M1 (Hua Thuc Nhi))
 // Changed  : Moved to the business layer and renamed to match it. AddDbContext
 //            is not registered here any more: AddSaigonBite already registers
@@ -48,6 +48,7 @@ public static class PaymentServiceCollectionExtensions
         services.AddSingleton<IPaymentStrategy, ApplePayPayment>();
         services.AddSingleton<IPaymentStrategy, PayPalPayment>();
         services.AddSingleton<IPaymentStrategy, CodPayment>();
+        services.AddSingleton<IPaymentStrategy, ZaloPayPayment>();
 
         // The resolver receives IEnumerable<IPaymentStrategy>, so it picks up every strategy
         // registered above without being edited itself. It is also the only place BR13 is

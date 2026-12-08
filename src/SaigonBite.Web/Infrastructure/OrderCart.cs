@@ -1,4 +1,4 @@
-// ---------------------------------------------------------------------------
+﻿// ---------------------------------------------------------------------------
 // Version  : 1.0  (29 Nov 2026, M1 (Hua Thuc Nhi))
 // Created  : Presentation-layer helpers for UC1 Place and Manage Orders.
 //            The cart is a browser-session value, not a database table: it is
@@ -106,6 +106,7 @@ public static class OrderDisplay
         PaymentMethod.ApplePay => "Apple Pay",
         PaymentMethod.PayPal => "PayPal",
         PaymentMethod.CashOnDelivery => "Cash on delivery",
+        PaymentMethod.ZaloPay => "ZaloPay",
         _ => method.ToString()
     };
 
@@ -116,6 +117,7 @@ public static class OrderDisplay
         PaymentMethod.ApplePay => "For foreign tourists (BR13).",
         PaymentMethod.PayPal => "For foreign tourists (BR13).",
         PaymentMethod.CashOnDelivery => "Pay the shipper in cash. Limited to 1,000,000 VND (BR14).",
+        PaymentMethod.ZaloPay => "Vietnamese e-wallet. Local customers only (BR13).",
         _ => ""
     };
 

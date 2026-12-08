@@ -1,11 +1,11 @@
-// ---------------------------------------------------------------------------
+﻿// ---------------------------------------------------------------------------
 // Version  : 1.1  (29 Nov 2026, M1 (Hua Thuc Nhi))
 // Changed  : Removed CustomerType from PricingRequest and PaymentMethodNotAllowed from RejectionReason. BR13 left the engine.
 // Previous : 1.0 (28 Nov 2026, M1)
 // ---------------------------------------------------------------------------
 namespace SaigonBite.Domain.Pricing;
 
-public enum PaymentMethod { MoMo, VNPay, ApplePay, PayPal, CashOnDelivery }
+public enum PaymentMethod { MoMo, VNPay, ApplePay, PayPal, CashOnDelivery, ZaloPay }
 
 // Kept here, not deleted: BR13 moved to PaymentStrategyResolver, but the five
 // payment strategies and the resolver all take CustomerType from this namespace.
