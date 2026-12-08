@@ -37,15 +37,17 @@ public class PaymentStrategyTests
         IPaymentStrategy[] all =
         [
             new MoMoPayment(gw), new VnPayPayment(gw), new ApplePayPayment(gw),
-            new PayPalPayment(gw), new CodPayment(opt)
+            new PayPalPayment(gw), new CodPayment(opt), new ZaloPayPayment(gw)
         ];
         return new PaymentStrategyResolver(all);
     }
 
+    // Change Request (8 Dec 2026): ZaloPay joins the Local set, so the expected list grew by one
+    // member. The assertion changed, the five existing payment classes did not (NFR2b).
     [Fact]
-    public void Local_customer_gets_MoMo_VnPay_Cod() =>
+    public void Local_customer_gets_MoMo_VnPay_Cod_and_ZaloPay() =>
         Assert.Equal(
-            [PaymentMethod.MoMo, PaymentMethod.VNPay, PaymentMethod.CashOnDelivery],
+            [PaymentMethod.MoMo, PaymentMethod.VNPay, PaymentMethod.CashOnDelivery, PaymentMethod.ZaloPay],
             Resolver().MethodsFor(CustomerType.Local));
 
     [Fact]
@@ -114,6 +116,27 @@ public class PaymentStrategyTests
 
         Assert.True(r.Success);
         Assert.Equal(205_000m, r.Amount);
+    }
+
+    // ---- Change Request: ZaloPay (FR33, BR13) -----------------------------
+
+    [Fact(DisplayName = "TC-CR-01: a Local Customer may pay by ZaloPay")]
+    public void ZaloPay_is_offered_to_a_local_customer()
+    {
+        var strategy = Resolver().Resolve(PaymentMethod.ZaloPay, CustomerType.Local);
+
+        Assert.Equal(PaymentMethod.ZaloPay, strategy.Method);
+        Assert.True(strategy.Charge(new PaymentRequest(1, 205_000, CustomerType.Local)).Success);
+        Assert.Contains(PaymentMethod.ZaloPay, Resolver().MethodsFor(CustomerType.Local));
+    }
+
+    [Fact(DisplayName = "TC-CR-02: a Foreign Tourist is refused ZaloPay, even on a forged request (BR13)")]
+    public void ZaloPay_is_refused_to_a_foreign_tourist()
+    {
+        Assert.Throws<InvalidPaymentMethodException>(
+            () => Resolver().Resolve(PaymentMethod.ZaloPay, CustomerType.ForeignTourist));
+
+        Assert.DoesNotContain(PaymentMethod.ZaloPay, Resolver().MethodsFor(CustomerType.ForeignTourist));
     }
 
     [Fact]

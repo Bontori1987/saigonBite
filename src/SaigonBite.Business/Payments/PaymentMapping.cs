@@ -1,4 +1,4 @@
-// ---------------------------------------------------------------------------
+﻿// ---------------------------------------------------------------------------
 // Version  : 1.0  (29 Nov 2026, M1 (Hua Thuc Nhi))
 // Created  : The single conversion point between the domain enums
 //            (SaigonBite.Domain) and the persistence enums
@@ -33,6 +33,7 @@ internal static class PaymentMapping
         PaymentMethod.ApplePay       => DataEntities.PaymentMethod.ApplePay,
         PaymentMethod.PayPal         => DataEntities.PaymentMethod.PayPal,
         PaymentMethod.CashOnDelivery => DataEntities.PaymentMethod.COD,
+        PaymentMethod.ZaloPay        => DataEntities.PaymentMethod.ZaloPay,
         _ => throw new ArgumentOutOfRangeException(nameof(method), method, "Unmapped payment method.")
     };
 
@@ -43,6 +44,7 @@ internal static class PaymentMapping
         DataEntities.PaymentMethod.ApplePay => PaymentMethod.ApplePay,
         DataEntities.PaymentMethod.PayPal   => PaymentMethod.PayPal,
         DataEntities.PaymentMethod.COD      => PaymentMethod.CashOnDelivery,
+        DataEntities.PaymentMethod.ZaloPay  => PaymentMethod.ZaloPay,
         _ => throw new ArgumentOutOfRangeException(nameof(method), method, "Unmapped payment method.")
     };
 

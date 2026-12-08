@@ -1,4 +1,4 @@
-namespace SaigonBite.Data.Entities;
+﻿namespace SaigonBite.Data.Entities;
 
 /// <summary>Role column of USERS (NFR4 role-based access).</summary>
 public enum UserRole { Customer, KitchenStaff, Shipper, Admin }
@@ -9,7 +9,7 @@ public enum CustomerType { Local, Tourist }
 /// <summary>The eight order states of the lifecycle (BR15, spec section C).</summary>
 public enum OrderStatus { Placed, Confirmed, Preparing, Ready, OutForDelivery, Delivered, Cancelled, Failed }
 
-public enum PaymentMethod { MoMo, VNPay, ApplePay, PayPal, COD }
+public enum PaymentMethod { MoMo, VNPay, ApplePay, PayPal, COD, ZaloPay }
 
 public enum PaymentKind { Charge, Refund }
 
