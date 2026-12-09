@@ -76,7 +76,12 @@ public sealed class DbSeeder
 
         var customers = new List<Customer>
         {
-            new LocalCustomer { FullName = "Tran Van An", PhoneNumber = "0901234567", Email = "an.local@saigonbite.test", CustomerType = CustomerType.Local },
+            // No Email on purpose. FR5 and BR18 make the phone number a Local Customer's identifier,
+            // and RegisterLocalAsync stores no email, so a Local Customer who signs up through the
+            // app has none. Giving this one an email let it sign in by email as well - a path the
+            // product does not actually offer, and the only Local row in the database that could do
+            // it. The other thirty generated Local Customers already have no email.
+            new LocalCustomer { FullName = "Tran Van An", PhoneNumber = "0901234567", CustomerType = CustomerType.Local },
             new ForeignTourist { FullName = "Emma Johnson", Email = "emma.tourist@saigonbite.test", PassportNumber = "C1234567", Nationality = "United Kingdom", CustomerType = CustomerType.Tourist }
         };
         string[] lastNames = { "Nguyen", "Tran", "Le", "Pham", "Hoang", "Vo", "Dang", "Bui", "Do", "Ngo" };

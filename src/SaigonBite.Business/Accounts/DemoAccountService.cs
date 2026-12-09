@@ -45,6 +45,11 @@ public sealed class DemoAccountService : IDemoAccountService
     /// generated guest accounts behind the historic orders are left out: they exist to give R1 and R2
     /// something to report on, and listing them would bury the four accounts that matter.
     /// </summary>
+    /// <remarks>
+    /// Identifiers, not emails. A Local Customer has no email at all - FR5 and BR18 make the phone
+    /// number their identifier - so matching on Email alone would drop the demo's Local Customer
+    /// from the menu and break the one flow the demo script is built around.
+    /// </remarks>
     private static readonly string[] Offered =
     [
         "admin@saigonbite.test",
@@ -54,7 +59,7 @@ public sealed class DemoAccountService : IDemoAccountService
         "shipper2@saigonbite.test",
         "shipper3@saigonbite.test",
         "shipper4@saigonbite.test",
-        "an.local@saigonbite.test",
+        "0901234567",                      // Tran Van An, Local Customer: phone, per FR5
         "emma.tourist@saigonbite.test"
     ];
 
@@ -65,7 +70,10 @@ public sealed class DemoAccountService : IDemoAccountService
     public async Task<IReadOnlyList<DemoAccount>> ListAsync()
     {
         var rows = await _db.Users.AsNoTracking()
-            .Where(u => u.Email != null && Offered.Contains(u.Email))
+            // Email or phone: see the remark on Offered. Written as two Contains rather than one
+            // coalesced expression so EF translates it instead of falling back to the client.
+            .Where(u => (u.Email != null && Offered.Contains(u.Email))
+                     || Offered.Contains(((LocalCustomer)u).PhoneNumber))
             .Select(u => new
             {
                 u.Id, u.FullName, u.Role, u.Email,
@@ -87,7 +95,9 @@ public sealed class DemoAccountService : IDemoAccountService
     public async Task<SignedInUser?> AsAsync(int userId)
     {
         var u = await _db.Users.AsNoTracking()
-            .Where(x => x.Id == userId && x.Email != null && Offered.Contains(x.Email))
+            .Where(x => x.Id == userId
+                     && ((x.Email != null && Offered.Contains(x.Email))
+                      || Offered.Contains(((LocalCustomer)x).PhoneNumber)))
             .Select(x => new
             {
                 x.Id, x.FullName, x.Role,
